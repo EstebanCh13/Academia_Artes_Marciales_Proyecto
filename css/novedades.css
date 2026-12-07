@@ -1,0 +1,659 @@
+/* Banner oscuro superior de la página Novedades con degradado verde */
+.banner-interno {
+    position: relative;
+    padding: 135px 0 68px;
+    background: radial-gradient(circle at 82% 55%, rgba(46, 125, 50, 0.34) 0%, transparent 55%), linear-gradient(120deg, #0b110e 0%, #132119 55%, #0c1410 100%);
+    overflow: hidden;
+}
+
+/* Capa sutil para suavizar el contraste del banner superior */
+.banner-superposicion {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(8, 12, 10, 0.85) 0%, rgba(8, 12, 10, 0.35) 100%);
+    pointer-events: none;
+}
+
+/* Contenedor de texto del banner por encima del fondo */
+.banner-contenido {
+    position: relative;
+    z-index: 2;
+}
+
+/* Ruta de navegación superior (Inicio > Novedades) */
+.miga-pan {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.58);
+    margin-bottom: 14px;
+}
+
+/* Enlace de regreso al inicio en la ruta de navegación */
+.miga-pan a {
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+/* Color amarillo al pasar el cursor sobre la ruta */
+.miga-pan a:hover {
+    color: #FCD116;
+}
+
+/* Icono separador pequeño en la ruta de navegación */
+.miga-pan i {
+    font-size: 0.55rem;
+}
+
+/* Tres líneas pequeñas con los colores de la bandera de Colombia */
+.insignia-colores {
+    display: flex;
+    gap: 4px;
+}
+
+/* Tamaño de cada franja de color de la insignia */
+.insignia-colores span {
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+}
+
+.insignia-colores span:nth-child(1) {
+    background: #FCD116;
+}
+
+.insignia-colores span:nth-child(2) {
+    background: #003893;
+}
+
+.insignia-colores span:nth-child(3) {
+    background: #CE1126;
+}
+
+/* Título principal grande del banner Novedades */
+.banner-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 1;
+    margin: 12px 0 14px;
+}
+
+/* Subtítulo descriptivo debajo del título del banner */
+.banner-subtitulo {
+    font-size: 0.98rem;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 560px;
+}
+
+/* ==========================================================================
+   SECCIÓN SUPERIOR: NOTICIA DESTACADA Y PANEL DE ANUNCIOS
+   ========================================================================== */
+.novedades-destacado-seccion {
+    padding: 56px 0 28px;
+    background: #ffffff;
+}
+
+/* Cuadrícula asimétrica de 2 columnas: destacada a la izquierda y anuncios a la derecha */
+.destacado-cuadricula {
+    display: grid;
+    grid-template-columns: 1.65fr 0.9fr;
+    gap: 28px;
+    align-items: stretch;
+}
+
+/* Tarjeta oscura grande para la noticia destacada (sin archivos de imagen) */
+.tarjeta-noticia-destacada {
+    position: relative;
+    border-radius: 16px;
+    padding: 44px 42px;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background:
+        radial-gradient(circle at 80% 28%, rgba(46, 125, 50, 0.36) 0%, transparent 56%),
+        linear-gradient(135deg, #0b100d 0%, #142219 60%, #090d0b 100%);
+    color: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 18px 42px rgba(13, 18, 16, 0.18);
+}
+
+/* Icono decorativo gigante y semitransparente a la derecha de la destacada */
+.destacada-marca-agua {
+    position: absolute;
+    right: 28px;
+    top: 28px;
+    font-size: 8.5rem;
+    color: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+
+/* Etiqueta verde de Destacada */
+.etiqueta-destacada {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: #1ea851;
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Título grande de la noticia destacada */
+.destacada-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.03;
+    color: #ffffff;
+    max-width: 560px;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Resumen de la noticia destacada */
+.destacada-resumen {
+    font-size: 0.94rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    max-width: 520px;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Enlace amarillo Leer Noticia hacia el apartado de lectura */
+.enlace-leer-destacada {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #FCD116;
+    text-decoration: none;
+    transition: gap 0.25s ease, color 0.25s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.enlace-leer-destacada:hover {
+    gap: 12px;
+    color: #ffffff;
+}
+
+/* Panel oscuro lateral de Anuncios Oficiales */
+.panel-anuncios {
+    background: #141a16;
+    border-radius: 16px;
+    padding: 28px 26px;
+    color: #ffffff;
+    box-shadow: 0 18px 40px rgba(13, 18, 16, 0.14);
+}
+
+/* Cabecera de Anuncios con megáfono amarillo */
+.anuncios-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0 20px;
+}
+
+.anuncios-cabecera i {
+    color: #FCD116;
+    font-size: 1.15rem;
+}
+
+.anuncios-cabecera h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+/* Lista vertical de anuncios con separadores finos */
+.anuncios-lista {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Enlace individual de cada anuncio hacia su noticia completa */
+.anuncio-item {
+    display: block;
+    text-decoration: none;
+    padding: 14px 0 14px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+.anuncio-item:last-child {
+    border-bottom: none;
+    padding-bottom: 4px;
+}
+
+.anuncio-item:hover {
+    transform: translateX(4px);
+}
+
+/* Barra vertical de color a la izquierda de cada anuncio */
+.anuncio-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 16px;
+    bottom: 16px;
+    width: 3px;
+    border-radius: 2px;
+}
+
+.anuncio-item.rojo::before {
+    background: #CE1126;
+}
+
+.anuncio-item.amarillo::before {
+    background: #FCD116;
+}
+
+.anuncio-item.verde::before {
+    background: #1ea851;
+}
+
+.anuncio-item.azul::before {
+    background: #0052cc;
+}
+
+.anuncio-fecha {
+    display: block;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.56);
+    margin-bottom: 3px;
+}
+
+.anuncio-titulo {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.4;
+}
+
+.anuncio-item:hover .anuncio-titulo {
+    color: #FCD116;
+}
+
+/* ==========================================================================
+   SECCIÓN ACTUALIDAD DE LA LIGA (CUADRÍCULA Y PAGINACIÓN)
+   ========================================================================== */
+.actualidad-seccion {
+    padding: 58px 0 88px;
+    background: #ffffff;
+}
+
+.actualidad-cabecera {
+    margin-bottom: 24px;
+}
+
+.actualidad-cabecera .titulo-seccion {
+    margin-bottom: 0;
+}
+
+/* Barra de filtros por categoría y buscador */
+.novedades-controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.filtros-categoria {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filtro-categoria-boton {
+    padding: 9px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #4a5568;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.filtro-categoria-boton:hover {
+    border-color: #2E7D32;
+    color: #145328;
+}
+
+.filtro-categoria-boton.activo {
+    background: #145328;
+    border-color: #145328;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.controles-busqueda {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.caja-busqueda {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.caja-busqueda i {
+    position: absolute;
+    left: 13px;
+    font-size: 0.84rem;
+    color: #64748b;
+    pointer-events: none;
+}
+
+.caja-busqueda input {
+    width: 245px;
+    padding: 9px 14px 9px 36px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.82rem;
+    color: #161b22;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.22s ease;
+}
+
+.caja-busqueda input:focus {
+    background: #ffffff;
+    border-color: #2E7D32;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+}
+
+.conteo-noticias {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+/* Cuadrícula de 3 columnas para las tarjetas de actualidad */
+.noticias-cuadricula {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+/* Tarjeta individual de noticia heredando la línea limpia del inicio */
+.tarjeta-noticia-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+}
+
+.tarjeta-noticia-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.09);
+}
+
+/* Cabecera visual con marcador oscuro deportivo (sin imágenes nuevas) */
+.noticia-visual-cabecera {
+    position: relative;
+    height: 195px;
+    overflow: hidden;
+}
+
+.noticia-visual-cabecera .imagen-marcador {
+    width: 100%;
+    height: 100%;
+    font-size: 3.3rem;
+    color: rgba(255, 255, 255, 0.14);
+    transition: transform 0.45s ease;
+}
+
+.noticia-visual-cabecera .imagen-marcador.estilo-sede {
+    background: radial-gradient(circle at 75% 30%, rgba(46, 125, 50, 0.38) 0%, transparent 58%), linear-gradient(135deg, #0d1510 0%, #192b20 100%);
+}
+
+.noticia-visual-cabecera .imagen-marcador.estilo-logro {
+    background: radial-gradient(circle at 28% 30%, rgba(252, 209, 22, 0.2) 0%, transparent 55%), linear-gradient(135deg, #0d1210 0%, #1d2a20 100%);
+}
+
+.noticia-visual-cabecera .imagen-marcador.estilo-convenio {
+    background: radial-gradient(circle at 65% 70%, rgba(0, 56, 147, 0.25) 0%, transparent 55%), linear-gradient(135deg, #0f1612 0%, #1a2d21 100%);
+}
+
+.noticia-visual-cabecera .imagen-marcador.estilo-anuncio {
+    background: radial-gradient(circle at 75% 25%, rgba(252, 209, 22, 0.22) 0%, transparent 55%), linear-gradient(135deg, #111713 0%, #1d2b22 100%);
+}
+
+.noticia-visual-cabecera .imagen-marcador.estilo-combate {
+    background: radial-gradient(circle at 50% 45%, rgba(46, 125, 50, 0.36) 0%, transparent 60%), linear-gradient(135deg, #0a0f0c 0%, #17241c 100%);
+}
+
+.tarjeta-noticia-item:hover .noticia-visual-cabecera .imagen-marcador {
+    transform: scale(1.04);
+}
+
+/* Etiqueta de categoría en esquina superior izquierda */
+.noticia-pill-categoria {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.noticia-pill-categoria.institucional {
+    background: #145328;
+    color: #ffffff;
+}
+
+.noticia-pill-categoria.deportivo {
+    background: #0d1210;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.noticia-pill-categoria.anuncio {
+    background: #FCD116;
+    color: #161b22;
+}
+
+/* Cuerpo de texto de la tarjeta de noticia */
+.noticia-cuerpo {
+    padding: 22px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.noticia-fecha-linea {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.76rem;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.noticia-titulo-tarjeta {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.38rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #161b22;
+    line-height: 1.14;
+    margin-bottom: 10px;
+}
+
+.noticia-resumen-tarjeta {
+    font-size: 0.85rem;
+    color: #555f6d;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+/* Enlace Leer más que navega al apartado completo de lectura */
+.noticia-cuerpo .enlace-flecha {
+    align-self: flex-start;
+    color: #145a28;
+}
+
+.noticia-cuerpo .enlace-flecha:hover {
+    color: #2E7D32;
+}
+
+/* Estado vacío si el filtro no tiene resultados */
+.estado-vacio {
+    text-align: center;
+    padding: 56px 24px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+}
+
+.estado-vacio[hidden] {
+    display: none;
+}
+
+.estado-vacio i {
+    font-size: 2.4rem;
+    color: #2E7D32;
+    margin-bottom: 12px;
+}
+
+.estado-vacio h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.45rem;
+    text-transform: uppercase;
+    color: #161b22;
+    margin-bottom: 6px;
+}
+
+.estado-vacio p {
+    font-size: 0.88rem;
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+/* Paginación numérica centrada */
+.paginacion-noticias {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 42px;
+}
+
+.pagina-boton {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #4a5568;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.pagina-boton:hover {
+    border-color: #2E7D32;
+    color: #145328;
+}
+
+.pagina-boton.activa {
+    background: #145328;
+    border-color: #145328;
+    color: #ffffff;
+}
+
+.aviso-sin-js {
+    grid-column: 1 / -1;
+    padding: 24px;
+    text-align: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    color: #4a5568;
+}
+
+/* ==========================================================================
+   ADAPTACIÓN PARA TABLETAS Y CELULARES
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .destacado-cuadricula {
+        grid-template-columns: 1fr;
+    }
+
+    .noticias-cuadricula {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .banner-titulo {
+        font-size: 2.8rem;
+    }
+
+    .tarjeta-noticia-destacada {
+        padding: 30px 24px;
+        min-height: 300px;
+    }
+
+    .destacada-titulo {
+        font-size: 2rem;
+    }
+
+    .controles-busqueda,
+    .caja-busqueda,
+    .caja-busqueda input {
+        width: 100%;
+    }
+
+    .noticias-cuadricula {
+        grid-template-columns: 1fr;
+    }
+}

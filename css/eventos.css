@@ -1,0 +1,1262 @@
+/* Banner oscuro superior de la página Eventos con degradado verde */
+.banner-interno {
+    position: relative;
+    padding: 135px 0 64px;
+    background: radial-gradient(circle at 82% 55%, rgba(46, 125, 50, 0.34) 0%, transparent 55%), linear-gradient(120deg, #0b110e 0%, #132119 55%, #0c1410 100%);
+    overflow: hidden;
+}
+
+/* Capa sutil para suavizar el contraste del banner superior */
+.banner-superposicion {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(8, 12, 10, 0.85) 0%, rgba(8, 12, 10, 0.35) 100%);
+    pointer-events: none;
+}
+
+/* Contenedor de texto del banner por encima del fondo */
+.banner-contenido {
+    position: relative;
+    z-index: 2;
+}
+
+/* Ruta de navegación superior (Inicio > Eventos) */
+.miga-pan {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.58);
+    margin-bottom: 14px;
+}
+
+/* Enlace de regreso al inicio en la ruta de navegación */
+.miga-pan a {
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+/* Color amarillo Colombia al pasar el cursor sobre la ruta */
+.miga-pan a:hover {
+    color: #FCD116;
+}
+
+/* Icono separador pequeño en la ruta de navegación */
+.miga-pan i {
+    font-size: 0.55rem;
+}
+
+/* Tres líneas pequeñas con los colores de la bandera de Colombia */
+.insignia-colores {
+    display: flex;
+    gap: 4px;
+}
+
+/* Tamaño de cada franja de color de la insignia */
+.insignia-colores span {
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+}
+
+/* Franja amarilla de la insignia */
+.insignia-colores span:nth-child(1) {
+    background: #FCD116;
+}
+
+/* Franja azul de la insignia */
+.insignia-colores span:nth-child(2) {
+    background: #003893;
+}
+
+/* Franja roja de la insignia */
+.insignia-colores span:nth-child(3) {
+    background: #CE1126;
+}
+
+/* Título principal grande del banner Eventos */
+.banner-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 1;
+    margin: 12px 0 14px;
+}
+
+/* Subtítulo descriptivo debajo del título del banner */
+.banner-subtitulo {
+    font-size: 0.98rem;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 560px;
+}
+
+/* Barra rápida de accesos internos para saltar entre Torneos, Calendario y Tabla */
+.subnav-eventos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+/* Enlace individual de acceso rápido en el banner */
+.subnav-enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: rgba(255, 255, 255, 0.86);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+/* Resalte en verde y amarillo al pasar el cursor sobre la subnavegación */
+.subnav-enlace:hover {
+    background: rgba(46, 125, 50, 0.35);
+    border-color: #2E7D32;
+    color: #ffffff;
+}
+
+/* Icono amarillo Colombia dentro de cada enlace rápido */
+.subnav-enlace i {
+    color: #FCD116;
+    font-size: 0.78rem;
+}
+
+/* ==========================================================================
+   TARJETA PRINCIPAL DEL PRÓXIMO EVENTO DESTACADO (SIN IMÁGENES EXTERNAS)
+   ========================================================================== */
+.evento-destacado-seccion {
+    padding: 56px 0 34px;
+    background: #ffffff;
+}
+
+/* Caja oscura elegante con degradado verde deportivo */
+.tarjeta-evento-hero {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: center;
+    gap: 36px;
+    padding: 48px 52px;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 85% 45%, rgba(46, 125, 50, 0.32) 0%, transparent 58%),
+        linear-gradient(125deg, #0d1210 0%, #16241b 65%, #0c130f 100%);
+    color: #ffffff;
+    box-shadow: 0 20px 50px rgba(13, 18, 16, 0.22);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Etiqueta amarilla de Próximo Evento */
+.insignia-proximo-evento {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #FCD116;
+    color: #161b22;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+/* Título grande del evento principal */
+.hero-evento-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 0.96;
+    color: #ffffff;
+    margin-bottom: 16px;
+}
+
+/* Palabra Boyacá resaltada en verde deportivo */
+.hero-evento-titulo span {
+    color: #2ecc71;
+}
+
+/* Línea verde vertical decorativa debajo del título destacado */
+.hero-linea-verde {
+    display: block;
+    width: 6px;
+    height: 36px;
+    background: #1ea851;
+    border-radius: 3px;
+    margin-bottom: 18px;
+}
+
+/* Descripción del combate estelar */
+.hero-evento-descripcion {
+    font-size: 0.96rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.65;
+    max-width: 520px;
+    margin-bottom: 22px;
+}
+
+/* Fila horizontal con fecha, hora y lugar del evento destacado */
+.hero-evento-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 26px;
+    margin-bottom: 28px;
+}
+
+/* Cada dato individual dentro del evento destacado */
+.hero-evento-datos span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* Iconos verdes en los datos del evento destacado */
+.hero-evento-datos i {
+    color: #2ecc71;
+}
+
+/* Contenedor de botones de acción del evento destacado */
+.hero-evento-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+}
+
+/* Elemento visual decorativo a la derecha del hero sin imágenes creadas */
+.hero-evento-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 28px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Emblema circular oscuro con puño verde */
+.hero-visual-circulo {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(46, 125, 50, 0.28) 0%, rgba(13, 18, 16, 0.9) 72%);
+    border: 2px solid rgba(46, 125, 50, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.2rem;
+    color: #FCD116;
+    box-shadow: 0 0 36px rgba(46, 125, 50, 0.22);
+}
+
+/* Etiqueta informativa debajo del emblema */
+.hero-visual-etiqueta {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+    text-align: center;
+}
+
+/* Cabecera compartida para los bloques de Eventos y Torneos */
+.cabecera-bloque {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 34px;
+}
+
+.cabecera-bloque .titulo-seccion {
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   SECCIÓN DE TORNEOS DISPONIBLES (EN PRIMER PLANO DENTRO DE EVENTOS)
+   ========================================================================== */
+.torneos-seccion {
+    padding: 58px 0 80px;
+    background: #ffffff;
+}
+
+/* Cuadrícula de 3 tarjetas de torneos */
+.torneos-cuadricula {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+/* Tarjeta individual de torneo con borde superior verde */
+.tarjeta-torneo-detalle {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #2E7D32;
+    border-radius: 14px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+}
+
+/* Elevación al pasar el cursor sobre un torneo */
+.tarjeta-torneo-detalle:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
+}
+
+/* Parte superior con icono negro redondeado y etiqueta de estado */
+.torneo-cabecera-tarjeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* Caja cuadrada negra con icono amarillo Colombia */
+.torneo-icono-caja {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #0d1210;
+    color: #FCD116;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* Insignia de estado del torneo */
+.torneo-insignia {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+/* Estado Inscripciones Abiertas en verde */
+.torneo-insignia.abiertas {
+    background: #1ea851;
+    color: #ffffff;
+}
+
+/* Estado Próximamente en amarillo */
+.torneo-insignia.proximamente {
+    background: #FCD116;
+    color: #161b22;
+}
+
+/* Estado En Curso en verde oscuro */
+.torneo-insignia.en-curso {
+    background: #144d29;
+    color: #ffffff;
+}
+
+/* Título del torneo */
+.torneo-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #161b22;
+    line-height: 1.12;
+    margin-bottom: 10px;
+}
+
+/* Descripción del torneo */
+.torneo-descripcion {
+    font-size: 0.86rem;
+    color: #555f6d;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+/* Fecha y ciudad del torneo */
+.torneo-fecha-linea {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #161b22;
+    margin-bottom: 16px;
+}
+
+/* Icono verde de fecha en torneo */
+.torneo-fecha-linea i {
+    color: #2E7D32;
+}
+
+/* Contenedor de etiquetas de divisiones o edades participantes */
+.torneo-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+/* Etiqueta individual de categoría del torneo */
+.torneo-pill {
+    padding: 5px 12px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #4a5568;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+}
+
+/* Botón Ver Información alineado al pie de la tarjeta */
+.boton-ver-info {
+    margin-top: auto;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #145a28;
+    cursor: pointer;
+    transition: color 0.25s ease, gap 0.25s ease;
+}
+
+.boton-ver-info:hover {
+    color: #2E7D32;
+    gap: 12px;
+}
+
+/* ==========================================================================
+   CALENDARIO DE PRÓXIMOS EVENTOS (SIN CREAR ARCHIVOS DE IMAGEN)
+   ========================================================================== */
+.calendario-seccion {
+    padding: 80px 0;
+    background: #f8fafc;
+    border-top: 1px solid #eef2f6;
+    border-bottom: 1px solid #eef2f6;
+}
+
+/* Filtros interactivos de tipo de evento */
+.filtros-eventos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filtro-evento-boton {
+    padding: 8px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #4a5568;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.filtro-evento-boton:hover {
+    border-color: #2E7D32;
+    color: #145a28;
+}
+
+.filtro-evento-boton.activo {
+    background: #145328;
+    border-color: #145328;
+    color: #ffffff;
+}
+
+/* Cuadrícula de 3 tarjetas del calendario */
+.calendario-cuadricula {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+/* Tarjeta individual del calendario */
+.tarjeta-calendario {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+}
+
+.tarjeta-calendario:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.09);
+}
+
+/* Cabecera visual con marcador oscuro deportivo en lugar de archivos de imagen */
+.calendario-cabecera-visual {
+    position: relative;
+    height: 195px;
+    overflow: hidden;
+}
+
+/* Fondo con degradado e icono marcador heredado de global.css */
+.calendario-cabecera-visual .imagen-marcador {
+    width: 100%;
+    height: 100%;
+    font-size: 3.4rem;
+    color: rgba(255, 255, 255, 0.14);
+    transition: transform 0.45s ease;
+}
+
+.calendario-cabecera-visual .imagen-marcador.estilo-torneo {
+    background: radial-gradient(circle at 75% 30%, rgba(46, 125, 50, 0.42) 0%, transparent 60%), linear-gradient(135deg, #0d1510 0%, #192b20 100%);
+}
+
+.calendario-cabecera-visual .imagen-marcador.estilo-seminario {
+    background: radial-gradient(circle at 30% 70%, rgba(252, 209, 22, 0.16) 0%, transparent 55%), linear-gradient(135deg, #0c1114 0%, #16221c 100%);
+}
+
+.calendario-cabecera-visual .imagen-marcador.estilo-festival {
+    background: radial-gradient(circle at 60% 25%, rgba(46, 125, 50, 0.35) 0%, transparent 58%), linear-gradient(135deg, #101914 0%, #1e3526 100%);
+}
+
+.tarjeta-calendario:hover .calendario-cabecera-visual .imagen-marcador {
+    transform: scale(1.04);
+}
+
+/* Caja verde con día y mes sobre la esquina superior izquierda */
+.calendario-fecha-caja {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    background: #1ea851;
+    border-radius: 10px;
+    padding: 8px 13px;
+    text-align: center;
+    min-width: 56px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.calendario-fecha-caja .dia {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1;
+}
+
+.calendario-fecha-caja .mes {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.92);
+    margin-top: 2px;
+}
+
+/* Etiqueta superior derecha de estado */
+.calendario-estado-pill {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.calendario-estado-pill.torneo {
+    background: #FCD116;
+    color: #161b22;
+}
+
+.calendario-estado-pill.ultimos {
+    background: #CE1126;
+    color: #ffffff;
+}
+
+.calendario-estado-pill.abierto {
+    background: #145328;
+    color: #ffffff;
+}
+
+/* Cuerpo de texto de la tarjeta del calendario */
+.calendario-cuerpo {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.calendario-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #161b22;
+    line-height: 1.12;
+    margin-bottom: 10px;
+}
+
+.calendario-descripcion {
+    font-size: 0.86rem;
+    color: #555f6d;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+/* Datos inferiores de lugar, hora y valor de inscripción */
+.calendario-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 14px;
+    margin-bottom: 16px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.calendario-meta span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.83rem;
+    color: #4a5568;
+}
+
+.calendario-meta i {
+    color: #2E7D32;
+    width: 16px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   SECCIÓN CATEGORÍAS DE PESO OFICIALES
+   ========================================================================== */
+.categorias-seccion {
+    padding: 72px 0;
+    background: #ffffff;
+    border-bottom: 1px solid #eef2f6;
+}
+
+/* Cuadrícula de 7 divisiones oficiales */
+.categorias-cuadricula {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 14px;
+}
+
+/* Tarjeta compacta de cada división de peso */
+.tarjeta-categoria-peso {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px 12px;
+    text-align: center;
+    transition: all 0.25s ease;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.02);
+}
+
+.tarjeta-categoria-peso.interactiva {
+    cursor: pointer;
+}
+
+.tarjeta-categoria-peso:hover {
+    border-color: #2E7D32;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(46, 125, 50, 0.1);
+}
+
+.tarjeta-categoria-peso.resaltada {
+    border-color: #145328;
+    background: #f0fdf4;
+}
+
+.categoria-peso-nombre {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.12rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #161b22;
+    margin-bottom: 4px;
+}
+
+.categoria-peso-limite {
+    display: block;
+    font-size: 0.74rem;
+    color: #64748b;
+}
+
+/* ==========================================================================
+   SECCIÓN RESULTADOS Y CLASIFICACIONES DE LA LIGA
+   ========================================================================== */
+.clasificaciones-seccion {
+    padding: 80px 0;
+    background: #f8fafc;
+    border-bottom: 1px solid #eef2f6;
+}
+
+/* Botones de pestañas de peso para la tabla */
+.tabs-clasificacion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.tab-clasificacion-boton {
+    padding: 10px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #4a5568;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.tab-clasificacion-boton:hover {
+    border-color: #2E7D32;
+    color: #145328;
+}
+
+.tab-clasificacion-boton.activo {
+    background: #145328;
+    border-color: #145328;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Contenedor con bordes redondeados y sombra suave para la tabla */
+.tabla-clasificacion-caja {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.04);
+}
+
+.tabla-responsiva {
+    overflow-x: auto;
+}
+
+.tabla-clasificacion {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+    text-align: left;
+}
+
+/* Cabecera oscura de la tabla de clasificación */
+.tabla-clasificacion thead th {
+    background: #0d1210;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 15px 18px;
+}
+
+/* Filas de deportistas en la tabla */
+.tabla-clasificacion tbody td {
+    padding: 16px 18px;
+    font-size: 0.88rem;
+    color: #4a5568;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.tabla-clasificacion tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla-clasificacion tbody tr:hover {
+    background: #fafafa;
+}
+
+/* Círculo de posición en el ranking */
+.posicion-circulo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #4a5568;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+/* Primer lugar resaltado en amarillo Colombia */
+.posicion-circulo.primero {
+    background: #FCD116;
+    color: #161b22;
+}
+
+.celda-deportista {
+    font-weight: 700;
+    color: #161b22 !important;
+}
+
+.celda-victorias {
+    font-weight: 700;
+    color: #1ea851 !important;
+}
+
+.celda-derrotas {
+    font-weight: 700;
+    color: #CE1126 !important;
+}
+
+.celda-puntos {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.15rem !important;
+    font-weight: 700;
+    color: #145328 !important;
+}
+
+.leyenda-tabla {
+    margin-top: 12px;
+    font-size: 0.76rem;
+    color: #64748b;
+}
+
+/* ==========================================================================
+   SECCIÓN INFORMACIÓN DE PARTICIPACIÓN (CÓMO PARTICIPAR)
+   ========================================================================== */
+.participacion-seccion {
+    padding: 80px 0;
+    background: #ffffff;
+    border-bottom: 1px solid #eef2f6;
+}
+
+.participacion-cuadricula {
+    display: grid;
+    grid-template-columns: 0.85fr 1.8fr;
+    gap: 44px;
+    align-items: center;
+}
+
+.participacion-intro p {
+    font-size: 0.92rem;
+    color: #555f6d;
+    line-height: 1.7;
+}
+
+/* Tres tarjetas de requisitos con borde superior verde */
+.requisitos-cuadricula {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.tarjeta-requisito {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #2E7D32;
+    border-radius: 12px;
+    padding: 24px 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    transition: transform 0.3s ease;
+}
+
+.tarjeta-requisito:hover {
+    transform: translateY(-4px);
+}
+
+.requisito-icono {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #145328;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.98rem;
+    margin-bottom: 16px;
+}
+
+.tarjeta-requisito h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.12rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #161b22;
+    margin-bottom: 6px;
+}
+
+.tarjeta-requisito p {
+    font-size: 0.83rem;
+    color: #555f6d;
+    line-height: 1.55;
+}
+
+/* ==========================================================================
+   SECCIÓN ARCHIVO DE EVENTOS ANTERIORES
+   ========================================================================== */
+.archivo-seccion {
+    padding: 80px 0 92px;
+    background: #f8fafc;
+}
+
+.archivo-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Fila individual de evento finalizado */
+.archivo-fila {
+    display: grid;
+    grid-template-columns: 90px 1.3fr 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 26px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.archivo-fila:hover {
+    border-color: rgba(46, 125, 50, 0.35);
+    transform: translateX(4px);
+}
+
+.archivo-fecha {
+    text-align: center;
+}
+
+.archivo-fecha .dia {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #145328;
+    line-height: 1;
+}
+
+.archivo-fecha .mes {
+    display: block;
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #64748b;
+    margin-top: 3px;
+}
+
+.archivo-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #161b22;
+    margin-bottom: 3px;
+}
+
+.archivo-lugar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+.archivo-lugar i {
+    color: #2E7D32;
+}
+
+.archivo-resumen {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.archivo-estado {
+    padding: 5px 14px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #475569;
+    background: #f1f5f9;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   MODAL DE INFORMACIÓN DE EVENTO O TORNEO
+   ========================================================================== */
+.modal-evento-capa {
+    padding: 20px;
+}
+
+.modal-evento-tarjeta {
+    max-width: 620px;
+    padding: 32px;
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.modal-evento-cabecera {
+    padding-right: 32px;
+    margin-bottom: 20px;
+}
+
+.modal-evento-insignia {
+    display: inline-block;
+    padding: 5px 12px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #161b22;
+    background: #FCD116;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.modal-evento-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #161b22;
+    line-height: 1.08;
+    margin-bottom: 10px;
+}
+
+.modal-evento-descripcion {
+    font-size: 0.9rem;
+    color: #4a5568;
+    line-height: 1.6;
+}
+
+.modal-evento-datos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.dato-modal-caja {
+    padding: 12px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.dato-modal-etiqueta {
+    display: block;
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #64748b;
+    margin-bottom: 3px;
+}
+
+.dato-modal-valor {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #161b22;
+}
+
+.modal-evento-detalles {
+    margin-bottom: 24px;
+}
+
+.modal-evento-detalles h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.02rem;
+    text-transform: uppercase;
+    color: #161b22;
+    margin-bottom: 10px;
+}
+
+.modal-evento-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-evento-lista li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: #4a5568;
+}
+
+.modal-evento-lista li i {
+    color: #2E7D32;
+    margin-top: 3px;
+}
+
+.modal-evento-pie {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.modal-evento-pie .boton {
+    padding: 12px 20px;
+    font-size: 0.78rem;
+}
+
+.boton-contorno {
+    background: #ffffff;
+    color: #161b22;
+    border: 1px solid #e2e8f0;
+}
+
+.boton-contorno:hover {
+    border-color: #2E7D32;
+    color: #145328;
+}
+
+.aviso-sin-js {
+    grid-column: 1 / -1;
+    padding: 24px;
+    text-align: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    color: #4a5568;
+}
+
+/* ==========================================================================
+   ADAPTACIÓN PARA TABLETAS Y CELULARES
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .tarjeta-evento-hero {
+        grid-template-columns: 1fr;
+        padding: 36px 32px;
+    }
+
+    .hero-evento-visual {
+        display: none;
+    }
+
+    .torneos-cuadricula,
+    .calendario-cuadricula {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .categorias-cuadricula {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .participacion-cuadricula {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .archivo-fila {
+        grid-template-columns: 80px 1fr auto;
+    }
+
+    .archivo-resumen {
+        grid-column: 2 / 3;
+    }
+}
+
+@media (max-width: 768px) {
+    .banner-titulo {
+        font-size: 2.8rem;
+    }
+
+    .hero-evento-titulo {
+        font-size: 2.5rem;
+    }
+
+    .tarjeta-evento-hero {
+        padding: 28px 22px;
+    }
+
+    .torneos-cuadricula,
+    .calendario-cuadricula,
+    .requisitos-cuadricula,
+    .modal-evento-datos {
+        grid-template-columns: 1fr;
+    }
+
+    .categorias-cuadricula {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .archivo-fila {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 18px 20px;
+    }
+
+    .archivo-fecha {
+        text-align: left;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+    }
+
+    .archivo-resumen {
+        grid-column: auto;
+    }
+
+    .archivo-estado {
+        justify-self: start;
+    }
+
+    .modal-evento-pie .boton {
+        width: 100%;
+        justify-content: center;
+    }
+}

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deportistas Destacados | Liga MMA Boyacá - Colombia</title>
+    <meta name="description"
+        content="Conoce a los deportistas destacados de la Liga de Artes Marciales Mixtas de Boyacá: récord oficial, categoría de peso, logros y ficha técnica.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/deportistas.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO PRINCIPAL Y BARRA DE NAVEGACIÓN COMPARTIDA -->
+    <header class="encabezado" id="encabezado">
+        <nav class="barra-navegacion" aria-label="Navegación principal">
+            <a href="../index.html" class="logo-navegacion">
+                <div class="logo-icono">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <div class="logo-texto">
+                    <span class="logo-titulo">LIGA MMA</span>
+                    <span class="logo-subtitulo">BOYACÁ · COLOMBIA</span>
+                </div>
+            </a>
+
+            <ul class="enlaces-navegacion" id="enlacesNavegacion">
+                <li><a href="../index.html" class="enlace-nav">Inicio</a></li>
+                <li><a href="nosotros.html" class="enlace-nav">Nosotros</a></li>
+                <li><a href="sedes.html" class="enlace-nav">Sedes</a></li>
+                <li><a href="deportistas.html" class="enlace-nav activo" aria-current="page">Deportistas</a></li>
+                <li><a href="eventos.html" class="enlace-nav">Eventos</a></li>
+                <li><a href="novedades.html" class="enlace-nav">Novedades</a></li>
+                <li><a href="../inscripciones.html" class="enlace-nav">Inscripciones</a></li>
+
+            </ul>
+
+            <div class="acciones-navegacion">
+                <button type="button" class="boton-iniciar-sesion" id="botonLogin">
+                    <i class="fas fa-user"></i> Iniciar Sesión
+                </button>
+                <button type="button" class="boton-menu-movil" id="botonMenuMovil"
+                    aria-label="Abrir menú de navegación">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="barra-colombia" aria-hidden="true">
+            <div class="franja-amarilla"></div>
+            <div class="franja-azul"></div>
+            <div class="franja-roja"></div>
+        </div>
+    </header>
+
+    <!-- MENÚ DESPLEGABLE PARA PANTALLAS DE CELULAR -->
+    <div class="menu-movil" id="menuMovil" aria-label="Menú móvil">
+        <a href="../index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="sedes.html">Sedes</a>
+        <a href="deportistas.html" aria-current="page">Deportistas</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="novedades.html">Novedades</a>
+        <a href="../inscripciones.html">Inscripciones</a>
+
+        <button type="button" class="boton-login-movil" id="botonLoginMovil">
+            <i class="fas fa-user"></i> Iniciar Sesión
+        </button>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL DEL APARTADO DE DEPORTISTAS -->
+    <main>
+
+        <!-- BANNER SUPERIOR DE DEPORTISTAS DESTACADOS -->
+        <section class="banner-interno">
+            <div class="banner-superposicion" aria-hidden="true"></div>
+            <div class="contenedor banner-contenido">
+                <nav class="miga-pan" aria-label="Ruta de navegación">
+                    <a href="../index.html">INICIO</a>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    <span>DEPORTISTAS DESTACADOS</span>
+                </nav>
+
+                <div class="insignia-colores" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <h1 class="banner-titulo">DEPORTISTAS DESTACADOS</h1>
+                <p class="banner-subtitulo">
+                    Los luchadores que representan a Boyacá dentro y fuera del octágono.
+                </p>
+            </div>
+        </section>
+
+        <!-- DIRECTORIO INTERACTIVO DE DEPORTISTAS -->
+        <section class="deportistas-seccion" aria-labelledby="tituloListadoDeportistas">
+            <div class="contenedor">
+                <h2 id="tituloListadoDeportistas" class="solo-lectura">Listado oficial de deportistas destacados</h2>
+
+                <!-- Barra de filtros por división de peso y buscador -->
+                <div class="deportistas-controles" data-animar="subir">
+                    <div class="filtros-division" id="filtrosDivision" role="tablist"
+                        aria-label="Filtrar deportistas por categoría">
+                        <!-- Botones generados automáticamente desde js/deportistas.js -->
+                    </div>
+
+                    <div class="controles-busqueda">
+                        <div class="caja-busqueda">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                            <input type="search" id="buscadorDeportista"
+                                placeholder="Buscar por nombre, sede o logro..."
+                                aria-label="Buscar deportista por nombre, sede o logro">
+                        </div>
+                        <p class="conteo-deportistas" id="conteoDeportistas" aria-live="polite"></p>
+                    </div>
+                </div>
+
+                <!-- Cuadrícula automatizada de 3 columnas -->
+                <div class="deportistas-cuadricula" id="cuadriculaDeportistas">
+                    <noscript>
+                        <p class="aviso-sin-js">
+                            Activa JavaScript para explorar los perfiles, récords oficiales y filtros de los deportistas
+                            de la Liga de MMA de Boyacá.
+                        </p>
+                    </noscript>
+                </div>
+
+                <!-- Estado vacío si el filtro o búsqueda no arroja resultados -->
+                <div class="estado-vacio" id="estadoVacioDeportistas" hidden>
+                    <i class="fas fa-user-ninja" aria-hidden="true"></i>
+                    <h3>No encontramos deportistas con ese criterio</h3>
+                    <p>Prueba seleccionando otra categoría o limpiando el texto de búsqueda.</p>
+                    <button type="button" class="boton boton-primario" id="botonLimpiarDeportistas">
+                        <i class="fas fa-rotate-left" aria-hidden="true"></i> Ver todos los deportistas
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- VENTANA MODAL CON FICHA TÉCNICA COMPLETA DEL DEPORTISTA -->
+    <div class="modal-superposicion modal-deportista-capa" id="modalDeportista" role="dialog" aria-modal="true"
+        aria-labelledby="modalDeportistaNombre">
+        <div class="modal-tarjeta modal-deportista-tarjeta">
+            <button type="button" class="modal-cerrar" id="cerrarModalDeportista" aria-label="Cerrar perfil">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="perfil-modal-encabezado">
+                <div class="perfil-modal-foto">
+                    <img id="modalDeportistaImagen" src="" alt="">
+                </div>
+
+                <div class="perfil-modal-resumen">
+                    <div class="perfil-modal-etiquetas">
+                        <span class="pill-peso-modal" id="modalDeportistaCategoria"></span>
+                        <span class="pill-sede-modal" id="modalDeportistaSede"></span>
+                    </div>
+                    <h2 class="perfil-modal-nombre" id="modalDeportistaNombre"></h2>
+                    <p class="perfil-modal-logro">
+                        <i class="fas fa-trophy" aria-hidden="true"></i>
+                        <span id="modalDeportistaLogro"></span>
+                    </p>
+                    <p class="perfil-modal-biografia" id="modalDeportistaBio"></p>
+                </div>
+            </div>
+
+            <!-- Panel numérico de récord y estadísticas -->
+            <div class="perfil-modal-estadisticas" id="modalDeportistaEstadisticas"></div>
+
+            <!-- Especialidades y trayectoria -->
+            <div class="perfil-modal-detalles">
+                <div class="perfil-bloque">
+                    <h3>Especialidades técnicas</h3>
+                    <div class="perfil-especialidades" id="modalDeportistaEspecialidades"></div>
+                </div>
+
+                <div class="perfil-bloque">
+                    <h3>Logros destacados</h3>
+                    <ul class="perfil-logros-lista" id="modalDeportistaListaLogros"></ul>
+                </div>
+            </div>
+
+            <div class="perfil-modal-pie">
+                <div class="perfil-navegacion">
+                    <button type="button" class="boton boton-contorno" id="modalBtnAnterior">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i> Anterior
+                    </button>
+                    <button type="button" class="boton boton-contorno" id="modalBtnSiguiente">
+                        Siguiente <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <a href="sedes.html" class="boton boton-primario" id="modalBtnVerSede">
+                    <i class="fas fa-location-dot" aria-hidden="true"></i> Conocer su sede
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA COMPARTIDO CON PATROCINADORES OFICIALES -->
+    <footer class="pie-pagina" id="piePagina">
+        <div class="barra-colombia" aria-hidden="true">
+            <div class="franja-amarilla"></div>
+            <div class="franja-azul"></div>
+            <div class="franja-roja"></div>
+        </div>
+
+        <div class="contenedor">
+            <div class="pie-contenido">
+                <div class="pie-marca">
+                    <a href="../index.html" class="pie-logo">
+                        <div class="pie-logo-icono">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <span class="pie-logo-texto">LIGA MMA BOYACÁ</span>
+                    </a>
+                    <p class="pie-descripcion">
+                        Liga de Artes Marciales Mixtas de Boyacá. Fuerza, disciplina y respeto dentro y fuera del
+                        octágono.
+                    </p>
+                    <div class="pie-redes">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/573104567890" target="_blank" rel="noopener noreferrer"
+                            aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>LA LIGA</h4>
+                    <ul>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="sedes.html">Sedes</a></li>
+
+                        <li><a href="../inscripciones.html">Inscripciones</a></li>
+                    </ul>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>COMPETENCIA</h4>
+                    <ul>
+                        <li><a href="eventos.html">Eventos</a></li>
+                        <li><a href="eventos.html#torneos">Torneos</a></li>
+                        <li><a href="deportistas.html">Deportistas destacados</a></li>
+                        <li><a href="novedades.html">Novedades</a></li>
+                    </ul>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>CONTACTO</h4>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Cra. 10 #20-45, Tunja, Boyacá</span>
+                    </div>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+57 310 456 7890</span>
+                    </div>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>contacto@ligammaboyaca.co</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pie-patrocinadores">
+                <h4 class="patrocinadores-titulo">PATROCINADORES OFICIALES</h4>
+                <div class="patrocinadores-lista">
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 1</div>
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 2</div>
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 3</div>
+                </div>
+            </div>
+
+            <div class="pie-inferior">
+                <p>&copy; 2026 Liga de Artes Marciales Mixtas de Boyacá. Todos los derechos reservados.</p>
+                <p>
+                    <a href="#">Términos y condiciones</a> · <a href="#">Política de privacidad</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- VENTANA MODAL DE INICIO DE SESIÓN Y RECUPERACIÓN -->
+    <div class="modal-superposicion" id="modalLogin" role="dialog" aria-modal="true" aria-labelledby="tituloModalLogin">
+        <div class="modal-tarjeta">
+            <button type="button" class="modal-cerrar" id="cerrarModal" aria-label="Cerrar ventana">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="modal-logo">
+                <div class="modal-logo-icono">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <span class="modal-logo-texto">LIGA MMA BOYACÁ</span>
+            </div>
+
+            <div class="modal-vista activa" id="vistaLogin">
+                <h2 class="modal-titulo" id="tituloModalLogin">Iniciar Sesión</h2>
+                <form class="modal-formulario" id="formularioLogin" novalidate>
+                    <div class="grupo-formulario">
+                        <label for="correoLogin">Correo electrónico</label>
+                        <input type="email" id="correoLogin" name="correoLogin" placeholder="usuario@ligammaboyaca.co"
+                            required>
+                    </div>
+                    <div class="grupo-formulario">
+                        <label for="claveLogin">Contraseña</label>
+                        <input type="password" id="claveLogin" name="claveLogin" placeholder="Tu contraseña" required>
+                    </div>
+                    <button type="submit" class="boton-enviar-formulario">Iniciar Sesión</button>
+                </form>
+                <div class="modal-enlace-pie">
+                    <a href="#" id="mostrarRecuperar">¿Olvidaste tu contraseña?</a>
+                </div>
+            </div>
+
+            <div class="modal-vista" id="vistaRecuperar">
+                <h2 class="modal-titulo">Recuperar Contraseña</h2>
+                <form class="modal-formulario" id="formularioRecuperar" novalidate>
+                    <div class="grupo-formulario">
+                        <label for="correoRecuperar">Correo electrónico registrado</label>
+                        <input type="email" id="correoRecuperar" name="correoRecuperar"
+                            placeholder="usuario@ligammaboyaca.co" required>
+                    </div>
+                    <button type="submit" class="boton-enviar-formulario">Enviar enlace de recuperación</button>
+                </form>
+                <div class="modal-enlace-pie">
+                    <button type="button" class="boton-volver-login" id="mostrarLogin">
+                        <i class="fas fa-arrow-left"></i> Volver a iniciar sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÓN FLOTANTE PARA VOLVER ARRIBA -->
+    <button type="button" class="boton-subir" id="botonSubir" aria-label="Volver arriba">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts globales y módulo automatizado de Deportistas -->
+    <script src="../js/global.js"></script>
+    <script src="../js/deportistas.js"></script>
+</body>
+
+</html>

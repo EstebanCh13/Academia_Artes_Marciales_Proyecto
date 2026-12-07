@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 680" width="600" height="680" role="img" aria-label="Retrato deportivo de Daniela Vargas">
+  <defs>
+    <radialGradient id="luz5" cx="44%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.34"/>
+      <stop offset="56%" stop-color="#111d15" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#060907"/>
+    </radialGradient>
+    <linearGradient id="piel5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9e6d4d"/>
+      <stop offset="100%" stop-color="#5d3a24"/>
+    </linearGradient>
+    <linearGradient id="sombra5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="45%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#060807" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="680" fill="#060907"/>
+  <rect width="600" height="680" fill="url(#luz5)"/>
+  <path d="M122 680 C134 505, 188 430, 300 430 C412 430, 466 505, 478 680 Z" fill="url(#piel5)"/>
+  <path d="M198 454 L236 436 L258 544 L342 544 L364 436 L402 454 L416 680 L184 680 Z" fill="#101713" stroke="#2e7d32" stroke-width="2"/>
+  <rect x="266" y="346" width="68" height="90" rx="22" fill="#7c5036"/>
+  <ellipse cx="300" cy="252" rx="76" ry="96" fill="url(#piel5)"/>
+  <!-- Trenzas con cintas tricolor -->
+  <path d="M224 234 C224 148, 266 124, 300 124 C342 124, 378 154, 378 234 L394 352 L364 356 L354 202 C332 178, 268 178, 246 202 Z" fill="#0d1110"/>
+  <rect x="372" y="290" width="8" height="24" rx="2" fill="#FCD116"/>
+  <rect x="372" y="314" width="8" height="16" rx="2" fill="#003893"/>
+  <rect x="372" y="330" width="8" height="16" rx="2" fill="#CE1126"/>
+  <path d="M254 228 L286 236" stroke="#0d1110" stroke-width="5" stroke-linecap="round"/>
+  <path d="M346 228 L314 236" stroke="#0d1110" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="272" cy="246" rx="7.5" ry="4.5" fill="#0d1117"/>
+  <ellipse cx="328" cy="246" rx="7.5" ry="4.5" fill="#0d1117"/>
+  <!-- Guantes MMA -->
+  <g fill="#0e1316" stroke="#4caf50" stroke-width="2">
+    <rect x="150" y="386" width="104" height="118" rx="30" transform="rotate(-10 150 386)"/>
+    <rect x="336" y="394" width="104" height="118" rx="30" transform="rotate(8 336 394)"/>
+  </g>
+  <rect width="600" height="680" fill="url(#sombra5)"/>
+</svg>

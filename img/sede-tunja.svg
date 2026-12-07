@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Instalaciones de la Sede Tunja con octágono oficial y sacos de entrenamiento">
+  <defs>
+    <linearGradient id="bgTunja" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b100d"/>
+      <stop offset="55%" stop-color="#151d18"/>
+      <stop offset="100%" stop-color="#0a0e0c"/>
+    </linearGradient>
+    <radialGradient id="luzTecho" cx="48%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#e2f5e6" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#2e7d32" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tatami" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#232926"/>
+      <stop offset="100%" stop-color="#121614"/>
+    </linearGradient>
+    <pattern id="mallaOctagono" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M 14 0 L 0 0 0 14" fill="none" stroke="#94a3b8" stroke-width="0.9" stroke-opacity="0.32"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bgTunja)"/>
+  <rect width="800" height="500" fill="url(#luzTecho)"/>
+
+  <!-- Luces LED de techo -->
+  <g fill="#e2f8e9" opacity="0.72">
+    <rect x="110" y="26" width="120" height="6" rx="3"/>
+    <rect x="290" y="26" width="120" height="6" rx="3"/>
+    <rect x="470" y="26" width="120" height="6" rx="3"/>
+    <rect x="170" y="54" width="95" height="4" rx="2" opacity="0.5"/>
+    <rect x="350" y="54" width="95" height="4" rx="2" opacity="0.5"/>
+    <rect x="530" y="54" width="95" height="4" rx="2" opacity="0.5"/>
+  </g>
+
+  <!-- Pared trasera del gimnasio -->
+  <rect x="0" y="90" width="800" height="240" fill="#111613" opacity="0.75"/>
+  <text x="58" y="150" font-family="Oswald, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" opacity="0.16" letter-spacing="3">DISCIPLINA · FUERZA · RESPETO</text>
+
+  <!-- Piso tatami con cuadrícula -->
+  <polygon points="0,320 800,320 800,500 0,500" fill="url(#tatami)"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1.5">
+    <line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="0" y1="415" x2="800" y2="415"/>
+    <line x1="0" y1="475" x2="800" y2="475"/>
+    <line x1="160" y1="320" x2="80" y2="500"/>
+    <line x1="340" y1="320" x2="310" y2="500"/>
+    <line x1="520" y1="320" x2="560" y2="500"/>
+    <line x1="680" y1="320" x2="760" y2="500"/>
+  </g>
+
+  <!-- Octágono MMA a la izquierda -->
+  <g transform="translate(46, 156)">
+    <!-- Lona interior -->
+    <polygon points="40,185 110,145 270,145 340,185 320,232 60,232" fill="#1d2420" stroke="#2e7d32" stroke-width="3"/>
+    <ellipse cx="190" cy="190" rx="54" ry="18" fill="none" stroke="#fcd116" stroke-width="2" stroke-opacity="0.45"/>
+    <!-- Malla del octágono -->
+    <polygon points="40,185 40,55 110,25 110,145" fill="url(#mallaOctagono)" stroke="#334155" stroke-width="2"/>
+    <polygon points="110,145 110,25 270,25 270,145" fill="url(#mallaOctagono)" stroke="#334155" stroke-width="2"/>
+    <polygon points="270,145 270,25 340,55 340,185" fill="url(#mallaOctagono)" stroke="#334155" stroke-width="2"/>
+    <!-- Postes acolchados -->
+    <rect x="34" y="50" width="12" height="138" rx="4" fill="#0f172a" stroke="#2e7d32" stroke-width="1.5"/>
+    <rect x="104" y="20" width="12" height="130" rx="4" fill="#0f172a" stroke="#2e7d32" stroke-width="1.5"/>
+    <rect x="264" y="20" width="12" height="130" rx="4" fill="#0f172a" stroke="#2e7d32" stroke-width="1.5"/>
+    <rect x="334" y="50" width="12" height="138" rx="4" fill="#0f172a" stroke="#2e7d32" stroke-width="1.5"/>
+    <!-- Borde superior -->
+    <polyline points="40,55 110,25 270,25 340,55" fill="none" stroke="#1e293b" stroke-width="6"/>
+  </g>
+
+  <!-- Fila de sacos de entrenamiento a la derecha -->
+  <g>
+    <!-- Riel metálico -->
+    <line x1="490" y1="88" x2="770" y2="70" stroke="#475569" stroke-width="5"/>
+    <!-- Saco 1 -->
+    <line x1="530" y1="86" x2="530" y2="128" stroke="#64748b" stroke-width="2"/>
+    <rect x="514" y="128" width="32" height="125" rx="8" fill="#0f1411" stroke="#2e7d32" stroke-width="1.5"/>
+    <rect x="514" y="160" width="32" height="10" fill="#2e7d32" opacity="0.65"/>
+    <!-- Saco 2 -->
+    <line x1="600" y1="81" x2="600" y2="120" stroke="#64748b" stroke-width="2"/>
+    <rect x="582" y="120" width="36" height="140" rx="9" fill="#0f1411" stroke="#334155" stroke-width="1.5"/>
+    <rect x="582" y="156" width="36" height="10" fill="#fcd116" opacity="0.55"/>
+    <!-- Saco 3 -->
+    <line x1="676" y1="76" x2="676" y2="112" stroke="#64748b" stroke-width="2"/>
+    <rect x="656" y="112" width="40" height="155" rx="10" fill="#0c100e" stroke="#2e7d32" stroke-width="1.5"/>
+    <rect x="656" y="150" width="40" height="12" fill="#2e7d32" opacity="0.75"/>
+  </g>
+
+  <!-- Brillo inferior sutil -->
+  <rect x="0" y="450" width="800" height="50" fill="#000000" opacity="0.28"/>
+</svg>

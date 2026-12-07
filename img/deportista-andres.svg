@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 680" width="600" height="680" role="img" aria-label="Retrato deportivo de Andrés El Puma Rojas">
+  <defs>
+    <radialGradient id="luz1" cx="50%" cy="32%" r="60%">
+      <stop offset="0%" stop-color="#2e7d32" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#111814" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#070a08"/>
+    </radialGradient>
+    <linearGradient id="piel1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8d5b3e"/>
+      <stop offset="100%" stop-color="#4e2f1e"/>
+    </linearGradient>
+    <linearGradient id="sombra1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="45%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#060807" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="680" fill="#070a08"/>
+  <rect width="600" height="680" fill="url(#luz1)"/>
+  <!-- Reja tenue de fondo -->
+  <g stroke="#334155" stroke-opacity="0.18" stroke-width="2">
+    <line x1="120" y1="0" x2="120" y2="680"/>
+    <line x1="480" y1="0" x2="480" y2="680"/>
+    <line x1="0" y1="180" x2="600" y2="180"/>
+  </g>
+  <!-- Hombros y torso -->
+  <path d="M95 680 C105 495, 165 415, 300 415 C435 415, 495 495, 505 680 Z" fill="url(#piel1)"/>
+  <!-- Detalle bandera Colombia en hombro -->
+  <g transform="translate(432, 470) rotate(12)" opacity="0.82">
+    <rect width="46" height="10" rx="2" fill="#FCD116"/>
+    <rect y="10" width="46" height="6" fill="#003893"/>
+    <rect y="16" width="46" height="6" rx="1" fill="#CE1126"/>
+  </g>
+  <!-- Cuello y cabeza -->
+  <rect x="260" y="340" width="80" height="90" rx="24" fill="#6b422c"/>
+  <ellipse cx="300" cy="248" rx="84" ry="104" fill="url(#piel1)"/>
+  <!-- Cabello corto deportivo -->
+  <path d="M218 228 C216 146, 260 116, 308 118 C362 120, 386 156, 384 226 C366 178, 336 164, 294 166 C254 168, 234 188, 218 228 Z" fill="#0f1411"/>
+  <!-- Cejas y mirada enfocada -->
+  <path d="M248 226 L284 234" stroke="#0f1411" stroke-width="6" stroke-linecap="round"/>
+  <path d="M352 226 L316 234" stroke="#0f1411" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="268" cy="244" rx="8" ry="5" fill="#0d1117"/>
+  <ellipse cx="332" cy="244" rx="8" ry="5" fill="#0d1117"/>
+  <!-- Guantes MMA en guardia -->
+  <g fill="#111619" stroke="#2e7d32" stroke-width="2">
+    <rect x="135" y="382" width="112" height="128" rx="34" transform="rotate(-10 135 382)"/>
+    <rect x="330" y="395" width="112" height="128" rx="34" transform="rotate(8 330 395)"/>
+  </g>
+  <rect x="158" y="476" width="84" height="16" rx="4" fill="#2e7d32" opacity="0.8" transform="rotate(-10 158 476)"/>
+  <rect x="342" y="486" width="84" height="16" rx="4" fill="#2e7d32" opacity="0.8" transform="rotate(8 342 486)"/>
+  <rect width="600" height="680" fill="url(#sombra1)"/>
+</svg>

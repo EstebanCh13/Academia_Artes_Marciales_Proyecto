@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Entrenamiento de Striking y Lucha Olímpica en la Sede Sogamoso">
+  <defs>
+    <linearGradient id="bgSogamoso" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d0b"/>
+      <stop offset="55%" stop-color="#141c17"/>
+      <stop offset="100%" stop-color="#0b110e"/>
+    </linearGradient>
+    <radialGradient id="luzImpacto" cx="65%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#fcd116" stop-opacity="0.16"/>
+      <stop offset="45%" stop-color="#2e7d32" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bgSogamoso)"/>
+  <rect width="800" height="500" fill="url(#luzImpacto)"/>
+
+  <!-- Reja de octágono difuminada al fondo -->
+  <g stroke="#475569" stroke-opacity="0.22" stroke-width="2">
+    <line x1="60" y1="110" x2="460" y2="110"/>
+    <line x1="60" y1="110" x2="60" y2="390"/>
+    <line x1="220" y1="110" x2="220" y2="390"/>
+    <line x1="380" y1="110" x2="380" y2="390"/>
+  </g>
+
+  <!-- Piso de gimnasio -->
+  <rect x="0" y="370" width="800" height="130" fill="#121714"/>
+  <line x1="0" y1="370" x2="800" y2="370" stroke="#2e7d32" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- Saco pesado principal a la derecha -->
+  <g>
+    <line x1="595" y1="0" x2="595" y2="85" stroke="#64748b" stroke-width="5"/>
+    <rect x="530" y="85" width="130" height="315" rx="22" fill="#0d1210" stroke="#2e7d32" stroke-width="2.5"/>
+    <rect x="530" y="135" width="130" height="20" fill="#2e7d32" opacity="0.8"/>
+    <text x="595" y="232" text-anchor="middle" font-family="Oswald, Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff" opacity="0.25" letter-spacing="3">MMA</text>
+    <rect x="530" y="330" width="130" height="12" fill="#fcd116" opacity="0.5"/>
+  </g>
+
+  <!-- Silueta dinámica de peleador conectando golpe recto -->
+  <g transform="translate(150, 110)">
+    <!-- Cabeza -->
+    <circle cx="170" cy="58" r="30" fill="#1e293b" stroke="#4caf50" stroke-width="2" stroke-opacity="0.5"/>
+    <!-- Torso y guardia -->
+    <path d="M 122 96 C 148 84, 194 88, 214 114 L 222 238 L 128 242 L 106 146 Z" fill="#145328" stroke="#86efac" stroke-width="1.5" stroke-opacity="0.45"/>
+    <!-- Brazo izquierdo extendido hacia el saco -->
+    <path d="M 192 108 L 352 102 L 354 128 L 194 134 Z" fill="#1e293b"/>
+    <!-- Guante de impacto -->
+    <rect x="342" y="92" width="44" height="42" rx="14" fill="#0f172a" stroke="#fcd116" stroke-width="2.5"/>
+    <!-- Piernas en guardia -->
+    <path d="M 134 236 L 96 362 L 132 362 L 170 242 Z" fill="#0f172a"/>
+    <path d="M 182 236 L 238 362 L 274 362 L 218 236 Z" fill="#0f172a"/>
+  </g>
+
+  <!-- Ondas sutiles de impacto -->
+  <g fill="none" stroke="#fcd116" stroke-linecap="round" opacity="0.45">
+    <path d="M 526 196 Q 512 222 526 248" stroke-width="3"/>
+    <path d="M 512 184 Q 492 222 512 260" stroke-width="2" opacity="0.6"/>
+  </g>
+</svg>

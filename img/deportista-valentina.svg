@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 680" width="600" height="680" role="img" aria-label="Retrato deportivo de Valentina La Fiera Cárdenas">
+  <defs>
+    <radialGradient id="luz2" cx="50%" cy="30%" r="58%">
+      <stop offset="0%" stop-color="#fcd116" stop-opacity="0.18"/>
+      <stop offset="52%" stop-color="#142219" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#060907"/>
+    </radialGradient>
+    <linearGradient id="piel2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9e6c4b"/>
+      <stop offset="100%" stop-color="#5d3b27"/>
+    </linearGradient>
+    <linearGradient id="sombra2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="45%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#060807" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="680" fill="#060907"/>
+  <rect width="600" height="680" fill="url(#luz2)"/>
+  <!-- Coleta alta -->
+  <path d="M274 114 C315 86, 368 118, 376 196 C355 154, 326 140, 274 134 Z" fill="#101412"/>
+  <!-- Hombros y top deportivo -->
+  <path d="M120 680 C130 505, 185 430, 300 430 C415 430, 470 505, 480 680 Z" fill="url(#piel2)"/>
+  <path d="M196 452 L236 434 L256 540 L344 540 L364 434 L404 452 L420 680 L180 680 Z" fill="#111815" stroke="#2e7d32" stroke-width="2"/>
+  <!-- Bandera hombro -->
+  <g transform="translate(414, 492) rotate(10)" opacity="0.85">
+    <rect width="42" height="9" rx="2" fill="#FCD116"/>
+    <rect y="9" width="42" height="5" fill="#003893"/>
+    <rect y="14" width="42" height="5" rx="1" fill="#CE1126"/>
+  </g>
+  <!-- Cuello y rostro -->
+  <rect x="266" y="346" width="68" height="92" rx="22" fill="#7c5036"/>
+  <ellipse cx="300" cy="252" rx="76" ry="96" fill="url(#piel2)"/>
+  <path d="M224 236 C222 152, 268 128, 302 128 C344 128, 378 158, 376 236 C356 184, 328 172, 300 172 C272 172, 244 186, 224 236 Z" fill="#0d1110"/>
+  <!-- Mirada -->
+  <path d="M254 230 L286 238" stroke="#0d1110" stroke-width="5" stroke-linecap="round"/>
+  <path d="M346 230 L314 238" stroke="#0d1110" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="272" cy="248" rx="7.5" ry="4.5" fill="#0d1117"/>
+  <ellipse cx="328" cy="248" rx="7.5" ry="4.5" fill="#0d1117"/>
+  <!-- Guantes MMA -->
+  <g fill="#0f1417" stroke="#fcd116" stroke-width="1.8">
+    <rect x="155" y="378" width="102" height="118" rx="30" transform="rotate(-8 155 378)"/>
+    <rect x="336" y="388" width="102" height="118" rx="30" transform="rotate(8 336 388)"/>
+  </g>
+  <rect width="600" height="680" fill="url(#sombra2)"/>
+</svg>

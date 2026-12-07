@@ -1,0 +1,979 @@
+:root {
+    --verde-liga: #2E7D32;
+    --verde-liga-oscuro: #145328;
+    --amarillo-colombia: #FCD116;
+    --texto-principal: #161b22;
+    --texto-secundario: #4a5568;
+    --texto-suave: #64748b;
+    --borde-suave: #e2e8f0;
+    --fondo-claro: #f8fafc;
+    --sombra-tarjeta: 0 12px 34px rgba(15, 23, 42, 0.07);
+    --sombra-tarjeta-hover: 0 18px 42px rgba(15, 23, 42, 0.12);
+    --radio-tarjeta: 16px;
+}
+
+/* Utilidad accesible para ocultar encabezados semánticos visualmente */
+.solo-lectura {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* BANNER INTERNO SUPERIOR (COHERENTE CON NOSOTROS) */
+.banner-interno {
+    position: relative;
+    padding: 135px 0 68px;
+    background:
+        radial-gradient(circle at 82% 55%, rgba(46, 125, 50, 0.36) 0%, transparent 55%),
+        linear-gradient(120deg, #0b110e 0%, #132119 55%, #0c1410 100%);
+    overflow: hidden;
+}
+
+.banner-superposicion {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(8, 12, 10, 0.85) 0%, rgba(8, 12, 10, 0.35) 100%);
+    pointer-events: none;
+}
+
+.banner-contenido {
+    position: relative;
+    z-index: 2;
+}
+
+.miga-pan {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.58);
+    margin-bottom: 14px;
+}
+
+.miga-pan a {
+    color: rgba(255, 255, 255, 0.68);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.miga-pan a:hover {
+    color: var(--amarillo-colombia);
+}
+
+.miga-pan i {
+    font-size: 0.55rem;
+}
+
+.insignia-colores {
+    display: flex;
+    gap: 4px;
+}
+
+.insignia-colores span {
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+}
+
+.insignia-colores span:nth-child(1) {
+    background: #FCD116;
+}
+
+.insignia-colores span:nth-child(2) {
+    background: #003893;
+}
+
+.insignia-colores span:nth-child(3) {
+    background: #CE1126;
+}
+
+.banner-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 1;
+    margin: 12px 0 14px;
+}
+
+.banner-subtitulo {
+    font-size: 0.98rem;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 580px;
+}
+
+/* BARRA DE FILTROS INTELIGENTES DE SEDES */
+.sedes-seccion {
+    padding: 58px 0 84px;
+    background: #ffffff;
+}
+
+.sedes-controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 16px 20px;
+    margin-bottom: 36px;
+    background: var(--fondo-claro);
+    border: 1px solid var(--borde-suave);
+    border-radius: 14px;
+}
+
+.controles-ciudades {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.filtro-ciudad-boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--texto-secundario);
+    background: #ffffff;
+    border: 1px solid var(--borde-suave);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.filtro-ciudad-boton:hover {
+    border-color: var(--verde-liga);
+    color: var(--verde-liga-oscuro);
+}
+
+.filtro-ciudad-boton.activo {
+    background: var(--verde-liga-oscuro);
+    border-color: var(--verde-liga-oscuro);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(20, 83, 40, 0.22);
+}
+
+.controles-herramientas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.filtro-actividad-grupo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filtro-etiqueta {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--texto-suave);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filtro-etiqueta i {
+    color: var(--verde-liga);
+}
+
+.filtro-selector {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--texto-principal);
+    background: #ffffff;
+    border: 1px solid var(--borde-suave);
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.filtro-selector:focus {
+    border-color: var(--verde-liga);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.14);
+}
+
+.conteo-resultados {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+}
+
+/* LISTADO Y TARJETAS HORIZONTALES ALTERNADAS DE SEDES */
+.sedes-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+}
+
+.tarjeta-sede-detalle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #ffffff;
+    border: 1px solid var(--borde-suave);
+    border-radius: var(--radio-tarjeta);
+    overflow: hidden;
+    box-shadow: var(--sombra-tarjeta);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-sede-detalle:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-tarjeta-hover);
+}
+
+/* Tarjeta impar: fotografía izquierda + línea verde separadora + contenido derecha */
+.tarjeta-sede-detalle.tarjeta-impar .sede-imagen-contenedor {
+    border-right: 4px solid var(--verde-liga);
+}
+
+/* Tarjeta par: barra verde en el borde izquierdo + contenido izquierda + foto derecha */
+.tarjeta-sede-detalle.tarjeta-par {
+    border-left: 4px solid var(--verde-liga);
+}
+
+.tarjeta-sede-detalle.tarjeta-par .sede-imagen-contenedor {
+    order: 2;
+    border-left: 1px solid var(--borde-suave);
+}
+
+.tarjeta-sede-detalle.tarjeta-par .sede-info {
+    order: 1;
+}
+
+/* Contenedor multimedia de la fotografía de sede */
+.sede-imagen-contenedor {
+    position: relative;
+    min-height: 360px;
+    background: #0d1410;
+    overflow: hidden;
+}
+
+.sede-imagen-contenedor img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s ease;
+}
+
+.tarjeta-sede-detalle:hover .sede-imagen-contenedor img {
+    transform: scale(1.03);
+}
+
+/* Gradiente discreto inferior para legibilidad de etiqueta sobre foto */
+.sede-imagen-contenedor::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(8, 12, 10, 0.72) 100%);
+    pointer-events: none;
+}
+
+.sede-etiqueta-foto {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: rgba(11, 17, 14, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+}
+
+.sede-etiqueta-foto i {
+    color: var(--amarillo-colombia);
+}
+
+/* Respaldo visual automático si no cargara alguna imagen */
+.sede-imagen-respaldo {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #0d1410 0%, #1c2e22 100%);
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 2.2rem;
+}
+
+.sede-imagen-respaldo span {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Bloque informativo derecho o izquierdo de cada sede */
+.sede-info {
+    padding: 36px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.sede-cabecera-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.sede-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.05;
+    color: var(--texto-principal);
+}
+
+.sede-insignia-principal {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 13px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--texto-principal);
+    background: var(--amarillo-colombia);
+    border-radius: 999px;
+}
+
+/* Indicador en vivo de apertura de sede */
+.estado-apertura {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border-radius: 999px;
+    margin-left: auto;
+}
+
+.estado-apertura::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.estado-apertura.abierta {
+    background: #ecfdf5;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.estado-apertura.abierta::before {
+    background: #22c55e;
+}
+
+.estado-apertura.cerrada {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+.estado-apertura.cerrada::before {
+    background: #94a3b8;
+}
+
+/* Lista de datos de contacto y horario */
+.sede-datos-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-bottom: 22px;
+}
+
+.sede-dato-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--texto-secundario);
+}
+
+.sede-dato-item i.icono-dato {
+    width: 18px;
+    text-align: center;
+    color: var(--verde-liga);
+    font-size: 0.92rem;
+    flex-shrink: 0;
+}
+
+.sede-dato-item a {
+    color: var(--texto-secundario);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.sede-dato-item a:hover {
+    color: var(--verde-liga-oscuro);
+    text-decoration: underline;
+}
+
+.boton-copiar-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+    background: var(--fondo-claro);
+    border: 1px solid var(--borde-suave);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.boton-copiar-mini:hover {
+    color: var(--verde-liga-oscuro);
+    border-color: var(--verde-liga);
+    background: #f0fdf4;
+}
+
+/* Bloque de actividades en la sede */
+.sede-actividades-bloque {
+    margin-bottom: 24px;
+}
+
+.sede-actividades-titulo {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--texto-suave);
+    margin-bottom: 10px;
+}
+
+.sede-actividades-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.actividad-pill {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #1e293b;
+    background: var(--fondo-claro);
+    border: 1px solid var(--borde-suave);
+    border-radius: 999px;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.actividad-pill:hover {
+    border-color: var(--verde-liga);
+    color: var(--verde-liga-oscuro);
+    background: #f0fdf4;
+}
+
+.actividad-pill.resaltada {
+    background: var(--verde-liga-oscuro);
+    border-color: var(--verde-liga-oscuro);
+    color: #ffffff;
+}
+
+/* Acciones inferiores de la tarjeta */
+.sede-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    padding-top: 4px;
+}
+
+.boton-como-llegar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    background: none;
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--verde-liga-oscuro);
+    cursor: pointer;
+    transition: color 0.25s ease, gap 0.25s ease;
+}
+
+.boton-como-llegar:hover {
+    color: var(--verde-liga);
+    gap: 12px;
+}
+
+.boton-horarios-secundario {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--texto-secundario);
+    background: var(--fondo-claro);
+    border: 1px solid var(--borde-suave);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.boton-horarios-secundario:hover {
+    color: var(--texto-principal);
+    border-color: #cbd5e1;
+    background: #eef2f6;
+}
+
+/* Estado vacío si los filtros no devuelven resultados */
+.estado-vacio {
+    text-align: center;
+    padding: 60px 24px;
+    background: var(--fondo-claro);
+    border: 1px dashed #cbd5e1;
+    border-radius: var(--radio-tarjeta);
+}
+
+.estado-vacio[hidden] {
+    display: none;
+}
+
+.estado-vacio i {
+    font-size: 2.5rem;
+    color: var(--verde-liga);
+    margin-bottom: 14px;
+}
+
+.estado-vacio h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    color: var(--texto-principal);
+    margin-bottom: 8px;
+}
+
+.estado-vacio p {
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+    margin-bottom: 20px;
+}
+
+.aviso-sin-js {
+    padding: 24px;
+    text-align: center;
+    background: var(--fondo-claro);
+    border: 1px solid var(--borde-suave);
+    border-radius: 12px;
+    color: var(--texto-secundario);
+}
+
+/* FRANJA COMPACTA DE CLASE DE PRUEBA */
+.sedes-franja-cta {
+    padding: 0 0 82px;
+    background: #ffffff;
+}
+
+.cta-caja {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 36px 42px;
+    border-radius: var(--radio-tarjeta);
+    background: linear-gradient(120deg, #0d1610 0%, #144d29 100%);
+    color: #ffffff;
+    box-shadow: 0 14px 36px rgba(13, 22, 16, 0.16);
+}
+
+.cta-texto .subtitulo-seccion {
+    color: var(--amarillo-colombia);
+}
+
+.cta-texto .subtitulo-seccion::before {
+    background: var(--amarillo-colombia);
+}
+
+.cta-texto h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 8px;
+}
+
+.cta-texto p {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 600px;
+}
+
+.cta-acciones {
+    flex-shrink: 0;
+}
+
+/* MODAL INTERACTIVO DE UBICACIÓN Y HORARIOS DE SEDE */
+.modal-sede-capa {
+    padding: 20px;
+}
+
+.modal-sede-tarjeta {
+    max-width: 760px;
+    padding: 32px 34px;
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.modal-sede-cabecera {
+    padding-right: 40px;
+    margin-bottom: 20px;
+}
+
+.modal-sede-titulo-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.modal-sede-titulo-fila .estado-apertura {
+    margin-left: 0;
+}
+
+.modal-sede-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--texto-principal);
+}
+
+.modal-sede-direccion-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--texto-secundario);
+}
+
+.modal-sede-direccion-fila i.fa-map-marker-alt {
+    color: var(--verde-liga);
+}
+
+.modal-sede-pestanas {
+    display: flex;
+    gap: 10px;
+    border-bottom: 1px solid var(--borde-suave);
+    margin-bottom: 20px;
+}
+
+.pestana-boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--texto-suave);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pestana-boton:hover {
+    color: var(--texto-principal);
+}
+
+.pestana-boton.activa {
+    color: var(--verde-liga-oscuro);
+    border-bottom-color: var(--verde-liga);
+}
+
+.modal-sede-panel[hidden] {
+    display: none;
+}
+
+.mapa-contenedor {
+    width: 100%;
+    height: 270px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--borde-suave);
+    background: #eef2f6;
+    margin-bottom: 16px;
+}
+
+.mapa-contenedor iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.indicaciones-caja {
+    padding: 16px 18px;
+    background: var(--fondo-claro);
+    border: 1px solid var(--borde-suave);
+    border-left: 4px solid var(--verde-liga);
+    border-radius: 10px;
+}
+
+.indicaciones-caja h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: var(--texto-principal);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.indicaciones-caja h3 i {
+    color: var(--verde-liga);
+}
+
+.indicaciones-caja p {
+    font-size: 0.86rem;
+    color: var(--texto-secundario);
+    line-height: 1.55;
+}
+
+.horarios-nota {
+    font-size: 0.86rem;
+    color: var(--texto-secundario);
+    margin-bottom: 14px;
+}
+
+.tabla-horarios-envoltura {
+    overflow-x: auto;
+    border: 1px solid var(--borde-suave);
+    border-radius: 10px;
+}
+
+.tabla-horarios {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    text-align: left;
+}
+
+.tabla-horarios th {
+    background: var(--fondo-claro);
+    color: var(--texto-principal);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+.tabla-horarios td {
+    padding: 12px 14px;
+    color: var(--texto-secundario);
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.tabla-horarios tr:last-child td {
+    border-bottom: none;
+}
+
+.modal-sede-pie {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--borde-suave);
+}
+
+.modal-sede-pie .boton {
+    padding: 12px 20px;
+    font-size: 0.76rem;
+}
+
+.boton-secundario-oscuro {
+    background: #0d1610;
+    color: #ffffff;
+}
+
+.boton-secundario-oscuro:hover {
+    background: #1b2d22;
+    transform: translateY(-2px);
+}
+
+.boton-contorno {
+    background: #ffffff;
+    color: var(--texto-principal);
+    border: 1px solid var(--borde-suave);
+}
+
+.boton-contorno:hover {
+    border-color: var(--verde-liga);
+    color: var(--verde-liga-oscuro);
+}
+
+/* TOAST DE CONFIRMACIÓN ACCESIBLE */
+.toast-notificacion {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translate(-50%, 24px);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: #0d1610;
+    color: #ffffff;
+    border: 1px solid rgba(252, 209, 22, 0.35);
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+    z-index: 2500;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.28s ease;
+}
+
+.toast-notificacion.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.toast-notificacion i {
+    color: var(--amarillo-colombia);
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .tarjeta-sede-detalle {
+        grid-template-columns: 1fr;
+    }
+
+    /* En tableta y móvil la fotografía siempre aparece arriba */
+    .tarjeta-sede-detalle.tarjeta-impar .sede-imagen-contenedor,
+    .tarjeta-sede-detalle.tarjeta-par .sede-imagen-contenedor {
+        order: 1;
+        border-right: none;
+        border-left: none;
+        border-bottom: 4px solid var(--verde-liga);
+        min-height: 270px;
+    }
+
+    .tarjeta-sede-detalle.tarjeta-par {
+        border-left: 1px solid var(--borde-suave);
+    }
+
+    .tarjeta-sede-detalle.tarjeta-par .sede-info {
+        order: 2;
+    }
+
+    .sede-info {
+        padding: 28px;
+    }
+
+    .cta-caja {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .banner-titulo {
+        font-size: 2.8rem;
+    }
+
+    .sedes-seccion {
+        padding: 40px 0 64px;
+    }
+
+    .sedes-controles {
+        padding: 14px;
+    }
+
+    .controles-herramientas {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .sede-imagen-contenedor {
+        min-height: 220px;
+    }
+
+    .sede-info {
+        padding: 24px 20px;
+    }
+
+    .sede-titulo {
+        font-size: 1.75rem;
+    }
+
+    .estado-apertura {
+        margin-left: 0;
+    }
+
+    .modal-sede-tarjeta {
+        padding: 24px 20px;
+    }
+
+    .modal-sede-pie .boton {
+        width: 100%;
+        justify-content: center;
+    }
+}
