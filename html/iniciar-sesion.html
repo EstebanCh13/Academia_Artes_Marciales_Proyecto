@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | Liga MMA Boyacá - Colombia</title>
+    <meta name="description"
+        content="Acceso oficial al panel de la Liga de Artes Marciales Mixtas de Boyacá para administradores, maestros y deportistas. Recuperación segura de contraseña.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/iniciar-sesion.css">
+</head>
+
+<body class="pagina-acceso">
+
+    <!-- CONTENEDOR PRINCIPAL DE PANTALLA DIVIDIDA (SIN IMÁGENES EXTERNAS) -->
+    <main class="acceso-escenario">
+
+        <!-- Fondo atmosférico con patrón geométrico de octágono y luz verde esmeralda -->
+        <div class="acceso-fondo-decorativo" aria-hidden="true">
+            <div class="acceso-malla-octagono"></div>
+            <div class="acceso-emblema-fondo">
+                <i class="fas fa-shield-halved"></i>
+            </div>
+        </div>
+
+        <div class="acceso-cuadricula">
+
+            <!-- COLUMNA IZQUIERDA: IDENTIDAD INSTITUCIONAL Y MENSAJE DINÁMICO POR VISTA -->
+            <section class="acceso-presentacion" aria-label="Información institucional de acceso">
+                <header class="acceso-cabecera-marca">
+                    <a href="../index.html" class="marca-enlace" aria-label="Volver al inicio de Liga MMA Boyacá">
+                        <span class="marca-escudo">
+                            <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                        </span>
+                        <span class="marca-textos">
+                            <strong>LIGA DE MMA</strong>
+                            <small>DE BOYACÁ · COLOMBIA</small>
+                        </span>
+                    </a>
+
+                    <a href="../index.html" class="enlace-volver-sitio">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i> Volver al sitio
+                    </a>
+                </header>
+
+                <!-- Bloque central que cambia su mensaje entre Iniciar Sesión y Recuperar Acceso -->
+                <div class="presentacion-cuerpo">
+                    <div class="presentacion-etiqueta">
+                        <div class="insignia-colores" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span id="textoEtiquetaLateral">PANEL OFICIAL</span>
+                    </div>
+
+                    <h1 class="presentacion-titulo" id="tituloLateral">
+                        ENTRA A<br><span>TU ESQUINA</span>
+                    </h1>
+
+                    <p class="presentacion-descripcion" id="descripcionLateral">
+                        Administradores, maestros, alumnos y aspirantes ingresan desde aquí para seguir su camino
+                        en la Liga.
+                    </p>
+
+                    <!-- Resumen limpio de los perfiles que ingresan al sistema -->
+                    <div class="roles-capsula" aria-label="Perfiles con acceso al panel">
+                        <div class="rol-item">
+                            <strong>Admin</strong>
+                            <span>Gestión</span>
+                        </div>
+                        <div class="rol-item">
+                            <strong>Maestros</strong>
+                            <span>Clases</span>
+                        </div>
+                        <div class="rol-item">
+                            <strong>Alumnos</strong>
+                            <span>Progreso</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUMNA DERECHA: TARJETA DE INICIO DE SESIÓN Y RECUPERACIÓN -->
+            <section class="acceso-panel-formulario" aria-label="Formulario de acceso y recuperación">
+                <div class="acceso-tarjeta">
+
+                    <!-- VISTA 1: INICIAR SESIÓN -->
+                    <div class="vista-acceso activa" id="vistaIniciarSesion">
+                        <div class="tarjeta-icono-superior" aria-hidden="true">
+                            <i class="fas fa-right-to-bracket"></i>
+                        </div>
+
+                        <h2 class="tarjeta-titulo">INICIAR SESIÓN</h2>
+                        <p class="tarjeta-subtitulo">Accede a tu panel con tu documento o correo.</p>
+
+                        <!-- Alerta general para errores de validación o credenciales -->
+                        <div class="alerta-formulario" id="alertaLogin" role="alert" hidden></div>
+
+                        <form class="formulario-acceso" id="formularioAcceso" novalidate>
+                            <div class="campo-acceso">
+                                <label for="identificadorLogin">DOCUMENTO O CORREO</label>
+                                <div class="entrada-con-icono">
+                                    <i class="far fa-id-card icono-izquierdo" aria-hidden="true"></i>
+                                    <input type="text" id="identificadorLogin" name="identificadorLogin"
+                                        placeholder="1052345678 o tu@correo.com" autocomplete="username" required>
+                                </div>
+                                <span class="error-campo" id="error-identificadorLogin"></span>
+                            </div>
+
+                            <div class="campo-acceso">
+                                <div class="etiqueta-con-accion">
+                                    <label for="claveAcceso">CONTRASEÑA</label>
+                                    <button type="button" class="enlace-olvide" id="irARecuperar">
+                                        ¿Olvidaste tu contraseña?
+                                    </button>
+                                </div>
+                                <div class="entrada-con-icono">
+                                    <i class="fas fa-key icono-izquierdo" aria-hidden="true"></i>
+                                    <input type="password" id="claveAcceso" name="claveAcceso"
+                                        placeholder="Tu contraseña" autocomplete="current-password" required>
+                                    <button type="button" class="boton-ver-clave" id="toggleClaveAcceso"
+                                        aria-label="Mostrar u ocultar contraseña" aria-pressed="false">
+                                        <i class="far fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                                <span class="error-campo" id="error-claveAcceso"></span>
+                            </div>
+
+                            <label class="casilla-recordar" for="recordarUsuario">
+                                <input type="checkbox" id="recordarUsuario" name="recordarUsuario">
+                                <span>Recordar mi documento o correo</span>
+                            </label>
+
+                            <!-- CAPTCHA visual interactivo para verificar acceso humano -->
+                            <div class="captcha-bloque" id="captchaBloqueLogin">
+                                <div class="captcha-cabecera">
+                                    <label for="inputCaptchaLogin">VERIFICACIÓN DE SEGURIDAD (CAPTCHA)</label>
+                                    <button type="button" class="boton-recargar-captcha" id="recargarCaptchaLogin"
+                                        title="Generar nuevo código" aria-label="Generar nuevo código CAPTCHA">
+                                        <i class="fas fa-arrows-rotate" aria-hidden="true"></i> Nuevo código
+                                    </button>
+                                </div>
+
+                                <div class="captcha-fila">
+                                    <div class="captcha-lienzo-caja">
+                                        <canvas id="canvasCaptchaLogin" width="176" height="48"
+                                            aria-label="Código de verificación visual"></canvas>
+                                    </div>
+                                    <input type="text" id="inputCaptchaLogin" class="captcha-input" maxlength="6"
+                                        placeholder="Escribe el código" autocomplete="off" spellcheck="false" required>
+                                </div>
+                                <span class="error-campo" id="error-inputCaptchaLogin"></span>
+                            </div>
+
+                            <button type="submit" class="boton-principal-acceso" id="botonSubmitLogin">
+                                INGRESAR <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </form>
+
+                        <div class="pie-tarjeta-acceso">
+                            <span>¿Aún no haces parte de la Liga?</span>
+                            <a href="../inscripciones.html">Inscríbete aquí <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- VISTA 2: RECUPERAR CONTRASEÑA -->
+                    <div class="vista-acceso" id="vistaRecuperarClave" hidden>
+                        <button type="button" class="boton-volver-login-vista" id="volverALogin">
+                            <i class="fas fa-arrow-left" aria-hidden="true"></i> Volver a iniciar sesión
+                        </button>
+
+                        <div class="tarjeta-icono-superior" aria-hidden="true">
+                            <i class="fas fa-key"></i>
+                        </div>
+
+                        <h2 class="tarjeta-titulo">RECUPERAR ACCESO</h2>
+                        <p class="tarjeta-subtitulo">
+                            Escribe el correo de tu cuenta y te enviaremos un enlace para crear una nueva contraseña.
+                        </p>
+
+                        <div class="alerta-formulario" id="alertaRecuperar" role="alert" hidden></div>
+
+                        <form class="formulario-acceso" id="formularioRecuperarAcceso" novalidate>
+                            <div class="campo-acceso">
+                                <label for="correoRecuperacion">CORREO REGISTRADO</label>
+                                <div class="entrada-con-icono">
+                                    <i class="far fa-envelope icono-izquierdo" aria-hidden="true"></i>
+                                    <input type="email" id="correoRecuperacion" name="correoRecuperacion"
+                                        placeholder="tu@correo.com" autocomplete="email" required>
+                                </div>
+                                <span class="error-campo" id="error-correoRecuperacion"></span>
+                            </div>
+
+                            <!-- CAPTCHA compartido para proteger el envío de enlaces de recuperación -->
+                            <div class="captcha-bloque" id="captchaBloqueRecuperar">
+                                <div class="captcha-cabecera">
+                                    <label for="inputCaptchaRecuperar">VERIFICACIÓN DE SEGURIDAD (CAPTCHA)</label>
+                                    <button type="button" class="boton-recargar-captcha" id="recargarCaptchaRecuperar"
+                                        title="Generar nuevo código" aria-label="Generar nuevo código CAPTCHA">
+                                        <i class="fas fa-arrows-rotate" aria-hidden="true"></i> Nuevo código
+                                    </button>
+                                </div>
+
+                                <div class="captcha-fila">
+                                    <div class="captcha-lienzo-caja">
+                                        <canvas id="canvasCaptchaRecuperar" width="176" height="48"
+                                            aria-label="Código de verificación visual"></canvas>
+                                    </div>
+                                    <input type="text" id="inputCaptchaRecuperar" class="captcha-input" maxlength="6"
+                                        placeholder="Escribe el código" autocomplete="off" spellcheck="false" required>
+                                </div>
+                                <span class="error-campo" id="error-inputCaptchaRecuperar"></span>
+                            </div>
+
+                            <button type="submit" class="boton-principal-acceso" id="botonSubmitRecuperar">
+                                ENVIAR ENLACE <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                            </button>
+                        </form>
+
+                        <!-- Confirmación limpia tras enviar el correo de recuperación -->
+                        <div class="confirmacion-recuperacion" id="cajaConfirmacionRecuperar" hidden aria-live="polite">
+                            <div class="confirmacion-icono-verde">
+                                <i class="fas fa-envelope-circle-check" aria-hidden="true"></i>
+                            </div>
+                            <h3>¡ENLACE ENVIADO!</h3>
+                            <p id="mensajeConfirmacionRecuperar"></p>
+                            <div class="acciones-confirmacion-rec">
+                                <button type="button" class="boton-principal-acceso" id="botonVolverDesdeConfirmacion">
+                                    VOLVER A INICIAR SESIÓN
+                                </button>
+                                <button type="button" class="boton-secundario-acceso" id="botonReenviarEnlace">
+                                    Reenviar enlace
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VISTA 3: SESIÓN VERIFICADA (CONFIRMACIÓN ANTES DE CONECTAR PANEL BACKEND) -->
+                    <div class="vista-acceso" id="vistaSesionIniciada" hidden aria-live="polite">
+                        <div class="confirmacion-icono-verde grande">
+                            <i class="fas fa-shield-check" aria-hidden="true"></i>
+                        </div>
+                        <span class="badge-acceso-verificado">ACCESO VERIFICADO</span>
+                        <h2 class="tarjeta-titulo" id="tituloBienvenidaAcceso">¡BIENVENIDO AL PANEL!</h2>
+                        <p class="tarjeta-subtitulo" id="mensajeBienvenidaAcceso"></p>
+
+                        <div class="ficha-sesion-simulada" id="fichaSesionDetalle"></div>
+
+                        <div class="acciones-confirmacion-rec">
+                            <a href="../index.html" class="boton-principal-acceso enlace-boton">
+                                IR AL SITIO PRINCIPAL <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                            <button type="button" class="boton-secundario-acceso" id="botonCerrarSesionDemo">
+                                Cambiar de cuenta
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- PIE DE PÁGINA COMPARTIDO CON PATROCINADORES OFICIALES -->
+    <footer class="pie-pagina" id="piePagina">
+        <!-- Barra tricolor de la bandera de Colombia en la parte superior del pie -->
+        <div class="barra-colombia" aria-hidden="true">
+            <div class="franja-amarilla"></div>
+            <div class="franja-azul"></div>
+            <div class="franja-roja"></div>
+        </div>
+
+        <div class="contenedor">
+            <div class="pie-contenido">
+                <div class="pie-marca">
+                    <a href="../index.html" class="pie-logo">
+                        <div class="pie-logo-icono">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <span class="pie-logo-texto">LIGA MMA BOYACÁ</span>
+                    </a>
+                    <p class="pie-descripcion">
+                        Liga de Artes Marciales Mixtas de Boyacá. Fuerza, disciplina y respeto dentro y fuera del
+                        octágono.
+                    </p>
+                    <div class="pie-redes">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/573104567890" target="_blank" rel="noopener noreferrer"
+                            aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>LA LIGA</h4>
+                    <ul>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="sedes.html">Sedes</a></li>
+                        <li><a href="../index.html#profesores">Profesores</a></li>
+                        <li><a href="../inscripciones.html">Inscripciones</a></li>
+                    </ul>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>COMPETENCIA</h4>
+                    <ul>
+                        <li><a href="eventos.html">Eventos</a></li>
+                        <li><a href="eventos.html#torneos">Torneos</a></li>
+                        <li><a href="deportistas.html">Deportistas destacados</a></li>
+                        <li><a href="novedades.html">Novedades</a></li>
+                    </ul>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>CONTACTO</h4>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Cra. 10 #20-45, Tunja, Boyacá</span>
+                    </div>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+57 310 456 7890</span>
+                    </div>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>contacto@ligammaboyaca.co</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pie-patrocinadores">
+                <h4 class="patrocinadores-titulo">PATROCINADORES OFICIALES</h4>
+                <div class="patrocinadores-lista">
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 1</div>
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 2</div>
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 3</div>
+                </div>
+            </div>
+
+            <div class="pie-inferior">
+                <p>&copy; 2026 Liga de Artes Marciales Mixtas de Boyacá. Todos los derechos reservados.</p>
+                <p>
+                    <a href="#">Términos y condiciones</a> · <a href="#">Política de privacidad</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE PARA VOLVER ARRIBA -->
+    <button type="button" class="boton-subir" id="botonSubir" aria-label="Volver arriba">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts globales y módulo de acceso -->
+    <script src="../js/global.js"></script>
+    <script src="../js/iniciar-sesion.js"></script>
+</body>
+
+</html>

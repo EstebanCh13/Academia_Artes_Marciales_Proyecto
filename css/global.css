@@ -297,6 +297,7 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 8px;
     cursor: pointer;
+    text-decoration: none;
     transition: all 0.3s ease;
     white-space: nowrap;
 }
@@ -397,7 +398,16 @@ body {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1.5px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     cursor: pointer;
+}
+
+.menu-movil .boton-login-movil:hover {
+    color: #ffffff;
+    background: #1b5e20;
 }
 
 /* Pie de página clásico de 4 columnas con apartado de Patrocinadores Oficiales */
@@ -779,6 +789,7 @@ body {
     border: none;
     border-radius: 8px;
     cursor: pointer;
+    text-decoration: none;
     transition: all 0.3s ease;
     margin-top: 6px;
 }
