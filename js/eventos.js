@@ -2,170 +2,11 @@
 document.addEventListener('DOMContentLoaded', () => {
     'use strict';
 
-    // Información del evento estelar que abre desde el botón principal Quiero Participar
-    const EVENTO_DESTACADO = Object.freeze({
-        id: 'fight-night-boyaca-2',
-        insignia: 'Próximo evento oficial',
-        titulo: 'Fight Night Boyacá II',
-        descripcion: 'Velada estelar de MMA amateur con 12 combates oficiales pactados entre academias y clubes del departamento.',
-        datos: [
-            { etiqueta: 'Fecha', valor: '15 de enero de 2027' },
-            { etiqueta: 'Hora', valor: '6:00 pm (pesaje 10:00 am)' },
-            { etiqueta: 'Escenario', valor: 'Coliseo Cubierto, Tunja' },
-            { etiqueta: 'Ingreso público', valor: 'Entrada libre hasta completar aforo' }
-        ],
-        puntos: [
-            'Combates pactados a 3 asaltos de 3 minutos bajo reglamento amateur unificado.',
-            'Requiere matrícula vigente, certificado médico deportivo y aval del profesor de sede.',
-            'Cierre de inscripción de atletas 7 días calendario antes de la velada.'
-        ]
-    });
-
-    // Catálogo oficial de torneos disponibles integrados en Eventos
-    const TORNEOS_DISPONIBLES = Object.freeze([
-        {
-            id: 'copa-departamental',
-            titulo: 'Copa Departamental',
-            icono: 'fa-trophy',
-            estadoTexto: 'Inscripciones abiertas',
-            estadoClase: 'abiertas',
-            descripcion: 'Eliminación directa por categoría de peso bajo reglamento unificado de MMA amateur.',
-            fechaLugar: '5 de julio · Duitama',
-            etiquetas: ['Pluma', 'Ligero', 'Medio', 'Pesado'],
-            datosModal: [
-                { etiqueta: 'Fecha y sede', valor: '5 de julio · Coliseo Mayor, Duitama' },
-                { etiqueta: 'Modalidad', valor: 'Eliminación directa' },
-                { etiqueta: 'Valor inscripción', valor: '$40.000 COP' },
-                { etiqueta: 'Cupos disponibles', valor: '64 deportistas' }
-            ],
-            puntosModal: [
-                'Llaves oficiales en divisiones Pluma, Ligero, Medio y Pesado.',
-                'Entrega de medallería oficial y puntaje válido para el ranking departamental.',
-                'Incluye equipo de protección oficial de competencia suministrado por la Liga.'
-            ]
-        },
-        {
-            id: 'torneo-interescolar',
-            titulo: 'Torneo Interescolar Juvenil',
-            icono: 'fa-graduation-cap',
-            estadoTexto: 'Próximamente',
-            estadoClase: 'proximamente',
-            descripcion: 'Competencia formativa entre colegios con convenio, organizada por rangos de edad y peso.',
-            fechaLugar: 'Septiembre · Tunja',
-            etiquetas: ['Sub-14', 'Sub-16', 'Sub-18'],
-            datosModal: [
-                { etiqueta: 'Fecha y sede', valor: 'Septiembre · Coliseo Cubierto, Tunja' },
-                { etiqueta: 'Categorías', valor: 'Sub-14, Sub-16 y Sub-18' },
-                { etiqueta: 'Modalidad', valor: 'Formato formativo controlado' },
-                { etiqueta: 'Requisito clave', valor: 'Autorización escrita de acudiente' }
-            ],
-            puntosModal: [
-                'Reglamento adaptado sin golpes al rostro para categorías formativas.',
-                'Participación exclusiva de instituciones educativas con convenio y sedes afiliadas.',
-                'Supervisión arbitral y acompañamiento médico permanente en tatami.'
-            ]
-        },
-        {
-            id: 'liga-anual-adultos',
-            titulo: 'Liga Anual Adultos',
-            icono: 'fa-ranking-star',
-            estadoTexto: 'En curso',
-            estadoClase: 'en-curso',
-            descripcion: 'Cuatro fechas puntuables durante la temporada. El líder de cada división recibe el cinturón oficial.',
-            fechaLugar: 'Marzo – noviembre 2027',
-            etiquetas: ['Masculino', 'Femenino'],
-            datosModal: [
-                { etiqueta: 'Temporada', valor: 'Marzo – noviembre 2027 (4 fechas)' },
-                { etiqueta: 'Ramas', valor: 'Masculino y Femenino' },
-                { etiqueta: 'Puntuación', valor: '3 pts victoria · 0 pts derrota' },
-                { etiqueta: 'Premiación', valor: 'Cinturón oficial de la Liga' }
-            ],
-            puntosModal: [
-                'Sistema de liga todos contra todos por división de peso oficial.',
-                'Cada fecha suma puntos acumulables publicados en la tabla de posiciones.',
-                'Los campeones de temporada representan a Boyacá en torneos nacionales.'
-            ]
-        }
-    ]);
-
-    // Catálogo del calendario de próximos eventos
-    const PROXIMOS_EVENTOS = Object.freeze([
-        {
-            id: 'copa-mma-calendario',
-            tipo: 'torneo',
-            dia: '05',
-            mes: 'JUL',
-            estadoTexto: 'Torneo',
-            estadoClase: 'torneo',
-            estiloVisual: 'estilo-torneo',
-            iconoVisual: 'fa-trophy',
-            titulo: 'Copa Departamental de MMA',
-            descripcion: 'Competencia por categorías de peso para juveniles y adultos de toda la región.',
-            lugar: 'Coliseo Mayor, Duitama · 8:00 am',
-            inscripcion: 'Inscripción $40.000 · 64 cupos',
-            datosModal: [
-                { etiqueta: 'Fecha y hora', valor: '5 de julio · 8:00 am' },
-                { etiqueta: 'Lugar', valor: 'Coliseo Mayor, Duitama' },
-                { etiqueta: 'Valor', valor: '$40.000 COP' },
-                { etiqueta: 'Cupos', valor: '64 deportistas' }
-            ],
-            puntosModal: [
-                'Pesaje oficial a las 7:00 am en el Coliseo Mayor de Duitama.',
-                'Presentar documento de identidad, matrícula al día y certificado médico.',
-                'Premiación para primero, segundo y tercer lugar por división.'
-            ]
-        },
-        {
-            id: 'seminario-grappling',
-            tipo: 'seminario',
-            dia: '26',
-            mes: 'JUL',
-            estadoTexto: 'Últimos cupos',
-            estadoClase: 'ultimos',
-            estiloVisual: 'estilo-seminario',
-            iconoVisual: 'fa-hand-fist',
-            titulo: 'Seminario de Grappling',
-            descripcion: 'Jornada técnica de lucha y control en suelo dirigida por maestros certificados de la Liga.',
-            lugar: 'Villa Olímpica, Sogamoso · 9:00 am',
-            inscripcion: 'Inscripción $25.000 · 8 cupos',
-            datosModal: [
-                { etiqueta: 'Fecha y hora', valor: '26 de julio · 9:00 am a 1:00 pm' },
-                { etiqueta: 'Lugar', valor: 'Villa Olímpica, Sogamoso' },
-                { etiqueta: 'Valor', valor: '$25.000 COP' },
-                { etiqueta: 'Disponibilidad', valor: 'Últimos 8 cupos' }
-            ],
-            puntosModal: [
-                'Enfoque en transiciones de derribo, control lateral y escapes de guardia.',
-                'Abierto para practicantes de todas las sedes desde nivel básico.',
-                'Se recomienda asistir con rashguard, pantaloneta sin bolsillos e hidratación.'
-            ]
-        },
-        {
-            id: 'festival-infantil',
-            tipo: 'festival',
-            dia: '16',
-            mes: 'AGO',
-            estadoTexto: 'Cupos abiertos',
-            estadoClase: 'abierto',
-            estiloVisual: 'estilo-festival',
-            iconoVisual: 'fa-children',
-            titulo: 'Festival Infantil de Artes Marciales',
-            descripcion: 'Exhibición y combates de iniciación deportiva para menores de 8 a 14 años.',
-            lugar: 'Coliseo Municipal, Chiquinquirá · 8:00 am',
-            inscripcion: 'Entrada libre · Inscripción con acudiente',
-            datosModal: [
-                { etiqueta: 'Fecha y hora', valor: '16 de agosto · 8:00 am' },
-                { etiqueta: 'Lugar', valor: 'Coliseo Municipal, Chiquinquirá' },
-                { etiqueta: 'Costo', valor: 'Entrada libre' },
-                { etiqueta: 'Edades', valor: 'Niños y jóvenes de 8 a 14 años' }
-            ],
-            puntosModal: [
-                'Encuentro recreativo y técnico orientado a la disciplina y el juego limpio.',
-                'Todos los niños participantes reciben certificado y medalla conmemorativa.',
-                'Es obligatorio el acompañamiento y autorización del acudiente.'
-            ]
-        }
-    ]);
+    // Catálogos cargados desde js/eventos-datos.js para compartir información con evento.html
+    const EVENTO_DESTACADO = window.EVENTO_DESTACADO_LIGA || { id: 'fight-night-boyaca-2' };
+    const TORNEOS_DISPONIBLES = Array.isArray(window.TORNEOS_LIGA) ? window.TORNEOS_LIGA : [];
+    const PROXIMOS_EVENTOS = Array.isArray(window.PROXIMOS_EVENTOS_LIGA) ? window.PROXIMOS_EVENTOS_LIGA : [];
+    const EVENTOS_ANTERIORES = Array.isArray(window.EVENTOS_ANTERIORES_LIGA) ? window.EVENTOS_ANTERIORES_LIGA : [];
 
     // Categorías oficiales de peso de la Liga
     const CATEGORIAS_PESO = Object.freeze([
@@ -210,37 +51,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Archivo histórico de eventos anteriores
-    const EVENTOS_ANTERIORES = Object.freeze([
-        {
-            dia: '22',
-            mes: 'MAR 26',
-            titulo: 'Fight Night Boyacá I',
-            lugar: 'Coliseo Cubierto, Tunja',
-            resumen: '10 combates · 1.200 asistentes'
-        },
-        {
-            dia: '15',
-            mes: 'FEB 26',
-            titulo: 'Copa Interescolar de MMA',
-            lugar: 'Duitama',
-            resumen: '180 estudiantes de 12 colegios'
-        },
-        {
-            dia: '30',
-            mes: 'NOV 25',
-            titulo: 'Gala de Campeones',
-            lugar: 'Teatro Faustino Arias, Tunja',
-            resumen: 'Entrega de cinturones y reconocimientos'
-        },
-        {
-            dia: '12',
-            mes: 'OCT 25',
-            titulo: 'Seminario de Muay Thai',
-            lugar: 'Sogamoso',
-            resumen: '60 participantes'
-        }
-    ]);
+    // Crea el enlace hacia la página individual de detalle del evento o torneo
+    const construirUrlEvento = (eventoId) => `evento.html?id=${encodeURIComponent(eventoId)}`;
 
     // Referencias principales del DOM
     const elementos = {
@@ -251,15 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
         cuadriculaCategorias: document.getElementById('cuadriculaCategorias'),
         tabsClasificacion: document.getElementById('tabsClasificacion'),
         cuerpoTablaClasificacion: document.getElementById('cuerpoTablaClasificacion'),
-        listaArchivoEventos: document.getElementById('listaArchivoEventos'),
-        modalEvento: document.getElementById('modalEvento'),
-        cerrarModalEvento: document.getElementById('cerrarModalEvento'),
-        modalInsignia: document.getElementById('modalEventoInsignia'),
-        modalTitulo: document.getElementById('modalEventoTitulo'),
-        modalDescripcion: document.getElementById('modalEventoDescripcion'),
-        modalDatos: document.getElementById('modalEventoDatos'),
-        modalPuntos: document.getElementById('modalEventoPuntos'),
-        modalBtnWhatsapp: document.getElementById('modalEventoBtnWhatsapp')
+        listaArchivoEventos: document.getElementById('listaArchivoEventos')
     };
 
     const estado = {
@@ -278,50 +82,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
         return nodo;
-    };
-
-    // Abre el modal informativo para cualquier evento destacado, calendario o torneo
-    const abrirModalDetalle = (detalle) => {
-        if (!elementos.modalEvento || !detalle) return;
-
-        if (elementos.modalInsignia) elementos.modalInsignia.textContent = detalle.insignia;
-        if (elementos.modalTitulo) elementos.modalTitulo.textContent = detalle.titulo;
-        if (elementos.modalDescripcion) elementos.modalDescripcion.textContent = detalle.descripcion;
-
-        if (elementos.modalDatos) {
-            elementos.modalDatos.innerHTML = '';
-            detalle.datos.forEach((dato) => {
-                const caja = crearElemento('div', { clase: 'dato-modal-caja' });
-                caja.appendChild(crearElemento('span', { clase: 'dato-modal-etiqueta', texto: dato.etiqueta }));
-                caja.appendChild(crearElemento('span', { clase: 'dato-modal-valor', texto: dato.valor }));
-                elementos.modalDatos.appendChild(caja);
-            });
-        }
-
-        if (elementos.modalPuntos) {
-            elementos.modalPuntos.innerHTML = '';
-            detalle.puntos.forEach((punto) => {
-                const li = crearElemento('li');
-                li.appendChild(crearElemento('i', { clase: 'fas fa-check-circle', atributos: { 'aria-hidden': 'true' } }));
-                li.appendChild(document.createTextNode(punto));
-                elementos.modalPuntos.appendChild(li);
-            });
-        }
-
-        if (elementos.modalBtnWhatsapp) {
-            const mensaje = encodeURIComponent(`Hola, quiero información e inscripción para "${detalle.titulo}" de la Liga de MMA de Boyacá.`);
-            elementos.modalBtnWhatsapp.href = `https://wa.me/573104567890?text=${mensaje}`;
-        }
-
-        elementos.modalEvento.classList.add('activa');
-        document.body.style.overflow = 'hidden';
-    };
-
-    // Cierra la ventana modal de evento o torneo
-    const cerrarModalDetalle = () => {
-        if (!elementos.modalEvento) return;
-        elementos.modalEvento.classList.remove('activa');
-        document.body.style.overflow = '';
     };
 
     // Renderiza las 3 tarjetas principales de Torneos Disponibles
@@ -354,21 +114,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 pills.appendChild(crearElemento('span', { clase: 'torneo-pill', texto: etiqueta }));
             });
 
-            const botonInfo = crearElemento('button', {
+            const botonInfo = crearElemento('a', {
                 clase: 'boton-ver-info',
-                atributos: { type: 'button' }
+                atributos: { href: construirUrlEvento(torneo.id) }
             });
             botonInfo.appendChild(document.createTextNode('Ver información '));
             botonInfo.appendChild(crearElemento('i', { clase: 'fas fa-arrow-right', atributos: { 'aria-hidden': 'true' } }));
-            botonInfo.addEventListener('click', () => {
-                abrirModalDetalle({
-                    insignia: torneo.estadoTexto,
-                    titulo: torneo.titulo,
-                    descripcion: torneo.descripcion,
-                    datos: torneo.datosModal,
-                    puntos: torneo.puntosModal
-                });
-            });
 
             tarjeta.append(cabecera, titulo, descripcion, fechaLinea, pills, botonInfo);
             fragmento.appendChild(tarjeta);
@@ -458,21 +209,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             meta.append(lineaLugar, lineaInscripcion);
 
-            const botonDetalles = crearElemento('button', {
+            const botonDetalles = crearElemento('a', {
                 clase: 'boton-ver-info',
-                atributos: { type: 'button' }
+                atributos: { href: construirUrlEvento(evento.id) }
             });
             botonDetalles.appendChild(document.createTextNode('Ver detalles '));
             botonDetalles.appendChild(crearElemento('i', { clase: 'fas fa-arrow-right', atributos: { 'aria-hidden': 'true' } }));
-            botonDetalles.addEventListener('click', () => {
-                abrirModalDetalle({
-                    insignia: evento.estadoTexto,
-                    titulo: evento.titulo,
-                    descripcion: evento.descripcion,
-                    datos: evento.datosModal,
-                    puntos: evento.puntosModal
-                });
-            });
 
             cuerpo.append(meta, botonDetalles);
             tarjeta.append(visual, cuerpo);
@@ -615,29 +357,12 @@ document.addEventListener('DOMContentLoaded', () => {
         elementos.listaArchivoEventos.appendChild(fragmento);
     };
 
-    // Eventos del botón hero y del modal de eventos/torneos
+    // Redirecciona el botón principal Quiero Participar hacia la página completa del evento estelar
     if (elementos.botonHeroParticipar) {
-        elementos.botonHeroParticipar.addEventListener('click', () => abrirModalDetalle(EVENTO_DESTACADO));
-    }
-
-    if (elementos.cerrarModalEvento) {
-        elementos.cerrarModalEvento.addEventListener('click', cerrarModalDetalle);
-    }
-
-    if (elementos.modalEvento) {
-        elementos.modalEvento.addEventListener('click', (evento) => {
-            const tarjeta = elementos.modalEvento.querySelector('.modal-evento-tarjeta');
-            if (tarjeta && !tarjeta.contains(evento.target)) {
-                cerrarModalDetalle();
-            }
+        elementos.botonHeroParticipar.addEventListener('click', () => {
+            window.location.href = construirUrlEvento(EVENTO_DESTACADO.id);
         });
     }
-
-    document.addEventListener('keydown', (evento) => {
-        if (evento.key === 'Escape' && elementos.modalEvento?.classList.contains('activa')) {
-            cerrarModalDetalle();
-        }
-    });
 
     // Inicialización automática de todos los bloques del apartado Eventos
     renderizarTorneos();

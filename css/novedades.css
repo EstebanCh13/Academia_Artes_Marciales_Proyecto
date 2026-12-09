@@ -241,19 +241,22 @@
 .anuncio-item {
     display: block;
     text-decoration: none;
-    padding: 14px 0 14px 14px;
+    padding: 14px 12px 14px 16px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
     position: relative;
-    transition: transform 0.2s ease;
+    transition: transform 0.22s ease, background-color 0.22s ease;
 }
 
 .anuncio-item:last-child {
     border-bottom: none;
-    padding-bottom: 4px;
+    padding-bottom: 10px;
 }
 
-.anuncio-item:hover {
+.anuncio-item:hover,
+.anuncio-item:focus-visible {
     transform: translateX(4px);
+    background-color: rgba(255, 255, 255, 0.06);
 }
 
 /* Barra vertical de color a la izquierda de cada anuncio */
@@ -285,20 +288,25 @@
 
 .anuncio-fecha {
     display: block;
-    font-size: 0.7rem;
-    color: rgba(255, 255, 255, 0.56);
-    margin-bottom: 3px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: none;
+    color: rgba(255, 255, 255, 0.62);
+    margin-bottom: 4px;
 }
 
 .anuncio-titulo {
     display: block;
-    font-size: 0.84rem;
+    font-size: 0.86rem;
     font-weight: 700;
+    text-transform: none;
     color: #ffffff;
-    line-height: 1.4;
+    line-height: 1.45;
+    transition: color 0.22s ease;
 }
 
-.anuncio-item:hover .anuncio-titulo {
+.anuncio-item:hover .anuncio-titulo,
+.anuncio-item:focus-visible .anuncio-titulo {
     color: #FCD116;
 }
 

@@ -5,25 +5,25 @@
     // Lista de anuncios breves para el panel lateral de Novedades
     window.ANUNCIOS_LIGA = Object.freeze([
         {
-            fecha: 'Hasta 30 mayo',
-            titulo: 'Descuento en matrícula de junio',
+            fecha: 'Hasta el 30 de mayo ',
+            titulo: 'descuento en matrícula de junio',
             color: 'rojo',
             noticiaId: 'abiertas-inscripciones-junio'
         },
         {
-            fecha: '7 días antes',
+            fecha: '7 días antes ',
             titulo: 'Cierre de inscripciones Fight Night',
             color: 'amarillo',
             noticiaId: 'fight-night-cartelera'
         },
         {
-            fecha: 'Viernes',
+            fecha: 'Viernes ',
             titulo: 'Pesaje oficial en sede Tunja',
             color: 'verde',
             noticiaId: 'fight-night-cartelera'
         },
         {
-            fecha: 'Junio',
+            fecha: 'Junio ',
             titulo: 'Renovación de convenios educativos',
             color: 'azul',
             noticiaId: 'convenio-colegios-chiquinquira'

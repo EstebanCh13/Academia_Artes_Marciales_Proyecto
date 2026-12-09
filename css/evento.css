@@ -1,0 +1,440 @@
+/* Banner oscuro superior de la página individual de evento o torneo */
+.banner-evento {
+    position: relative;
+    padding: 135px 0 68px;
+    background: radial-gradient(circle at 80% 45%, rgba(46, 125, 50, 0.36) 0%, transparent 55%), linear-gradient(125deg, #0b110e 0%, #122118 55%, #0b120e 100%);
+    overflow: hidden;
+}
+
+/* Capa de contraste para mantener la lectura nítida sobre el fondo */
+.banner-superposicion {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(8, 12, 10, 0.88) 0%, rgba(8, 12, 10, 0.42) 100%);
+    pointer-events: none;
+}
+
+/* Contenedor principal del banner de evento */
+.banner-contenido {
+    position: relative;
+    z-index: 2;
+}
+
+/* Ruta de navegación superior (Inicio > Eventos > Nombre del Evento) */
+.miga-pan {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 16px;
+}
+
+/* Enlaces dentro de la ruta de navegación */
+.miga-pan a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+/* Color amarillo al pasar el cursor sobre los enlaces de la ruta */
+.miga-pan a:hover {
+    color: #FCD116;
+}
+
+/* Icono separador pequeño en la ruta */
+.miga-pan i {
+    font-size: 0.55rem;
+}
+
+/* Insignia superior de estado del evento en el banner */
+.evento-insignia-banner {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    background: rgba(252, 209, 22, 0.16);
+    color: #FCD116;
+    border: 1px solid rgba(252, 209, 22, 0.35);
+    margin-bottom: 14px;
+}
+
+/* Título principal grande del evento o torneo */
+.evento-titulo-principal {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 1.04;
+    margin-bottom: 14px;
+    max-width: 820px;
+}
+
+/* Descripción corta debajo del título en el banner */
+.evento-subtitulo-banner {
+    font-size: 1.02rem;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 680px;
+    line-height: 1.65;
+    margin-bottom: 24px;
+}
+
+/* Fila de datos rápidos en la parte inferior del banner */
+.evento-meta-banner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* Cada pastilla informativa en el banner */
+.meta-pill-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* Icono amarillo dentro de las pastillas del banner */
+.meta-pill-banner i {
+    color: #FCD116;
+}
+
+/* Cuerpo principal de la página de detalle del evento */
+.evento-detalle-seccion {
+    padding: 64px 0 96px;
+    background: #f8fafc;
+}
+
+/* Disposición en dos columnas: información completa a la izquierda y ficha de inscripción a la derecha */
+.evento-detalle-cuadricula {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 36px;
+    align-items: start;
+}
+
+/* Tarjeta blanca base para cada bloque informativo del evento */
+.bloque-detalle-tarjeta {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+}
+
+/* Título interno de cada bloque de información */
+.bloque-detalle-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #161b22;
+    margin-bottom: 16px;
+}
+
+/* Icono verde en el título de cada bloque */
+.bloque-detalle-titulo i {
+    color: #2E7D32;
+    font-size: 1.1rem;
+}
+
+/* Párrafo descriptivo ampliado del evento */
+.bloque-detalle-texto {
+    font-size: 0.94rem;
+    color: #4a5568;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+/* Contenedor de etiquetas de categorías o divisiones habilitadas */
+.categorias-pills-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Cada pastilla de categoría disponible */
+.categoria-pill-detalle {
+    padding: 7px 14px;
+    border-radius: 20px;
+    background: rgba(46, 125, 50, 0.08);
+    border: 1px solid rgba(46, 125, 50, 0.25);
+    color: #145328;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+/* Lista vertical para el cronograma oficial del evento */
+.cronograma-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Fila individual del cronograma con hora y actividad */
+.cronograma-fila {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #2E7D32;
+    border-radius: 10px;
+}
+
+/* Hora destacada del cronograma */
+.cronograma-hora {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #145328;
+}
+
+/* Actividad del cronograma */
+.cronograma-actividad {
+    font-size: 0.88rem;
+    color: #334155;
+    font-weight: 500;
+}
+
+/* Lista de requisitos y aspectos clave del reglamento */
+.reglamento-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Cada requisito del reglamento */
+.reglamento-lista li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: #334155;
+    line-height: 1.6;
+}
+
+/* Icono de verificación verde en cada requisito */
+.reglamento-lista li i {
+    color: #2E7D32;
+    margin-top: 4px;
+}
+
+/* Tarjeta lateral fija con datos clave y botones de inscripción */
+.ficha-lateral-evento {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #2E7D32;
+    border-radius: 14px;
+    padding: 28px;
+    position: sticky;
+    top: 100px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.05);
+}
+
+/* Título de la ficha lateral */
+.ficha-lateral-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #161b22;
+    margin-bottom: 18px;
+}
+
+/* Lista de filas de datos técnicos en la ficha lateral */
+.ficha-datos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+/* Cada caja de dato dentro de la ficha lateral */
+.ficha-dato-caja {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+/* Etiqueta pequeña en mayúsculas */
+.ficha-dato-etiqueta {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #64748b;
+    margin-bottom: 3px;
+}
+
+/* Valor principal del dato */
+.ficha-dato-valor {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #161b22;
+}
+
+/* Grupo de botones de acción en la ficha lateral */
+.ficha-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Ajusta los botones de la ficha lateral al ancho completo */
+.ficha-acciones .boton {
+    width: 100%;
+    justify-content: center;
+}
+
+/* Botón secundario con borde oscuro para consultar por WhatsApp */
+.boton-contorno-oscuro {
+    background: transparent;
+    color: #161b22;
+    border: 2px solid #cbd5e1;
+}
+
+/* Hover del botón secundario en la ficha lateral */
+.boton-contorno-oscuro:hover {
+    border-color: #2E7D32;
+    color: #2E7D32;
+    background: rgba(46, 125, 50, 0.05);
+}
+
+/* Sección inferior con otros eventos relacionados */
+.otros-eventos-seccion {
+    padding: 72px 0 90px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Cabecera de la sección de otros eventos */
+.otros-eventos-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 36px;
+}
+
+/* Cuadrícula de 3 tarjetas de eventos relacionados */
+.otros-eventos-cuadricula {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* Tarjeta resumida de evento relacionado */
+.tarjeta-evento-relacionado {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+/* Elevación al pasar el cursor sobre un evento relacionado */
+.tarjeta-evento-relacionado:hover {
+    transform: translateY(-4px);
+    border-color: rgba(46, 125, 50, 0.35);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+}
+
+/* Etiqueta superior del evento relacionado */
+.relacionado-etiqueta {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #2E7D32;
+    margin-bottom: 6px;
+}
+
+/* Título del evento relacionado */
+.relacionado-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #161b22;
+    margin-bottom: 6px;
+}
+
+/* Descripción breve del evento relacionado */
+.relacionado-desc {
+    font-size: 0.84rem;
+    color: #555f6d;
+    line-height: 1.55;
+}
+
+/* Adaptación para tabletas */
+@media (max-width: 1024px) {
+    /* Apila el detalle del evento y la ficha lateral */
+    .evento-detalle-cuadricula {
+        grid-template-columns: 1fr;
+    }
+
+    /* Quita la posición fija de la ficha lateral en tabletas */
+    .ficha-lateral-evento {
+        position: static;
+    }
+
+    /* Reduce a dos columnas los eventos relacionados */
+    .otros-eventos-cuadricula {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Adaptación para celulares */
+@media (max-width: 768px) {
+    /* Reduce el tamaño del título principal en celular */
+    .evento-titulo-principal {
+        font-size: 2.5rem;
+    }
+
+    /* Pasa el cronograma a una sola columna en celular */
+    .cronograma-fila {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    /* Pasa los eventos relacionados a una sola columna */
+    .otros-eventos-cuadricula {
+        grid-template-columns: 1fr;
+    }
+
+    /* Apila la cabecera de otros eventos */
+    .otros-eventos-cabecera {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}

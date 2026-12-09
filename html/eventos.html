@@ -319,39 +319,6 @@
 
     </main>
 
-    <!-- VENTANA MODAL DE DETALLE E INSCRIPCIÓN PARA EVENTOS Y TORNEOS -->
-    <div class="modal-superposicion modal-evento-capa" id="modalEvento" role="dialog" aria-modal="true"
-        aria-labelledby="modalEventoTitulo">
-        <div class="modal-tarjeta modal-evento-tarjeta">
-            <button type="button" class="modal-cerrar" id="cerrarModalEvento" aria-label="Cerrar información">
-                <i class="fas fa-times"></i>
-            </button>
-
-            <div class="modal-evento-cabecera">
-                <span class="modal-evento-insignia" id="modalEventoInsignia"></span>
-                <h2 class="modal-evento-titulo" id="modalEventoTitulo"></h2>
-                <p class="modal-evento-descripcion" id="modalEventoDescripcion"></p>
-            </div>
-
-            <div class="modal-evento-datos" id="modalEventoDatos"></div>
-
-            <div class="modal-evento-detalles">
-                <h3>Aspectos clave y reglamento</h3>
-                <ul class="modal-evento-lista" id="modalEventoPuntos"></ul>
-            </div>
-
-            <div class="modal-evento-pie">
-                <a href="../inscripciones.html" class="boton boton-primario" id="modalEventoBtnInscribir">
-                    Ir a inscripciones <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                </a>
-                <a href="https://wa.me/573104567890" target="_blank" rel="noopener noreferrer"
-                    class="boton boton-contorno" id="modalEventoBtnWhatsapp">
-                    <i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar cupos
-                </a>
-            </div>
-        </div>
-    </div>
-
     <!-- PIE DE PÁGINA COMPARTIDO CON PATROCINADORES OFICIALES -->
     <footer class="pie-pagina" id="piePagina">
         <div class="barra-colombia" aria-hidden="true">
@@ -431,7 +398,7 @@
             <div class="pie-inferior">
                 <p>&copy; 2026 Liga de Artes Marciales Mixtas de Boyacá. Todos los derechos reservados.</p>
                 <p>
-                    <a href="#">Términos y condiciones</a> · <a href="#">Política de privacidad</a>
+                    <a href="terminos-privacidad.html#terminos">Términos y condiciones</a> · <a href="terminos-privacidad.html#privacidad">Política de privacidad</a>
                 </p>
             </div>
         </div>
@@ -494,8 +461,9 @@
         <i class="fas fa-chevron-up"></i>
     </button>
 
-    <!-- Scripts globales y módulo automatizado de Eventos -->
+    <!-- Scripts globales, catálogo compartido y módulo automatizado de Eventos -->
     <script src="../js/global.js"></script>
+    <script src="../js/eventos-datos.js"></script>
     <script src="../js/eventos.js"></script>
 </body>
 

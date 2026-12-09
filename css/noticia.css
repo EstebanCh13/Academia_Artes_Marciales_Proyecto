@@ -1,22 +1,3 @@
-/* Barra fija superior que indica el avance de lectura del artículo */
-.progreso-lectura {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: transparent;
-    z-index: 1200;
-    pointer-events: none;
-}
-
-.progreso-lectura-barra {
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(90deg, #FCD116 0%, #2E7D32 100%);
-    transition: width 0.1s linear;
-}
-
 /* Banner editorial oscuro superior para la noticia seleccionada */
 .articulo-banner {
     position: relative;

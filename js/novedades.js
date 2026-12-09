@@ -60,9 +60,9 @@ document.addEventListener('DOMContentLoaded', () => {
             clase: `fas ${destacada.icono} destacada-marca-agua`,
             atributos: { 'aria-hidden': 'true' }
         });
-        const etiqueta = crearElemento('span', { class: 'etiqueta-destacada', texto: 'Destacada' });
-        const titulo = crearElemento('h2', { class: 'destacada-titulo', texto: destacada.titulo });
-        const resumen = crearElemento('p', { class: 'destacada-resumen', texto: destacada.resumen });
+        const etiqueta = crearElemento('span', { clase: 'etiqueta-destacada', texto: 'Destacada' });
+        const titulo = crearElemento('h2', { clase: 'destacada-titulo', texto: destacada.titulo });
+        const resumen = crearElemento('p', { clase: 'destacada-resumen', texto: destacada.resumen });
         const enlace = crearElemento('a', {
             clase: 'enlace-leer-destacada',
             atributos: { href: urlNoticia(destacada.id) }
@@ -84,8 +84,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 clase: `anuncio-item ${anuncio.color}`,
                 atributos: { href: urlNoticia(anuncio.noticiaId) }
             });
-            enlace.appendChild(crearElemento('span', { class: 'anuncio-fecha', texto: anuncio.fecha }));
-            enlace.appendChild(crearElemento('span', { class: 'anuncio-titulo', texto: anuncio.titulo }));
+            enlace.appendChild(crearElemento('span', { clase: 'anuncio-fecha', texto: anuncio.fecha }));
+            enlace.appendChild(crearElemento('span', { clase: 'anuncio-titulo', texto: anuncio.titulo }));
             fragmento.appendChild(enlace);
         });
 
@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Construye una tarjeta individual de la cuadrícula de Actualidad
     const construirTarjetaNoticia = (noticia) => {
-        const tarjeta = crearElemento('article', { class: 'tarjeta-noticia-item' });
+        const tarjeta = crearElemento('article', { clase: 'tarjeta-noticia-item' });
 
         const visual = crearElemento('div', { clase: 'noticia-visual-cabecera' });
         const marcador = crearElemento('div', { clase: `imagen-marcador ${noticia.estiloVisual}` });
@@ -156,8 +156,8 @@ document.addEventListener('DOMContentLoaded', () => {
         fechaLinea.appendChild(crearElemento('i', { clase: 'far fa-calendar', atributos: { 'aria-hidden': 'true' } }));
         fechaLinea.appendChild(document.createTextNode(noticia.fecha));
 
-        const titulo = crearElemento('h3', { class: 'noticia-titulo-tarjeta', texto: noticia.titulo });
-        const resumen = crearElemento('p', { class: 'noticia-resumen-tarjeta', texto: noticia.resumen });
+        const titulo = crearElemento('h3', { clase: 'noticia-titulo-tarjeta', texto: noticia.titulo });
+        const resumen = crearElemento('p', { clase: 'noticia-resumen-tarjeta', texto: noticia.resumen });
 
         const enlace = crearElemento('a', {
             clase: 'enlace-flecha',

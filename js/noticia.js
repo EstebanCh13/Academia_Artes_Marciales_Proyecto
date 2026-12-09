@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Referencias principales del DOM editorial
     const elementos = {
-        barraProgreso: document.getElementById('barraProgresoLectura'),
         migaCategoria: document.getElementById('articuloMigaCategoria'),
         categoria: document.getElementById('articuloCategoria'),
         titulo: document.getElementById('articuloTitulo'),
@@ -193,15 +192,6 @@ document.addEventListener('DOMContentLoaded', () => {
         elementos.cuadriculaRelacionadas.appendChild(fragmento);
     };
 
-    // Actualiza la barra superior según el desplazamiento del lector
-    const actualizarProgresoLectura = () => {
-        if (!elementos.barraProgreso) return;
-        const scrollTop = window.scrollY;
-        const alturaTotal = document.documentElement.scrollHeight - window.innerHeight;
-        const porcentaje = alturaTotal > 0 ? Math.min(100, Math.max(0, (scrollTop / alturaTotal) * 100)) : 0;
-        elementos.barraProgreso.style.width = `${porcentaje}%`;
-    };
-
     // Copia la URL actual del artículo al portapapeles
     if (elementos.botonCopiar) {
         elementos.botonCopiar.addEventListener('click', async () => {
@@ -226,9 +216,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    window.addEventListener('scroll', actualizarProgresoLectura);
-
     // Inicialización del apartado editorial de lectura
     renderizarArticulo();
-    actualizarProgresoLectura();
 });
