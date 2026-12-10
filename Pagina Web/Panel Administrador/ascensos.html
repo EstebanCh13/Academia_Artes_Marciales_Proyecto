@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrador · Ascensos y Niveles | Liga MMA Boyacá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Lexend:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="ascensos.css" />
+</head>
+<body>
+  <div class="contenedor-panel" id="contenedorPanel">
+    <!-- Fondo oscuro móvil -->
+    <div class="fondo-movil" id="fondoMovil" aria-hidden="true"></div>
+
+    <!-- BARRA LATERAL -->
+    <aside class="barra-lateral" id="barraLateral" aria-label="Menú principal de administración">
+      <div class="marca-lateral">
+        <!-- Espacio reservado para el logo -->
+        <div class="espacio-logo" aria-hidden="true"></div>
+        <div class="marca-textos">
+          <span class="marca-titulo">LIGA MMA</span>
+          <span class="marca-subtitulo">BOYACÁ · ADMIN</span>
+        </div>
+      </div>
+
+      <nav class="navegacion-lateral" aria-label="Secciones del panel">
+        <ul class="lista-menu">
+          <li class="elemento-menu">
+            <a href="dashboard.html" class="enlace-menu" data-seccion="Dashboard">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Dashboard</span>
+            </a>
+          </li>
+
+          <!-- Usuarios con submenú desplegable -->
+          <li class="elemento-menu grupo-menu" id="grupoUsuarios">
+            <button
+              type="button"
+              class="enlace-menu desplegable-menu"
+              id="alternarUsuarios"
+              aria-expanded="false"
+              aria-controls="sublistaUsuarios"
+            >
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Usuarios</span>
+              <span class="espacio-flecha" aria-hidden="true"></span>
+            </button>
+            <ul class="sublista-menu" id="sublistaUsuarios">
+              <li><a href="usuarios - alumno.html" class="subenlace-menu" data-seccion="Alumnos">Alumnos</a></li>
+              <li><a href="#maestros" class="subenlace-menu" data-seccion="Maestros">Maestros</a></li>
+              <li><a href="#administradores" class="subenlace-menu" data-seccion="Administradores">Administradores</a></li>
+              <li><a href="#permisos" class="subenlace-menu" data-seccion="Permisos">Permisos</a></li>
+            </ul>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="matriculas.html" class="enlace-menu" data-seccion="Matrículas">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Matrículas</span>
+              <span class="insignia-menu" id="insigniaPendientesLateral">0</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="mensualidades.html" class="enlace-menu" data-seccion="Mensualidades">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Mensualidades</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="academias.html" class="enlace-menu" data-seccion="Academias y convenios">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Academias y convenios</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="gestion-deportiva.html" class="enlace-menu" data-seccion="Gestión deportiva">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Gestión deportiva</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="eventos.html" class="enlace-menu" data-seccion="Eventos y torneos">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Eventos y torneos</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="ascensos.html" class="enlace-menu activo" data-seccion="Ascensos y niveles">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Ascensos y niveles</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="pagos.html" class="enlace-menu" data-seccion="Pagos">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Pagos</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="indumentaria.html" class="enlace-menu" data-seccion="Indumentaria">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Indumentaria</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="reportes.html" class="enlace-menu" data-seccion="Reportes">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Reportes</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="contenido-web.html" class="enlace-menu" data-seccion="Contenido web">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Contenido web</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="configuracion.html" class="enlace-menu" data-seccion="Configuración">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Configuración</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="pie-lateral">
+        <a href="#inicio" class="enlace-menu enlace-pie" id="botonVolverInicio">
+          <span class="espacio-icono-menu" aria-hidden="true"></span>
+          <span class="texto-menu">Volver al inicio</span>
+        </a>
+        <button type="button" class="enlace-menu enlace-pie boton-salir" id="botonCerrarSesion">
+          <span class="espacio-icono-menu" aria-hidden="true"></span>
+          <span class="texto-menu">Cerrar sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="area-principal">
+      <!-- Franja institucional tricolor Colombia -->
+      <div class="franja-tricolor" aria-hidden="true">
+        <span class="franja-amarilla"></span>
+        <span class="franja-azul"></span>
+        <span class="franja-roja"></span>
+      </div>
+
+      <!-- BARRA SUPERIOR -->
+      <header class="barra-superior">
+        <div class="superior-izquierda">
+          <button
+            type="button"
+            class="boton-icono alternar-menu"
+            id="alternarBarraLateral"
+            aria-label="Alternar barra lateral"
+            title="Alternar menú"
+          >
+            <span class="espacio-icono" aria-hidden="true"></span>
+          </button>
+          <div class="encabezado-superior">
+            <span class="subtitulo-superior">PANEL ADMINISTRADOR</span>
+            <h1 class="titulo-superior">ASCENSOS Y NIVELES</h1>
+          </div>
+        </div>
+
+        <div class="superior-derecha">
+          <!-- Notificaciones -->
+          <div class="contenedor-desplegable">
+            <button
+              type="button"
+              class="boton-icono boton-notificaciones"
+              id="botonNotificaciones"
+              aria-label="Notificaciones"
+              aria-expanded="false"
+            >
+              <span class="espacio-icono" aria-hidden="true"></span>
+              <span class="contador-notificaciones" id="contadorNotificaciones" hidden>0</span>
+            </button>
+            <div class="menu-desplegable desplegable-notificaciones" id="menuNotificaciones" role="region" aria-label="Notificaciones recientes">
+              <div class="cabecera-desplegable">
+                <span>Notificaciones</span>
+                <button type="button" class="enlace-accion" id="marcarNotificacionesLeidas" hidden>Marcar leídas</button>
+              </div>
+              <ul class="lista-notificaciones" id="listaNotificaciones">
+                <li>
+                  <div>
+                    <p>No hay notificaciones recientes.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Perfil de usuario -->
+          <div class="contenedor-desplegable">
+            <button
+              type="button"
+              class="pildora-perfil"
+              id="botonPerfil"
+              aria-expanded="false"
+            >
+              <!-- Espacio reservado para foto de perfil -->
+              <span class="espacio-avatar" aria-hidden="true"></span>
+              <span class="nombre-perfil">Ricardo Castellanos</span>
+              <span class="espacio-flecha" aria-hidden="true"></span>
+            </button>
+            <div class="menu-desplegable desplegable-perfil" id="menuPerfil">
+              <div class="info-perfil">
+                <strong>Ricardo Castellanos</strong>
+                <span>Director Administrativo · Liga MMA</span>
+              </div>
+              <hr class="divisor-desplegable" />
+              <button type="button" class="opcion-desplegable" data-accion-perfil="perfil">Mi perfil</button>
+              <button type="button" class="opcion-desplegable" data-accion-perfil="seguridad">Cambiar contraseña</button>
+              <button type="button" class="opcion-desplegable texto-rojo" id="cerrarSesionMenu">Cerrar sesión</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENIDO DE ASCENSOS Y NIVELES -->
+      <main class="contenido-tablero">
+        <!-- Encabezado principal -->
+        <section class="encabezado-resumen" aria-labelledby="tituloAscensos">
+          <div class="textos-resumen">
+            <h2 class="titulo-resumen" id="tituloAscensos">EVALUACIONES Y GRADOS DE LA LIGA</h2>
+            <p class="subtitulo-resumen">
+              Programa jornadas de evaluación, registra calificaciones técnicas y aprueba ascensos de nivel.
+            </p>
+          </div>
+          <div class="acciones-resumen">
+            <button type="button" class="boton boton-primario" id="botonProgramarEvaluacion">
+              <span class="espacio-icono-boton" aria-hidden="true"></span>
+              <span>Programar evaluación</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Tarjeta solicitudes de ascenso -->
+        <section class="tarjeta-panel" aria-labelledby="tituloSolicitudesAscenso">
+          <div class="cabecera-panel">
+            <div>
+              <h3 class="titulo-panel" id="tituloSolicitudesAscenso">SOLICITUDES DE ASCENSO</h3>
+              <p class="subtitulo-panel">Postulaciones enviadas por alumnos y avaladas por sus maestros</p>
+            </div>
+          </div>
+
+          <div class="tabla-adaptable">
+            <table class="tabla-ascensos">
+              <thead>
+                <tr>
+                  <th scope="col">DEPORTISTA</th>
+                  <th scope="col">GRADO ACTUAL &rarr; SOLICITADO</th>
+                  <th scope="col">MAESTRO EVALUADOR</th>
+                  <th scope="col">FECHA EVALUACIÓN</th>
+                  <th scope="col">ESTADO</th>
+                  <th scope="col" class="columna-accion">ACCIÓN</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpoTablaAscensos"></tbody>
+            </table>
+          </div>
+
+          <p class="mensaje-tabla-vacia" id="mensajeTablaVacia">
+            No hay solicitudes de ascenso ni evaluaciones programadas aún.
+          </p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: Programar evaluación -->
+  <div class="superposicion-modal" id="modalEvaluacion" role="dialog" aria-modal="true" aria-labelledby="tituloModalEvaluacion" hidden>
+    <div class="ventana-modal">
+      <div class="cabecera-modal">
+        <h3 class="titulo-modal" id="tituloModalEvaluacion">PROGRAMAR EVALUACIÓN DE ASCENSO</h3>
+        <button type="button" class="cerrar-modal" data-cerrar-modal="modalEvaluacion" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="formularioEvaluacion" class="cuerpo-modal">
+        <div class="grupo-formulario">
+          <label for="nombreDeportista">Deportista postulado</label>
+          <input type="text" id="nombreDeportista" required placeholder="Ej: Mateo Bohórquez" />
+        </div>
+        <div class="fila-formulario">
+          <div class="grupo-formulario">
+            <label for="gradoActual">Grado actual</label>
+            <input type="text" id="gradoActual" required placeholder="Ej: Nivel II (Verde)" />
+          </div>
+          <div class="grupo-formulario">
+            <label for="gradoSolicitado">Grado solicitado</label>
+            <input type="text" id="gradoSolicitado" required placeholder="Ej: Nivel III (Azul)" />
+          </div>
+        </div>
+        <div class="fila-formulario">
+          <div class="grupo-formulario">
+            <label for="maestroEvaluador">Maestro evaluador</label>
+            <input type="text" id="maestroEvaluador" required placeholder="Ej: Carlos Mendoza" />
+          </div>
+          <div class="grupo-formulario">
+            <label for="fechaEvaluacion">Fecha de evaluación</label>
+            <input type="text" id="fechaEvaluacion" required placeholder="Ej: 14 Dic 2026" />
+          </div>
+        </div>
+        <div class="pie-modal">
+          <button type="button" class="boton boton-borde" data-cerrar-modal="modalEvaluacion">Cancelar</button>
+          <button type="submit" class="boton boton-primario">Guardar programación</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Registrar nota / Ver acta -->
+  <div class="superposicion-modal" id="modalGestionAscenso" role="dialog" aria-modal="true" aria-labelledby="tituloModalGestion" hidden>
+    <div class="ventana-modal">
+      <div class="cabecera-modal">
+        <h3 class="titulo-modal" id="tituloModalGestion">EVALUACIÓN TÉCNICA</h3>
+        <button type="button" class="cerrar-modal" data-cerrar-modal="modalGestionAscenso" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="cuerpo-modal" id="cuerpoModalGestion"></div>
+      <div class="pie-modal" id="pieModalGestion"></div>
+    </div>
+  </div>
+
+  <!-- Contenedor de avisos -->
+  <div class="contenedor-avisos" id="contenedorAvisos" aria-live="polite"></div>
+
+  <script src="ascensos.js"></script>
+</body>
+</html>
