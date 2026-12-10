@@ -171,4 +171,83 @@ document.addEventListener('DOMContentLoaded', () => {
     // Actualiza el enlace activo cuando el usuario se desplaza por la página de inicio
     window.addEventListener('scroll', actualizarEnlaceActivo);
     actualizarEnlaceActivo();
+
+    // ---------------------------------------------------------
+    // 4. RENDERIZADO DINÁMICO DE PROFESORES DESDE DATOS CENTRALIZADOS
+    // ---------------------------------------------------------
+    const cuadriculaProfesores = document.getElementById('cuadriculaProfesores');
+
+    // Genera las tarjetas de profesores leyendo la fuente única js/datos-academias.js
+    const renderizarProfesoresInicio = () => {
+        if (!cuadriculaProfesores || typeof window.obtenerProfesoresLiga !== 'function') return;
+        const profesores = window.obtenerProfesoresLiga();
+        cuadriculaProfesores.innerHTML = '';
+
+        const fragmento = document.createDocumentFragment();
+        profesores.forEach((prof) => {
+            const tarjeta = document.createElement('article');
+            tarjeta.className = 'tarjeta-profesor';
+
+            const imagenCont = document.createElement('div');
+            imagenCont.className = 'profesor-imagen';
+            if (prof.foto) {
+                const img = document.createElement('img');
+                img.src = prof.foto;
+                img.alt = prof.nombre;
+                imagenCont.appendChild(img);
+            } else {
+                const marcador = document.createElement('div');
+                marcador.className = 'imagen-marcador';
+                const icono = document.createElement('i');
+                icono.className = 'fas fa-user-tie';
+                icono.setAttribute('aria-hidden', 'true');
+                marcador.appendChild(icono);
+                imagenCont.appendChild(marcador);
+            }
+
+            const nombre = document.createElement('h3');
+            nombre.className = 'profesor-nombre';
+            nombre.textContent = prof.nombre;
+
+            const especialidad = document.createElement('p');
+            especialidad.className = 'profesor-especialidad';
+            especialidad.textContent = prof.especialidad;
+
+            const academiaLink = document.createElement('a');
+            academiaLink.className = 'profesor-academia';
+            academiaLink.href = prof.academiaUrl;
+            academiaLink.textContent = `${prof.academiaNombre} · ${prof.academiaCiudad}`;
+
+            const bio = document.createElement('p');
+            bio.className = 'profesor-biografia';
+            bio.textContent = prof.biografia;
+
+            const redes = document.createElement('div');
+            redes.className = 'profesor-redes';
+
+            const ig = document.createElement('a');
+            ig.href = prof.redes?.instagram || '#';
+            ig.setAttribute('aria-label', `Instagram de ${prof.nombre}`);
+            const igIcon = document.createElement('i');
+            igIcon.className = 'fab fa-instagram';
+            igIcon.setAttribute('aria-hidden', 'true');
+            ig.appendChild(igIcon);
+
+            const fb = document.createElement('a');
+            fb.href = prof.redes?.facebook || '#';
+            fb.setAttribute('aria-label', `Facebook de ${prof.nombre}`);
+            const fbIcon = document.createElement('i');
+            fbIcon.className = 'fab fa-facebook-f';
+            fbIcon.setAttribute('aria-hidden', 'true');
+            fb.appendChild(fbIcon);
+
+            redes.append(ig, fb);
+            tarjeta.append(imagenCont, nombre, especialidad, academiaLink, bio, redes);
+            fragmento.appendChild(tarjeta);
+        });
+
+        cuadriculaProfesores.appendChild(fragmento);
+    };
+
+    renderizarProfesoresInicio();
 });

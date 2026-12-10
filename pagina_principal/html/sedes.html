@@ -1,12 +1,12 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sedes | Liga MMA Boyacá - Colombia</title>
+    <title>Academias | Liga MMA Boyacá - Colombia</title>
     <meta name="description"
-        content="Conoce las sedes oficiales de la Liga de Artes Marciales Mixtas de Boyacá en Tunja, Duitama y Sogamoso: direcciones, horarios, disciplinas y cómo llegar.">
+        content="Conoce las academias oficiales de la Liga de Artes Marciales Mixtas de Boyacá en Tunja, Duitama y Sogamoso: direcciones, horarios, disciplinas y páginas independientes.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -38,7 +38,7 @@
             <ul class="enlaces-navegacion" id="enlacesNavegacion">
                 <li><a href="../index.html" class="enlace-nav">Inicio</a></li>
                 <li><a href="nosotros.html" class="enlace-nav">Nosotros</a></li>
-                <li><a href="sedes.html" class="enlace-nav activo" aria-current="page">Sedes</a></li>
+                <li><a href="sedes.html" class="enlace-nav activo" aria-current="page">Academias</a></li>
                 <li><a href="deportistas.html" class="enlace-nav">Deportistas</a></li>
                 <li><a href="eventos.html" class="enlace-nav">Eventos</a></li>
                 <li><a href="novedades.html" class="enlace-nav">Novedades</a></li>
@@ -72,7 +72,7 @@
     <div class="menu-movil" id="menuMovil" aria-label="Menú móvil">
         <a href="../index.html">Inicio</a>
         <a href="nosotros.html">Nosotros</a>
-        <a href="sedes.html" aria-current="page">Sedes</a>
+        <a href="sedes.html" aria-current="page">Academias</a>
         <a href="deportistas.html">Deportistas</a>
         <a href="eventos.html">Eventos</a>
         <a href="novedades.html">Novedades</a>
@@ -94,7 +94,7 @@
                 <nav class="miga-pan" aria-label="Ruta de navegación">
                     <a href="../index.html">INICIO</a>
                     <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                    <span>SEDES</span>
+                    <span>ACADEMIAS</span>
                 </nav>
 
                 <!-- Pequeña barra tricolor de la bandera de Colombia -->
@@ -104,9 +104,9 @@
                     <span></span>
                 </div>
 
-                <h1 class="banner-titulo">NUESTRAS SEDES</h1>
+                <h1 class="banner-titulo">NUESTRAS ACADEMIAS</h1>
                 <p class="banner-subtitulo" id="bannerSubtituloSedes">
-                    Tres sedes oficiales en Boyacá para entrenar MMA cerca de ti.
+                    Tres academias oficiales en Boyacá con identidad propia para entrenar MMA cerca de ti.
                 </p>
             </div>
         </section>
@@ -151,10 +151,10 @@
                 <!-- Mensaje cuando no hay coincidencias para el filtro seleccionado -->
                 <div class="estado-vacio" id="estadoVacioSedes" hidden>
                     <i class="fas fa-map-location-dot" aria-hidden="true"></i>
-                    <h3>No encontramos sedes con ese filtro</h3>
+                    <h3>No encontramos academias con ese filtro</h3>
                     <p>Prueba seleccionando otra ciudad o limpiando la disciplina elegida.</p>
                     <button type="button" class="boton boton-primario" id="botonLimpiarFiltros">
-                        <i class="fas fa-rotate-left" aria-hidden="true"></i> Mostrar todas las sedes
+                        <i class="fas fa-rotate-left" aria-hidden="true"></i> Mostrar todas las academias
                     </button>
                 </div>
             </div>
@@ -182,89 +182,6 @@
         </section>
 
     </main>
-
-    <!-- VENTANA MODAL DE UBICACIÓN, CÓMO LLEGAR Y HORARIOS POR SEDE -->
-    <div class="modal-superposicion modal-sede-capa" id="modalSede" role="dialog" aria-modal="true"
-        aria-labelledby="modalSedeTitulo">
-        <div class="modal-tarjeta modal-sede-tarjeta">
-            <button type="button" class="modal-cerrar" id="cerrarModalSede" aria-label="Cerrar detalles de sede">
-                <i class="fas fa-times"></i>
-            </button>
-
-            <div class="modal-sede-cabecera">
-                <div class="modal-sede-titulo-fila">
-                    <h2 class="modal-sede-titulo" id="modalSedeTitulo">SEDE</h2>
-                    <span class="sede-insignia-principal" id="modalSedeInsignia" hidden>SEDE PRINCIPAL</span>
-                    <span class="estado-apertura" id="modalSedeEstado"></span>
-                </div>
-                <div class="modal-sede-direccion-fila">
-                    <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                    <span id="modalSedeDireccion"></span>
-                    <button type="button" class="boton-copiar-mini" id="modalCopiarDireccion"
-                        aria-label="Copiar dirección de la sede">
-                        <i class="far fa-copy" aria-hidden="true"></i> Copiar
-                    </button>
-                </div>
-            </div>
-
-            <!-- Pestañas internas del modal: Ubicación y Horarios -->
-            <div class="modal-sede-pestanas" role="tablist" aria-label="Información detallada de la sede">
-                <button type="button" class="pestana-boton activa" id="tabBtnUbicacion" data-pestana="ubicacion"
-                    role="tab" aria-selected="true" aria-controls="panelUbicacion">
-                    <i class="fas fa-route" aria-hidden="true"></i> Cómo llegar y mapa
-                </button>
-                <button type="button" class="pestana-boton" id="tabBtnHorarios" data-pestana="horarios" role="tab"
-                    aria-selected="false" aria-controls="panelHorarios">
-                    <i class="fas fa-calendar-week" aria-hidden="true"></i> Horarios detallados
-                </button>
-            </div>
-
-            <!-- Panel 1: Mapa e indicaciones -->
-            <div class="modal-sede-panel activa" id="panelUbicacion" role="tabpanel" aria-labelledby="tabBtnUbicacion">
-                <div class="mapa-contenedor">
-                    <iframe id="modalSedeMapa" title="Mapa de ubicación de la sede" loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
-                <div class="indicaciones-caja">
-                    <h3><i class="fas fa-compass" aria-hidden="true"></i> Referencia de llegada</h3>
-                    <p id="modalSedeReferencia"></p>
-                </div>
-            </div>
-
-            <!-- Panel 2: Horarios semanales -->
-            <div class="modal-sede-panel" id="panelHorarios" role="tabpanel" aria-labelledby="tabBtnHorarios" hidden>
-                <p class="horarios-nota" id="modalSedeHorarioResumen"></p>
-                <div class="tabla-horarios-envoltura">
-                    <table class="tabla-horarios">
-                        <thead>
-                            <tr>
-                                <th>Disciplina</th>
-                                <th>Días</th>
-                                <th>Horario</th>
-                                <th>Nivel</th>
-                            </tr>
-                        </thead>
-                        <tbody id="modalSedeTablaHorarios"></tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Acciones directas al pie del modal -->
-            <div class="modal-sede-pie">
-                <a href="#" target="_blank" rel="noopener noreferrer" class="boton boton-primario"
-                    id="modalBtnGoogleMaps">
-                    <i class="fas fa-map-marked-alt" aria-hidden="true"></i> Abrir en Google Maps
-                </a>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="boton boton-secundario-oscuro"
-                    id="modalBtnWhatsapp">
-                    <i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar por WhatsApp
-                </a>
-                <a href="#" class="boton boton-contorno" id="modalBtnLlamar">
-                    <i class="fas fa-phone" aria-hidden="true"></i> Llamar
-                </a>
-            </div>
-        </div>
-    </div>
 
     <!-- NOTIFICACIÓN FLOTANTE PARA CONFIRMAR ACCIONES (COPIAR DIRECCIÓN, FILTROS) -->
     <div class="toast-notificacion" id="toastNotificacion" role="status" aria-live="polite">
@@ -310,7 +227,7 @@
                     <h4>LA LIGA</h4>
                     <ul>
                         <li><a href="nosotros.html">Nosotros</a></li>
-                        <li><a href="sedes.html">Sedes</a></li>
+                        <li><a href="sedes.html">Academias</a></li>
 
                         <li><a href="../inscripciones.html">Inscripciones</a></li>
                     </ul>
@@ -424,8 +341,9 @@
         <i class="fas fa-chevron-up"></i>
     </button>
 
-    <!-- Archivo JavaScript global compartido y módulo automatizado de Sedes -->
+    <!-- Archivo JavaScript global, datos centralizados y módulo del directorio de Academias -->
     <script src="../js/global.js"></script>
+    <script src="../js/datos-academias.js"></script>
     <script src="../js/sedes.js"></script>
 </body>
 
