@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrador · Dashboard Institucional | Liga MMA Boyacá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Lexend:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="contenedor-panel" id="contenedorPanel">
+    <!-- Fondo oscuro móvil -->
+    <div class="fondo-movil" id="fondoMovil" aria-hidden="true"></div>
+
+    <!-- BARRA LATERAL -->
+    <aside class="barra-lateral" id="barraLateral" aria-label="Menú principal de administración">
+      <div class="marca-lateral">
+        <!-- Espacio reservado para el logo -->
+        <div class="espacio-logo" aria-hidden="true"></div>
+        <div class="marca-textos">
+          <span class="marca-titulo">LIGA MMA</span>
+          <span class="marca-subtitulo">BOYACÁ · ADMIN</span>
+        </div>
+      </div>
+
+      <nav class="navegacion-lateral" aria-label="Secciones del panel">
+        <ul class="lista-menu">
+          <li class="elemento-menu">
+            <a href="#dashboard" class="enlace-menu activo" data-seccion="Dashboard">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Dashboard</span>
+            </a>
+          </li>
+
+          <!-- Usuarios con submenú desplegable -->
+          <li class="elemento-menu grupo-menu desplegado" id="grupoUsuarios">
+            <button
+              type="button"
+              class="enlace-menu desplegable-menu"
+              id="alternarUsuarios"
+              aria-expanded="true"
+              aria-controls="sublistaUsuarios"
+            >
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Usuarios</span>
+              <span class="espacio-flecha" aria-hidden="true"></span>
+            </button>
+            <ul class="sublista-menu" id="sublistaUsuarios">
+              <li><a href="usuarios - alumno.html" class="subenlace-menu" data-seccion="Alumnos">Alumnos</a></li>
+              <li><a href="#maestros" class="subenlace-menu" data-seccion="Maestros">Maestros</a></li>
+              <li><a href="#administradores" class="subenlace-menu" data-seccion="Administradores">Administradores</a></li>
+              <li><a href="#permisos" class="subenlace-menu" data-seccion="Permisos">Permisos</a></li>
+            </ul>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="matriculas.html" class="enlace-menu" data-seccion="Matrículas">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Matrículas</span>
+              <span class="insignia-menu" id="insigniaPendientesLateral">0</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="mensualidades.html" class="enlace-menu" data-seccion="Mensualidades">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Mensualidades</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="academias.html" class="enlace-menu" data-seccion="Academias y convenios">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Academias y convenios</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="gestion-deportiva.html" class="enlace-menu" data-seccion="Gestión deportiva">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Gestión deportiva</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="eventos.html" class="enlace-menu" data-seccion="Eventos y torneos">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Eventos y torneos</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="ascensos.html" class="enlace-menu" data-seccion="Ascensos y niveles">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Ascensos y niveles</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="pagos.html" class="enlace-menu" data-seccion="Pagos">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Pagos</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="indumentaria.html" class="enlace-menu" data-seccion="Indumentaria">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Indumentaria</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="reportes.html" class="enlace-menu" data-seccion="Reportes">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Reportes</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="contenido-web.html" class="enlace-menu" data-seccion="Contenido web">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Contenido web</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="configuracion.html" class="enlace-menu" data-seccion="Configuración">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Configuración</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="pie-lateral">
+        <a href="#inicio" class="enlace-menu enlace-pie" id="botonVolverInicio">
+          <span class="espacio-icono-menu" aria-hidden="true"></span>
+          <span class="texto-menu">Volver al inicio</span>
+        </a>
+        <button type="button" class="enlace-menu enlace-pie boton-salir" id="botonCerrarSesion">
+          <span class="espacio-icono-menu" aria-hidden="true"></span>
+          <span class="texto-menu">Cerrar sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="area-principal">
+      <!-- Franja institucional tricolor Colombia -->
+      <div class="franja-tricolor" aria-hidden="true">
+        <span class="franja-amarilla"></span>
+        <span class="franja-azul"></span>
+        <span class="franja-roja"></span>
+      </div>
+
+      <!-- BARRA SUPERIOR -->
+      <header class="barra-superior">
+        <div class="superior-izquierda">
+          <button
+            type="button"
+            class="boton-icono alternar-menu"
+            id="alternarBarraLateral"
+            aria-label="Alternar barra lateral"
+            title="Alternar menú"
+          >
+            <span class="espacio-icono" aria-hidden="true"></span>
+          </button>
+          <div class="encabezado-superior">
+            <span class="subtitulo-superior">PANEL ADMINISTRADOR</span>
+            <h1 class="titulo-superior">DASHBOARD INSTITUCIONAL</h1>
+          </div>
+        </div>
+
+        <div class="superior-derecha">
+          <!-- Notificaciones -->
+          <div class="contenedor-desplegable">
+            <button
+              type="button"
+              class="boton-icono boton-notificaciones"
+              id="botonNotificaciones"
+              aria-label="Notificaciones"
+              aria-expanded="false"
+            >
+              <span class="espacio-icono" aria-hidden="true"></span>
+              <span class="contador-notificaciones" id="contadorNotificaciones" hidden>0</span>
+            </button>
+            <div class="menu-desplegable desplegable-notificaciones" id="menuNotificaciones" role="region" aria-label="Notificaciones recientes">
+              <div class="cabecera-desplegable">
+                <span>Notificaciones</span>
+                <button type="button" class="enlace-accion" id="marcarNotificacionesLeidas" hidden>Marcar leídas</button>
+              </div>
+              <ul class="lista-notificaciones" id="listaNotificaciones">
+                <li>
+                  <div>
+                    <p>No hay notificaciones recientes.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Perfil de usuario -->
+          <div class="contenedor-desplegable">
+            <button
+              type="button"
+              class="pildora-perfil"
+              id="botonPerfil"
+              aria-expanded="false"
+            >
+              <!-- Espacio reservado para foto de perfil -->
+              <span class="espacio-avatar" aria-hidden="true"></span>
+              <span class="nombre-perfil">Ricardo Castellanos</span>
+              <span class="espacio-flecha" aria-hidden="true"></span>
+            </button>
+            <div class="menu-desplegable desplegable-perfil" id="menuPerfil">
+              <div class="info-perfil">
+                <strong>Ricardo Castellanos</strong>
+                <span>Director Administrativo · Liga MMA</span>
+              </div>
+              <hr class="divisor-desplegable" />
+              <button type="button" class="opcion-desplegable" data-accion-perfil="perfil">Mi perfil</button>
+              <button type="button" class="opcion-desplegable" data-accion-perfil="seguridad">Cambiar contraseña</button>
+              <button type="button" class="opcion-desplegable texto-rojo" id="cerrarSesionMenu">Cerrar sesión</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENIDO DEL DASHBOARD -->
+      <main class="contenido-tablero">
+        <!-- Encabezado de sección y botones -->
+        <section class="encabezado-resumen" aria-labelledby="tituloResumen">
+          <div class="textos-resumen">
+            <h2 class="titulo-resumen" id="tituloResumen">RESUMEN GENERAL DE LA LIGA</h2>
+            <p class="subtitulo-resumen">
+              Control administrativo y deportivo en las sedes de Tunja, Duitama y Sogamoso · Noviembre 2026.
+            </p>
+          </div>
+          <div class="acciones-resumen">
+            <button type="button" class="boton boton-borde" id="botonExportarReporte">
+              <span class="espacio-icono-boton" aria-hidden="true"></span>
+              <span>Exportar reporte</span>
+            </button>
+            <button type="button" class="boton boton-primario" id="botonAbrirMatricula">
+              <span class="espacio-icono-boton" aria-hidden="true"></span>
+              <span>Registrar matrícula</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Tarjetas de indicadores -->
+        <section class="cuadricula-indicadores" aria-label="Indicadores principales">
+          <!-- Indicador 1 -->
+          <article class="tarjeta-indicador">
+            <div class="indicador-superior">
+              <span class="etiqueta-indicador">TOTAL DE ALUMNOS</span>
+              <span class="espacio-icono-indicador fondo-icono-verde" aria-hidden="true"></span>
+            </div>
+            <div class="valor-indicador" id="indicadorTotalAlumnos">0</div>
+            <p class="detalle-indicador detalle-verde" id="indicadorTotalAlumnosDetalle">0 nuevos este mes (0.0%)</p>
+          </article>
+
+          <!-- Indicador 2 -->
+          <article class="tarjeta-indicador">
+            <div class="indicador-superior">
+              <span class="etiqueta-indicador">MATRÍCULAS ACTIVAS</span>
+              <span class="espacio-icono-indicador fondo-icono-verde" aria-hidden="true"></span>
+            </div>
+            <div class="valor-indicador" id="indicadorMatriculasActivas">0</div>
+            <p class="detalle-indicador detalle-neutro" id="indicadorMatriculasDetalle">0.0% de retención vigente</p>
+          </article>
+
+          <!-- Indicador 3 -->
+          <article class="tarjeta-indicador">
+            <div class="indicador-superior">
+              <span class="etiqueta-indicador">SOLICITUDES PENDIENTES</span>
+              <span class="espacio-icono-indicador fondo-icono-amarillo" aria-hidden="true"></span>
+            </div>
+            <div class="valor-indicador" id="indicadorSolicitudesPendientes">0</div>
+            <p class="detalle-indicador detalle-ambar" id="indicadorSolicitudesDetalle">0 matrículas · 0 ascensos</p>
+          </article>
+
+          <!-- Indicador 4 -->
+          <article class="tarjeta-indicador">
+            <div class="indicador-superior">
+              <span class="etiqueta-indicador">MENSUALIDADES POR COBRAR</span>
+              <span class="espacio-icono-indicador fondo-icono-rojo" aria-hidden="true"></span>
+            </div>
+            <div class="valor-indicador" id="indicadorMensualidadesCobrar">0</div>
+            <p class="detalle-indicador detalle-rojo">$0 COP pendientes</p>
+          </article>
+        </section>
+
+        <!-- Fila intermedia: Matrículas por sede + Próximos eventos -->
+        <section class="cuadricula-intermedia">
+          <!-- Matrículas y asistencia por sede -->
+          <article class="tarjeta-panel">
+            <div class="cabecera-panel">
+              <div>
+                <h3 class="titulo-panel">MATRÍCULAS Y ASISTENCIA POR SEDE</h3>
+                <p class="subtitulo-panel">Comparativo mensual de deportistas activos y promedio de asistencia</p>
+              </div>
+              <div class="leyenda-grafica" aria-label="Leyenda del comparativo">
+                <span class="elemento-leyenda">
+                  <span class="punto-leyenda fondo-bosque"></span>
+                  Activos
+                </span>
+                <span class="elemento-leyenda">
+                  <span class="punto-leyenda fondo-verde"></span>
+                  Asistencia
+                </span>
+              </div>
+            </div>
+
+            <div class="cuadricula-sedes">
+              <div class="caja-sede" data-sede="Tunja">
+                <div class="sede-superior">
+                  <h4 class="nombre-sede">SEDE TUNJA</h4>
+                  <span class="conteo-sede" id="conteoSedeTunja">0</span>
+                </div>
+                <div class="barra-progreso-fondo" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Asistencia Sede Tunja">
+                  <div class="barra-progreso-relleno" style="width: 0%"></div>
+                </div>
+                <div class="sede-inferior">
+                  <span class="etiqueta-sede">Asistencia</span>
+                  <span class="porcentaje-sede">0%</span>
+                </div>
+              </div>
+
+              <div class="caja-sede" data-sede="Duitama">
+                <div class="sede-superior">
+                  <h4 class="nombre-sede">SEDE DUITAMA</h4>
+                  <span class="conteo-sede" id="conteoSedeDuitama">0</span>
+                </div>
+                <div class="barra-progreso-fondo" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Asistencia Sede Duitama">
+                  <div class="barra-progreso-relleno" style="width: 0%"></div>
+                </div>
+                <div class="sede-inferior">
+                  <span class="etiqueta-sede">Asistencia</span>
+                  <span class="porcentaje-sede">0%</span>
+                </div>
+              </div>
+
+              <div class="caja-sede" data-sede="Sogamoso">
+                <div class="sede-superior">
+                  <h4 class="nombre-sede">SEDE SOGAMOSO</h4>
+                  <span class="conteo-sede" id="conteoSedeSogamoso">0</span>
+                </div>
+                <div class="barra-progreso-fondo" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Asistencia Sede Sogamoso">
+                  <div class="barra-progreso-relleno" style="width: 0%"></div>
+                </div>
+                <div class="sede-inferior">
+                  <span class="etiqueta-sede">Asistencia</span>
+                  <span class="porcentaje-sede">0%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gráfico de barras mensual -->
+            <div class="grafica-mensual" id="graficaMensual" aria-label="Evolución mensual de matrículas de Junio a Noviembre">
+              <div class="columna-barra" data-mes="Jun" data-activos="0" data-asistencia="0%">
+                <div class="informacion-barra">Jun: 0 activos · 0%</div>
+                <div class="pista-barra">
+                  <div class="relleno-barra barra-suave" style="height: 4%"></div>
+                </div>
+                <span class="etiqueta-mes">Jun</span>
+              </div>
+              <div class="columna-barra" data-mes="Jul" data-activos="0" data-asistencia="0%">
+                <div class="informacion-barra">Jul: 0 activos · 0%</div>
+                <div class="pista-barra">
+                  <div class="relleno-barra barra-suave" style="height: 4%"></div>
+                </div>
+                <span class="etiqueta-mes">Jul</span>
+              </div>
+              <div class="columna-barra" data-mes="Ago" data-activos="0" data-asistencia="0%">
+                <div class="informacion-barra">Ago: 0 activos · 0%</div>
+                <div class="pista-barra">
+                  <div class="relleno-barra barra-suave" style="height: 4%"></div>
+                </div>
+                <span class="etiqueta-mes">Ago</span>
+              </div>
+              <div class="columna-barra" data-mes="Sep" data-activos="0" data-asistencia="0%">
+                <div class="informacion-barra">Sep: 0 activos · 0%</div>
+                <div class="pista-barra">
+                  <div class="relleno-barra barra-suave" style="height: 4%"></div>
+                </div>
+                <span class="etiqueta-mes">Sep</span>
+              </div>
+              <div class="columna-barra" data-mes="Oct" data-activos="0" data-asistencia="0%">
+                <div class="informacion-barra">Oct: 0 activos · 0%</div>
+                <div class="pista-barra">
+                  <div class="relleno-barra barra-verde" style="height: 4%"></div>
+                </div>
+                <span class="etiqueta-mes">Oct</span>
+              </div>
+              <div class="columna-barra actual" data-mes="Nov" data-activos="0" data-asistencia="0%">
+                <div class="informacion-barra">Nov: 0 activos · 0%</div>
+                <div class="pista-barra">
+                  <div class="relleno-barra barra-bosque" style="height: 4%"></div>
+                </div>
+                <span class="etiqueta-mes">Nov</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Próximos eventos -->
+          <article class="tarjeta-panel">
+            <div class="cabecera-panel">
+              <h3 class="titulo-panel">PRÓXIMOS EVENTOS</h3>
+              <button type="button" class="enlace-accion" id="botonTodosEventos">Ver todos</button>
+            </div>
+
+            <div class="lista-eventos" id="listaEventos">
+              <p class="mensaje-tabla-vacia">No hay eventos próximos programados.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Tabla Actividad Reciente y Solicitudes -->
+        <section class="tarjeta-panel" aria-labelledby="tituloActividad">
+          <div class="cabecera-panel cabecera-actividad">
+            <div>
+              <h3 class="titulo-panel" id="tituloActividad">ACTIVIDAD RECIENTE Y SOLICITUDES</h3>
+              <p class="subtitulo-panel">Últimas matrículas, verificaciones de pago y ascensos pendientes de revisión</p>
+            </div>
+            <div class="caja-busqueda">
+              <span class="espacio-icono-busqueda" aria-hidden="true"></span>
+              <input
+                type="search"
+                id="campoBusquedaActividad"
+                class="campo-busqueda"
+                placeholder="Filtrar por deportista o sede..."
+                aria-label="Filtrar por deportista o sede"
+              />
+            </div>
+          </div>
+
+          <div class="tabla-adaptable">
+            <table class="tabla-actividad">
+              <thead>
+                <tr>
+                  <th scope="col">DEPORTISTA</th>
+                  <th scope="col">TIPO</th>
+                  <th scope="col">SEDE</th>
+                  <th scope="col">FECHA</th>
+                  <th scope="col">ESTADO</th>
+                  <th scope="col" class="columna-accion">ACCIÓN</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpoTablaActividad"></tbody>
+            </table>
+          </div>
+          <p class="mensaje-tabla-vacia" id="mensajeTablaVacia">
+            No hay actividad reciente ni solicitudes registradas.
+          </p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: Registrar Matrícula -->
+  <div class="superposicion-modal" id="modalMatricula" role="dialog" aria-modal="true" aria-labelledby="tituloModalMatricula" hidden>
+    <div class="ventana-modal">
+      <div class="cabecera-modal">
+        <h3 class="titulo-modal" id="tituloModalMatricula">REGISTRAR NUEVA MATRÍCULA</h3>
+        <button type="button" class="cerrar-modal" data-cerrar-modal="modalMatricula" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="formularioMatricula" class="cuerpo-modal">
+        <div class="grupo-formulario">
+          <label for="nombreDeportista">Nombre completo del deportista</label>
+          <input type="text" id="nombreDeportista" required placeholder="Ej: Mateo Vargas Pinzón" />
+        </div>
+        <div class="fila-formulario">
+          <div class="grupo-formulario">
+            <label for="sedeDeportista">Sede</label>
+            <select id="sedeDeportista" required>
+              <option value="Sede Tunja">Sede Tunja</option>
+              <option value="Sede Duitama">Sede Duitama</option>
+              <option value="Sede Sogamoso">Sede Sogamoso</option>
+            </select>
+          </div>
+          <div class="grupo-formulario">
+            <label for="categoriaDeportista">Modalidad / Nivel</label>
+            <select id="categoriaDeportista" required>
+              <option value="Nueva matrícula">Nueva matrícula</option>
+              <option value="Ascenso Nivel I">Ascenso Nivel I</option>
+              <option value="Mensualidad Nov">Mensualidad Nov</option>
+            </select>
+          </div>
+        </div>
+        <div class="grupo-formulario">
+          <label for="estadoDeportista">Estado inicial</label>
+          <select id="estadoDeportista" required>
+            <option value="Pendiente">Pendiente de revisión</option>
+            <option value="Aprobado">Aprobado</option>
+          </select>
+        </div>
+        <div class="pie-modal">
+          <button type="button" class="boton boton-borde" data-cerrar-modal="modalMatricula">Cancelar</button>
+          <button type="submit" class="boton boton-primario">Guardar matrícula</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Detalle de registro / Eventos -->
+  <div class="superposicion-modal" id="modalDetalle" role="dialog" aria-modal="true" aria-labelledby="tituloModalDetalle" hidden>
+    <div class="ventana-modal">
+      <div class="cabecera-modal">
+        <h3 class="titulo-modal" id="tituloModalDetalle">DETALLE DE SOLICITUD</h3>
+        <button type="button" class="cerrar-modal" data-cerrar-modal="modalDetalle" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="cuerpo-modal" id="cuerpoModalDetalle"></div>
+      <div class="pie-modal" id="pieModalDetalle">
+        <button type="button" class="boton boton-borde" data-cerrar-modal="modalDetalle">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de avisos -->
+  <div class="contenedor-avisos" id="contenedorAvisos" aria-live="polite"></div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

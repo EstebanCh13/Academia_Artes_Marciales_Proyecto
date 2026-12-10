@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrador · Indumentaria y Tienda | Liga MMA Boyacá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Lexend:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="indumentaria.css" />
+</head>
+<body>
+  <div class="contenedor-panel" id="contenedorPanel">
+    <!-- Fondo oscuro móvil -->
+    <div class="fondo-movil" id="fondoMovil" aria-hidden="true"></div>
+
+    <!-- BARRA LATERAL -->
+    <aside class="barra-lateral" id="barraLateral" aria-label="Menú principal de administración">
+      <div class="marca-lateral">
+        <!-- Espacio reservado para el logo -->
+        <div class="espacio-logo" aria-hidden="true"></div>
+        <div class="marca-textos">
+          <span class="marca-titulo">LIGA MMA</span>
+          <span class="marca-subtitulo">BOYACÁ · ADMIN</span>
+        </div>
+      </div>
+
+      <nav class="navegacion-lateral" aria-label="Secciones del panel">
+        <ul class="lista-menu">
+          <li class="elemento-menu">
+            <a href="dashboard.html" class="enlace-menu" data-seccion="Dashboard">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Dashboard</span>
+            </a>
+          </li>
+
+          <!-- Usuarios con submenú desplegable -->
+          <li class="elemento-menu grupo-menu" id="grupoUsuarios">
+            <button
+              type="button"
+              class="enlace-menu desplegable-menu"
+              id="alternarUsuarios"
+              aria-expanded="false"
+              aria-controls="sublistaUsuarios"
+            >
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Usuarios</span>
+              <span class="espacio-flecha" aria-hidden="true"></span>
+            </button>
+            <ul class="sublista-menu" id="sublistaUsuarios">
+              <li><a href="usuarios - alumno.html" class="subenlace-menu" data-seccion="Alumnos">Alumnos</a></li>
+              <li><a href="#maestros" class="subenlace-menu" data-seccion="Maestros">Maestros</a></li>
+              <li><a href="#administradores" class="subenlace-menu" data-seccion="Administradores">Administradores</a></li>
+              <li><a href="#permisos" class="subenlace-menu" data-seccion="Permisos">Permisos</a></li>
+            </ul>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="matriculas.html" class="enlace-menu" data-seccion="Matrículas">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Matrículas</span>
+              <span class="insignia-menu" id="insigniaPendientesLateral">0</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="mensualidades.html" class="enlace-menu" data-seccion="Mensualidades">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Mensualidades</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="academias.html" class="enlace-menu" data-seccion="Academias y convenios">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Academias y convenios</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="gestion-deportiva.html" class="enlace-menu" data-seccion="Gestión deportiva">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Gestión deportiva</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="eventos.html" class="enlace-menu" data-seccion="Eventos y torneos">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Eventos y torneos</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="ascensos.html" class="enlace-menu" data-seccion="Ascensos y niveles">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Ascensos y niveles</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="pagos.html" class="enlace-menu" data-seccion="Pagos">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Pagos</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="indumentaria.html" class="enlace-menu activo" data-seccion="Indumentaria">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Indumentaria</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="reportes.html" class="enlace-menu" data-seccion="Reportes">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Reportes</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="contenido-web.html" class="enlace-menu" data-seccion="Contenido web">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Contenido web</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="configuracion.html" class="enlace-menu" data-seccion="Configuración">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Configuración</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="pie-lateral">
+        <a href="#inicio" class="enlace-menu enlace-pie" id="botonVolverInicio">
+          <span class="espacio-icono-menu" aria-hidden="true"></span>
+          <span class="texto-menu">Volver al inicio</span>
+        </a>
+        <button type="button" class="enlace-menu enlace-pie boton-salir" id="botonCerrarSesion">
+          <span class="espacio-icono-menu" aria-hidden="true"></span>
+          <span class="texto-menu">Cerrar sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="area-principal">
+      <!-- Franja institucional tricolor Colombia -->
+      <div class="franja-tricolor" aria-hidden="true">
+        <span class="franja-amarilla"></span>
+        <span class="franja-azul"></span>
+        <span class="franja-roja"></span>
+      </div>
+
+      <!-- BARRA SUPERIOR -->
+      <header class="barra-superior">
+        <div class="superior-izquierda">
+          <button
+            type="button"
+            class="boton-icono alternar-menu"
+            id="alternarBarraLateral"
+            aria-label="Alternar barra lateral"
+            title="Alternar menú"
+          >
+            <span class="espacio-icono" aria-hidden="true"></span>
+          </button>
+          <div class="encabezado-superior">
+            <span class="subtitulo-superior">PANEL ADMINISTRADOR</span>
+            <h1 class="titulo-superior">INDUMENTARIA Y TIENDA</h1>
+          </div>
+        </div>
+
+        <div class="superior-derecha">
+          <!-- Notificaciones -->
+          <div class="contenedor-desplegable">
+            <button
+              type="button"
+              class="boton-icono boton-notificaciones"
+              id="botonNotificaciones"
+              aria-label="Notificaciones"
+              aria-expanded="false"
+            >
+              <span class="espacio-icono" aria-hidden="true"></span>
+              <span class="contador-notificaciones" id="contadorNotificaciones" hidden>0</span>
+            </button>
+            <div class="menu-desplegable desplegable-notificaciones" id="menuNotificaciones" role="region" aria-label="Notificaciones recientes">
+              <div class="cabecera-desplegable">
+                <span>Notificaciones</span>
+                <button type="button" class="enlace-accion" id="marcarNotificacionesLeidas" hidden>Marcar leídas</button>
+              </div>
+              <ul class="lista-notificaciones" id="listaNotificaciones">
+                <li>
+                  <div>
+                    <p>No hay notificaciones recientes.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Perfil de usuario -->
+          <div class="contenedor-desplegable">
+            <button
+              type="button"
+              class="pildora-perfil"
+              id="botonPerfil"
+              aria-expanded="false"
+            >
+              <!-- Espacio reservado para foto de perfil -->
+              <span class="espacio-avatar" aria-hidden="true"></span>
+              <span class="nombre-perfil">Ricardo Castellanos</span>
+              <span class="espacio-flecha" aria-hidden="true"></span>
+            </button>
+            <div class="menu-desplegable desplegable-perfil" id="menuPerfil">
+              <div class="info-perfil">
+                <strong>Ricardo Castellanos</strong>
+                <span>Director Administrativo · Liga MMA</span>
+              </div>
+              <hr class="divisor-desplegable" />
+              <button type="button" class="opcion-desplegable" data-accion-perfil="perfil">Mi perfil</button>
+              <button type="button" class="opcion-desplegable" data-accion-perfil="seguridad">Cambiar contraseña</button>
+              <button type="button" class="opcion-desplegable texto-rojo" id="cerrarSesionMenu">Cerrar sesión</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENIDO DE INDUMENTARIA Y TIENDA -->
+      <main class="contenido-tablero">
+        <!-- Encabezado principal -->
+        <section class="encabezado-resumen" aria-labelledby="tituloIndumentaria">
+          <div class="textos-resumen">
+            <h2 class="titulo-resumen" id="tituloIndumentaria">CATÁLOGO, INVENTARIO Y PEDIDOS</h2>
+            <p class="subtitulo-resumen">
+              Administra uniformes oficiales, guantes, protecciones, stock por talla y pedidos de alumnos.
+            </p>
+          </div>
+          <div class="acciones-resumen">
+            <button type="button" class="boton boton-primario" id="botonAgregarProducto">
+              <span class="espacio-icono-boton" aria-hidden="true"></span>
+              <span>Agregar producto</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Tarjetas de indicadores -->
+        <section class="cuadricula-indicadores" aria-label="Resumen de tienda e inventario">
+          <article class="tarjeta-indicador">
+            <span class="etiqueta-indicador">PRODUCTOS ACTIVOS</span>
+            <div class="valor-indicador" id="indicadorProductosActivos">0</div>
+            <p class="detalle-indicador detalle-verde" id="detalleProductos">0 con promoción vigente</p>
+          </article>
+
+          <article class="tarjeta-indicador">
+            <span class="etiqueta-indicador">PEDIDOS POR ENTREGAR</span>
+            <div class="valor-indicador" id="indicadorPedidosEntregar">0</div>
+            <p class="detalle-indicador detalle-ambar" id="detallePedidos">Sin pedidos pendientes</p>
+          </article>
+
+          <article class="tarjeta-indicador">
+            <span class="etiqueta-indicador">VENTAS DEL MES</span>
+            <div class="valor-indicador" id="indicadorVentasMes">$0</div>
+            <p class="detalle-indicador detalle-neutro" id="detalleVentas">0 artículos vendidos</p>
+          </article>
+        </section>
+
+        <!-- Tarjeta inventario oficial -->
+        <section class="tarjeta-panel" aria-labelledby="tituloInventario">
+          <div class="cabecera-panel">
+            <h3 class="titulo-panel" id="tituloInventario">INVENTARIO DE INDUMENTARIA OFICIAL</h3>
+          </div>
+
+          <div class="tabla-adaptable">
+            <table class="tabla-inventario">
+              <thead>
+                <tr>
+                  <th scope="col">PRODUCTO</th>
+                  <th scope="col">CATEGORÍA</th>
+                  <th scope="col">PRECIO</th>
+                  <th scope="col">STOCK</th>
+                  <th scope="col">ESTADO</th>
+                  <th scope="col" class="columna-accion">ACCIÓN</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpoTablaInventario"></tbody>
+            </table>
+          </div>
+
+          <p class="mensaje-tabla-vacia" id="mensajeTablaVacia">
+            No hay productos registrados en el inventario.
+          </p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: Agregar producto -->
+  <div class="superposicion-modal" id="modalProducto" role="dialog" aria-modal="true" aria-labelledby="tituloModalProducto" hidden>
+    <div class="ventana-modal">
+      <div class="cabecera-modal">
+        <h3 class="titulo-modal" id="tituloModalProducto">AGREGAR PRODUCTO</h3>
+        <button type="button" class="cerrar-modal" data-cerrar-modal="modalProducto" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="formularioProducto" class="cuerpo-modal">
+        <div class="grupo-formulario">
+          <label for="nombreProducto">Nombre del producto</label>
+          <input type="text" id="nombreProducto" required placeholder="Ej: Rashguard Oficial Liga Boyacá" />
+        </div>
+        <div class="fila-formulario">
+          <div class="grupo-formulario">
+            <label for="categoriaProducto">Categoría</label>
+            <select id="categoriaProducto" required>
+              <option value="Uniforme">Uniforme</option>
+              <option value="Protección">Protección</option>
+              <option value="Accesorio">Accesorio</option>
+            </select>
+          </div>
+          <div class="grupo-formulario">
+            <label for="precioProducto">Precio (COP)</label>
+            <input type="number" id="precioProducto" required min="1000" step="1000" value="115000" />
+          </div>
+        </div>
+        <div class="fila-formulario">
+          <div class="grupo-formulario">
+            <label for="stockProducto">Stock inicial (unidades)</label>
+            <input type="number" id="stockProducto" required min="0" value="15" />
+          </div>
+          <div class="grupo-formulario">
+            <label for="promocionProducto">¿Tiene promoción?</label>
+            <select id="promocionProducto" required>
+              <option value="no">No</option>
+              <option value="si">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="pie-modal">
+          <button type="button" class="boton boton-borde" data-cerrar-modal="modalProducto">Cancelar</button>
+          <button type="submit" class="boton boton-primario">Guardar producto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Editar stock / Reabastecer -->
+  <div class="superposicion-modal" id="modalStock" role="dialog" aria-modal="true" aria-labelledby="tituloModalStock" hidden>
+    <div class="ventana-modal">
+      <div class="cabecera-modal">
+        <h3 class="titulo-modal" id="tituloModalStock">ACTUALIZAR STOCK</h3>
+        <button type="button" class="cerrar-modal" data-cerrar-modal="modalStock" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="formularioStock" class="cuerpo-modal">
+        <input type="hidden" id="idProductoStock" value="" />
+        <p id="nombreProductoStock" style="font-weight:600;"></p>
+        <div class="grupo-formulario">
+          <label for="nuevoStockProducto">Cantidad disponible en inventario</label>
+          <input type="number" id="nuevoStockProducto" required min="0" />
+        </div>
+        <div class="pie-modal">
+          <button type="button" class="boton boton-borde" data-cerrar-modal="modalStock">Cancelar</button>
+          <button type="submit" class="boton boton-primario">Actualizar stock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contenedor de avisos -->
+  <div class="contenedor-avisos" id="contenedorAvisos" aria-live="polite"></div>
+
+  <script src="indumentaria.js"></script>
+</body>
+</html>

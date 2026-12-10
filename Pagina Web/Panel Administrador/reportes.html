@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrador · Reportes y Estadísticas | Liga MMA Boyacá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Lexend:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="reportes.css" />
+</head>
+<body>
+  <div class="contenedor-panel" id="contenedorPanel">
+    <!-- Fondo oscuro móvil -->
+    <div class="fondo-movil" id="fondoMovil" aria-hidden="true"></div>
+
+    <!-- BARRA LATERAL -->
+    <aside class="barra-lateral" id="barraLateral" aria-label="Menú principal de administración">
+      <div class="marca-lateral">
+        <!-- Espacio reservado para el logo -->
+        <div class="espacio-logo" aria-hidden="true"></div>
+        <div class="marca-textos">
+          <span class="marca-titulo">LIGA MMA</span>
+          <span class="marca-subtitulo">BOYACÁ · ADMIN</span>
+        </div>
+      </div>
+
+      <nav class="navegacion-lateral" aria-label="Secciones del panel">
+        <ul class="lista-menu">
+          <li class="elemento-menu">
+            <a href="dashboard.html" class="enlace-menu" data-seccion="Dashboard">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Dashboard</span>
+            </a>
+          </li>
+
+          <!-- Usuarios con submenú desplegable -->
+          <li class="elemento-menu grupo-menu" id="grupoUsuarios">
+            <button
+              type="button"
+              class="enlace-menu desplegable-menu"
+              id="alternarUsuarios"
+              aria-expanded="false"
+              aria-controls="sublistaUsuarios"
+            >
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Usuarios</span>
+              <span class="espacio-flecha" aria-hidden="true"></span>
+            </button>
+            <ul class="sublista-menu" id="sublistaUsuarios">
+              <li><a href="usuarios - alumno.html" class="subenlace-menu" data-seccion="Alumnos">Alumnos</a></li>
+              <li><a href="#maestros" class="subenlace-menu" data-seccion="Maestros">Maestros</a></li>
+              <li><a href="#administradores" class="subenlace-menu" data-seccion="Administradores">Administradores</a></li>
+              <li><a href="#permisos" class="subenlace-menu" data-seccion="Permisos">Permisos</a></li>
+            </ul>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="matriculas.html" class="enlace-menu" data-seccion="Matrículas">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Matrículas</span>
+              <span class="insignia-menu" id="insigniaPendientesLateral">0</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="mensualidades.html" class="enlace-menu" data-seccion="Mensualidades">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Mensualidades</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="academias.html" class="enlace-menu" data-seccion="Academias y convenios">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Academias y convenios</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="gestion-deportiva.html" class="enlace-menu" data-seccion="Gestión deportiva">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Gestión deportiva</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="eventos.html" class="enlace-menu" data-seccion="Eventos y torneos">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Eventos y torneos</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="ascensos.html" class="enlace-menu" data-seccion="Ascensos y niveles">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Ascensos y niveles</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="pagos.html" class="enlace-menu" data-seccion="Pagos">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Pagos</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="indumentaria.html" class="enlace-menu" data-seccion="Indumentaria">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Indumentaria</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="reportes.html" class="enlace-menu activo" data-seccion="Reportes">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Reportes</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="contenido-web.html" class="enlace-menu" data-seccion="Contenido web">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Contenido web</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="configuracion.html" class="enlace-menu" data-seccion="Configuración">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Configuración</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="pie-lateral">
+        <a href="#inicio" class="enlace-menu enlace-pie" id="botonVolverInicio">
+          <span class="espacio-icono-menu" aria-hidden="true"></span>
+          <span class="texto-menu">Volver al inicio</span>
+        </a>
+        <button type="button" class="enlace-menu enlace-pie boton-salir" id="botonCerrarSesion">
+          <span class="espacio-icono-menu" aria-hidden="true"></span>
+          <span class="texto-menu">Cerrar sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="area-principal">
+      <!-- Franja institucional tricolor Colombia -->
+      <div class="franja-tricolor" aria-hidden="true">
+        <span class="franja-amarilla"></span>
+        <span class="franja-azul"></span>
+        <span class="franja-roja"></span>
+      </div>
+
+      <!-- BARRA SUPERIOR -->
+      <header class="barra-superior">
+        <div class="superior-izquierda">
+          <button
+            type="button"
+            class="boton-icono alternar-menu"
+            id="alternarBarraLateral"
+            aria-label="Alternar barra lateral"
+            title="Alternar menú"
+          >
+            <span class="espacio-icono" aria-hidden="true"></span>
+          </button>
+          <div class="encabezado-superior">
+            <span class="subtitulo-superior">PANEL ADMINISTRADOR</span>
+            <h1 class="titulo-superior">REPORTES Y ESTADÍSTICAS</h1>
+          </div>
+        </div>
+
+        <div class="superior-derecha">
+          <!-- Notificaciones -->
+          <div class="contenedor-desplegable">
+            <button
+              type="button"
+              class="boton-icono boton-notificaciones"
+              id="botonNotificaciones"
+              aria-label="Notificaciones"
+              aria-expanded="false"
+            >
+              <span class="espacio-icono" aria-hidden="true"></span>
+              <span class="contador-notificaciones" id="contadorNotificaciones" hidden>0</span>
+            </button>
+            <div class="menu-desplegable desplegable-notificaciones" id="menuNotificaciones" role="region" aria-label="Notificaciones recientes">
+              <div class="cabecera-desplegable">
+                <span>Notificaciones</span>
+                <button type="button" class="enlace-accion" id="marcarNotificacionesLeidas" hidden>Marcar leídas</button>
+              </div>
+              <ul class="lista-notificaciones" id="listaNotificaciones">
+                <li>
+                  <div>
+                    <p>No hay notificaciones recientes.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Perfil de usuario -->
+          <div class="contenedor-desplegable">
+            <button
+              type="button"
+              class="pildora-perfil"
+              id="botonPerfil"
+              aria-expanded="false"
+            >
+              <!-- Espacio reservado para foto de perfil -->
+              <span class="espacio-avatar" aria-hidden="true"></span>
+              <span class="nombre-perfil">Ricardo Castellanos</span>
+              <span class="espacio-flecha" aria-hidden="true"></span>
+            </button>
+            <div class="menu-desplegable desplegable-perfil" id="menuPerfil">
+              <div class="info-perfil">
+                <strong>Ricardo Castellanos</strong>
+                <span>Director Administrativo · Liga MMA</span>
+              </div>
+              <hr class="divisor-desplegable" />
+              <button type="button" class="opcion-desplegable" data-accion-perfil="perfil">Mi perfil</button>
+              <button type="button" class="opcion-desplegable" data-accion-perfil="seguridad">Cambiar contraseña</button>
+              <button type="button" class="opcion-desplegable texto-rojo" id="cerrarSesionMenu">Cerrar sesión</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENIDO DE REPORTES Y ESTADÍSTICAS -->
+      <main class="contenido-tablero">
+        <!-- Encabezado principal -->
+        <section class="encabezado-resumen" aria-labelledby="tituloReportes">
+          <div class="textos-resumen">
+            <h2 class="titulo-resumen" id="tituloReportes">CENTRO DE REPORTES INSTITUCIONALES</h2>
+            <p class="subtitulo-resumen">
+              Genera informes consolidados de alumnos, matrículas, asistencias, pagos, eventos y rendimiento.
+            </p>
+          </div>
+        </section>
+
+        <!-- Cuadrícula de tarjetas de reporte -->
+        <section class="cuadricula-reportes" aria-label="Informes disponibles">
+          <!-- Reporte 1 -->
+          <article class="tarjeta-reporte">
+            <div class="cuerpo-reporte">
+              <!-- Espacio reservado para ícono -->
+              <span class="espacio-icono-reporte" aria-hidden="true"></span>
+              <h3 class="titulo-reporte">ALUMNOS Y MATRÍCULAS</h3>
+              <p class="descripcion-reporte">
+                Distribución por sede, estado de matrícula, renovaciones y retención mensual.
+              </p>
+            </div>
+            <button type="button" class="boton-informe" data-reporte="alumnos">Generar informe</button>
+          </article>
+
+          <!-- Reporte 2 -->
+          <article class="tarjeta-reporte">
+            <div class="cuerpo-reporte">
+              <!-- Espacio reservado para ícono -->
+              <span class="espacio-icono-reporte" aria-hidden="true"></span>
+              <h3 class="titulo-reporte">CONTROL DE ASISTENCIAS</h3>
+              <p class="descripcion-reporte">
+                Porcentaje de asistencia por grupo, maestro, institución en convenio y alertas de ausencia.
+              </p>
+            </div>
+            <button type="button" class="boton-informe" data-reporte="asistencias">Generar informe</button>
+          </article>
+
+          <!-- Reporte 3 -->
+          <article class="tarjeta-reporte">
+            <div class="cuerpo-reporte">
+              <!-- Espacio reservado para ícono -->
+              <span class="espacio-icono-reporte" aria-hidden="true"></span>
+              <h3 class="titulo-reporte">FINANZAS Y PAGOS</h3>
+              <p class="descripcion-reporte">
+                Recaudo de mensualidades, cartera vencida, ventas de indumentaria e inscripciones.
+              </p>
+            </div>
+            <button type="button" class="boton-informe" data-reporte="finanzas">Generar informe</button>
+          </article>
+
+          <!-- Reporte 4 -->
+          <article class="tarjeta-reporte">
+            <div class="cuerpo-reporte">
+              <!-- Espacio reservado para ícono -->
+              <span class="espacio-icono-reporte" aria-hidden="true"></span>
+              <h3 class="titulo-reporte">EVENTOS Y TORNEOS</h3>
+              <p class="descripcion-reporte">
+                Participación por categoría de peso, resultados oficiales y medallería por sede.
+              </p>
+            </div>
+            <button type="button" class="boton-informe" data-reporte="eventos">Generar informe</button>
+          </article>
+
+          <!-- Reporte 5 -->
+          <article class="tarjeta-reporte">
+            <div class="cuerpo-reporte">
+              <!-- Espacio reservado para ícono -->
+              <span class="espacio-icono-reporte" aria-hidden="true"></span>
+              <h3 class="titulo-reporte">ESTADÍSTICAS DEPORTIVAS</h3>
+              <p class="descripcion-reporte">
+                Progreso de niveles, ascensos aprobados y desempeño competitivo de la Liga.
+              </p>
+            </div>
+            <button type="button" class="boton-informe" data-reporte="deportivas">Generar informe</button>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: Vista previa y descarga del informe -->
+  <div class="superposicion-modal" id="modalInforme" role="dialog" aria-modal="true" aria-labelledby="tituloModalInforme" hidden>
+    <div class="ventana-modal">
+      <div class="cabecera-modal">
+        <h3 class="titulo-modal" id="tituloModalInforme">INFORME CONSOLIDADO</h3>
+        <button type="button" class="cerrar-modal" data-cerrar-modal="modalInforme" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="cuerpo-modal" id="cuerpoModalInforme"></div>
+      <div class="pie-modal">
+        <button type="button" class="boton boton-borde" data-cerrar-modal="modalInforme">Cerrar</button>
+        <button type="button" class="boton boton-primario" id="botonDescargarCsv">Descargar CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de avisos -->
+  <div class="contenedor-avisos" id="contenedorAvisos" aria-live="polite"></div>
+
+  <script src="reportes.js"></script>
+</body>
+</html>
