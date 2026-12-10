@@ -1,0 +1,994 @@
+/* Utilidad accesible para ocultar encabezados solo visibles a lectores de pantalla */
+.solo-lectura {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Banner oscuro superior de la página Inscripciones con degradado verde */
+.banner-interno {
+    position: relative;
+    padding: 135px 0 68px;
+    background: radial-gradient(circle at 82% 55%, rgba(46, 125, 50, 0.34) 0%, transparent 55%), linear-gradient(120deg, #0b110e 0%, #132119 55%, #0c1410 100%);
+    overflow: hidden;
+}
+
+/* Capa sutil para suavizar el contraste del banner superior */
+.banner-superposicion {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(8, 12, 10, 0.85) 0%, rgba(8, 12, 10, 0.35) 100%);
+    pointer-events: none;
+}
+
+/* Contenedor de texto del banner por encima del fondo */
+.banner-contenido {
+    position: relative;
+    z-index: 2;
+}
+
+/* Ruta de navegación superior (Inicio > Inscripciones) */
+.miga-pan {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.58);
+    margin-bottom: 14px;
+}
+
+.miga-pan a {
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.miga-pan a:hover {
+    color: #FCD116;
+}
+
+.miga-pan i {
+    font-size: 0.55rem;
+}
+
+/* Tres líneas pequeñas con los colores de la bandera de Colombia */
+.insignia-colores {
+    display: flex;
+    gap: 4px;
+}
+
+.insignia-colores span {
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+}
+
+.insignia-colores span:nth-child(1) {
+    background: #FCD116;
+}
+
+.insignia-colores span:nth-child(2) {
+    background: #003893;
+}
+
+.insignia-colores span:nth-child(3) {
+    background: #CE1126;
+}
+
+/* Título principal grande del banner Inscripciones */
+.banner-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 1;
+    margin: 12px 0 14px;
+}
+
+.banner-subtitulo {
+    font-size: 0.98rem;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 560px;
+}
+
+/* ==========================================================================
+   CUADRÍCULA PRINCIPAL DE INSCRIPCIONES (FORMULARIO + CONSULTA LATERAL)
+   ========================================================================== */
+.inscripciones-seccion {
+    padding: 58px 0 92px;
+    background: #ffffff;
+}
+
+.inscripciones-cuadricula {
+    display: grid;
+    grid-template-columns: 1.55fr 0.85fr;
+    gap: 34px;
+    align-items: start;
+}
+
+.formulario-inscripcion {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Tarjeta blanca para cada uno de los 4 pasos del formulario */
+.tarjeta-paso {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 28px 30px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.03);
+}
+
+/* Cabecera de paso con cuadrado verde numerado y título Oswald */
+.paso-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.paso-numero {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #145328;
+    color: #ffffff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.paso-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #161b22;
+    line-height: 1.1;
+}
+
+/* Cuadrícula de campos de texto de 2 columnas */
+.campos-cuadricula {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 20px;
+}
+
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo-grupo.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.campo-grupo label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #161b22;
+}
+
+.asterisco {
+    color: #CE1126;
+}
+
+.campo-grupo input,
+.campo-grupo select {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem;
+    color: #161b22;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.campo-grupo input::placeholder {
+    color: #94a3b8;
+}
+
+.campo-grupo input:focus,
+.campo-grupo select:focus {
+    border-color: #2E7D32;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+}
+
+.campo-grupo input.invalido,
+.campo-grupo select.invalido {
+    border-color: #CE1126;
+    box-shadow: 0 0 0 3px rgba(206, 17, 38, 0.1);
+}
+
+.mensaje-error {
+    display: none;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #CE1126;
+}
+
+.mensaje-error.visible {
+    display: block;
+}
+
+/* ==========================================================================
+   TARJETAS SELECCIONABLES PARA TIPO DE ASPIRANTE Y SEDE
+   ========================================================================== */
+.aspirante-opciones,
+.sedes-opciones {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.tarjeta-opcion {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.tarjeta-opcion input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tarjeta-opcion:hover {
+    border-color: #86efac;
+    background: #f8fafc;
+}
+
+.tarjeta-opcion.activa {
+    border-color: #1ea851;
+    background: #f4fbf6;
+    box-shadow: 0 4px 14px rgba(30, 168, 81, 0.08);
+}
+
+.opcion-icono {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: #145328;
+    flex-shrink: 0;
+}
+
+.opcion-icono.verde {
+    color: #1ea851;
+}
+
+.opcion-texto {
+    display: flex;
+    flex-direction: column;
+}
+
+.opcion-texto strong {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #161b22;
+    line-height: 1.25;
+}
+
+.opcion-texto small {
+    font-size: 0.74rem;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+/* Bloque condicional para datos del acudiente (solo menores de edad) */
+.bloque-acudiente {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.bloque-acudiente[hidden] {
+    display: none;
+}
+
+.acudiente-subcabecera {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 16px;
+}
+
+.acudiente-subcabecera i {
+    color: #1ea851;
+    font-size: 0.9rem;
+}
+
+.acudiente-subcabecera small {
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #94a3b8;
+}
+
+/* ==========================================================================
+   ZONAS DE CARGA DE DOCUMENTOS E IMÁGENES SIN ERRORES
+   ========================================================================== */
+.documentos-cuadricula {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.zona-carga {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-archivo-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.zona-carga-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 5px;
+    min-height: 122px;
+    padding: 20px 16px;
+    background: #ffffff;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.zona-carga-label:hover,
+.zona-carga.arrastrando .zona-carga-label {
+    border-color: #1ea851;
+    background: #f0fdf4;
+}
+
+.zona-carga.cargado .zona-carga-label {
+    border-style: solid;
+    border-color: #1ea851;
+    background: #f6fef9;
+}
+
+.zona-carga.error-carga .zona-carga-label {
+    border-color: #CE1126;
+    background: #fff5f5;
+}
+
+.carga-icono {
+    font-size: 1.4rem;
+    color: #1ea851;
+    margin-bottom: 2px;
+}
+
+.carga-titulo {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #161b22;
+}
+
+.carga-subtitulo {
+    font-size: 0.72rem;
+    color: #64748b;
+}
+
+/* Tarjeta resumen del archivo cargado con previsualización si es imagen */
+.carga-archivo-estado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+}
+
+.carga-archivo-estado[hidden] {
+    display: none;
+}
+
+.archivo-info-izquierda {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.archivo-miniatura {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    object-fit: cover;
+    border: 1px solid #e2e8f0;
+    flex-shrink: 0;
+}
+
+.archivo-icono-pdf {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    background: #ecfdf5;
+    color: #145328;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.archivo-detalles {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.archivo-nombre {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #161b22;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.archivo-peso {
+    font-size: 0.7rem;
+    color: #145328;
+    font-weight: 600;
+}
+
+.boton-quitar-archivo {
+    padding: 5px 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #475569;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.boton-quitar-archivo:hover {
+    color: #CE1126;
+    border-color: #CE1126;
+}
+
+/* ==========================================================================
+   TÉRMINOS Y BOTÓN ENVIAR SOLICITUD
+   ========================================================================== */
+.tarjeta-envio {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.aceptacion-terminos {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.86rem;
+    color: #334155;
+    cursor: pointer;
+}
+
+.aceptacion-terminos input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    accent-color: #1ea851;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.enlace-terminos-inline {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: inherit;
+    font-weight: 700;
+    color: #145328;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.detalle-terminos-caja {
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #2E7D32;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: #4a5568;
+    line-height: 1.55;
+}
+
+.detalle-terminos-caja[hidden] {
+    display: none;
+}
+
+.envio-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 4px;
+}
+
+.boton-enviar-solicitud {
+    background: #1ea851;
+}
+
+.boton-enviar-solicitud:hover {
+    background: #145328;
+}
+
+.aviso-campos-obligatorios {
+    font-size: 0.74rem;
+    color: #64748b;
+}
+
+/* Tarjeta de confirmación tras radicar la solicitud */
+.tarjeta-confirmacion-envio {
+    background: #ffffff;
+    border: 1px solid #bbf7d0;
+    border-top: 4px solid #1ea851;
+    border-radius: 14px;
+    padding: 36px 32px;
+    box-shadow: 0 12px 34px rgba(20, 83, 40, 0.08);
+    margin-bottom: 24px;
+}
+
+.tarjeta-confirmacion-envio[hidden] {
+    display: none;
+}
+
+.confirmacion-icono {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #ecfdf5;
+    color: #1ea851;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+}
+
+.confirmacion-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.85rem;
+    text-transform: uppercase;
+    color: #161b22;
+    margin-bottom: 8px;
+}
+
+.confirmacion-texto {
+    font-size: 0.9rem;
+    color: #4a5568;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.confirmacion-resumen {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+.resumen-dato strong {
+    display: block;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #64748b;
+    margin-bottom: 2px;
+}
+
+.resumen-dato span {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #161b22;
+}
+
+.confirmacion-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.boton-contorno {
+    background: #ffffff;
+    color: #161b22;
+    border: 1px solid #e2e8f0;
+}
+
+.boton-contorno:hover {
+    border-color: #2E7D32;
+    color: #145328;
+}
+
+/* ==========================================================================
+   COLUMNA LATERAL: CONSULTA TU SOLICITUD Y PROCESO
+   ========================================================================== */
+.inscripciones-lateral {
+    position: sticky;
+    top: 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Tarjeta oscura para consultar solicitud por número de documento */
+.tarjeta-consulta {
+    background: #141a16;
+    border-radius: 14px;
+    padding: 28px 26px;
+    color: #ffffff;
+    box-shadow: 0 16px 38px rgba(13, 18, 16, 0.16);
+}
+
+.tarjeta-consulta h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 12px 0 6px;
+}
+
+.consulta-descripcion {
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 16px;
+}
+
+.formulario-consulta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.formulario-consulta input {
+    width: 100%;
+    padding: 13px 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.86rem;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.formulario-consulta input::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.formulario-consulta input:focus {
+    border-color: #1ea851;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.boton-consultar-estado {
+    width: 100%;
+    padding: 13px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ffffff;
+    background: #1ea851;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.boton-consultar-estado:hover {
+    background: #145328;
+    transform: translateY(-1px);
+}
+
+/* Caja dinámica de resultado de consulta con todos los estados del administrador */
+.resultado-consulta {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.resultado-consulta[hidden] {
+    display: none;
+}
+
+.estado-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 10px;
+}
+
+.estado-badge.aprobada {
+    background: #1ea851;
+    color: #ffffff;
+}
+
+.estado-badge.en_revision {
+    background: #FCD116;
+    color: #161b22;
+}
+
+.estado-badge.correccion {
+    background: #f59e0b;
+    color: #161b22;
+}
+
+.estado-badge.rechazada {
+    background: #CE1126;
+    color: #ffffff;
+}
+
+.estado-badge.no_encontrada {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+.resultado-titulo {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.resultado-meta {
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 10px;
+}
+
+.resultado-detalle {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.86);
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+/* Barra de progreso de los 3 pasos en la consulta */
+.resultado-pasos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.paso-estado-mini {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.paso-estado-mini span.punto {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.paso-estado-mini.completado {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.paso-estado-mini.completado span.punto {
+    background: #1ea851;
+}
+
+.paso-estado-mini.alerta {
+    color: #FCD116;
+}
+
+.paso-estado-mini.alerta span.punto {
+    background: #FCD116;
+}
+
+.paso-estado-mini.fallo {
+    color: #fca5a5;
+}
+
+.paso-estado-mini.fallo span.punto {
+    background: #CE1126;
+}
+
+/* Chips discretos de prueba para visualizar cada estado */
+.consulta-ejemplos {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ejemplos-titulo {
+    display: block;
+    font-size: 0.68rem;
+    color: rgba(255, 255, 255, 0.56);
+    margin-bottom: 8px;
+}
+
+.ejemplos-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.chip-ejemplo {
+    padding: 4px 9px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.84);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.chip-ejemplo:hover {
+    background: rgba(30, 168, 81, 0.28);
+    border-color: #1ea851;
+    color: #ffffff;
+}
+
+/* Tarjeta clara del Proceso de 3 pasos */
+.tarjeta-proceso {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.03);
+}
+
+.tarjeta-proceso h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.38rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #161b22;
+    margin-bottom: 18px;
+}
+
+.proceso-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.proceso-lista li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.86rem;
+    color: #4a5568;
+    line-height: 1.45;
+}
+
+.proceso-numero {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #145328;
+    color: #ffffff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   ADAPTACIÓN PARA TABLETAS Y CELULARES
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .inscripciones-cuadricula {
+        grid-template-columns: 1fr;
+    }
+
+    .inscripciones-lateral {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .banner-titulo {
+        font-size: 2.8rem;
+    }
+
+    .inscripciones-seccion {
+        padding: 40px 0 68px;
+    }
+
+    .tarjeta-paso {
+        padding: 22px 18px;
+    }
+
+    .campos-cuadricula,
+    .aspirante-opciones,
+    .sedes-opciones,
+    .documentos-cuadricula,
+    .confirmacion-resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .boton-enviar-solicitud {
+        width: 100%;
+        justify-content: center;
+    }
+}

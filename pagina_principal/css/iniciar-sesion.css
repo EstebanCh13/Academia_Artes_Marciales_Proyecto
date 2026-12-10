@@ -1,0 +1,802 @@
+/* ==========================================================================
+   ESTILOS DEL APARTADO DE INICIAR SESIÓN Y RECUPERAR CONTRASEÑA
+   ========================================================================== */
+
+/* Contenedor principal de pantalla completa con fondo oscuro deportivo */
+.pagina-acceso {
+    background-color: #060a08;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.acceso-escenario {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 18% 24%, rgba(30, 168, 81, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 82% 72%, rgba(20, 83, 40, 0.28) 0%, transparent 50%),
+        linear-gradient(135deg, #050806 0%, #0b140f 52%, #060a08 100%);
+}
+
+/* Fondo geométrico CSS puro con textura sutil de octágono (sin crear imágenes) */
+.acceso-fondo-decorativo {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.acceso-malla-octagono {
+    position: absolute;
+    inset: 0;
+    opacity: 0.18;
+    background-image:
+        linear-gradient(30deg, rgba(46, 125, 50, 0.24) 1px, transparent 1px),
+        linear-gradient(150deg, rgba(46, 125, 50, 0.24) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: radial-gradient(circle at 40% 50%, #000000 10%, transparent 78%);
+}
+
+.acceso-emblema-fondo {
+    position: absolute;
+    left: 34%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 26rem;
+    color: rgba(46, 125, 50, 0.06);
+    filter: drop-shadow(0 0 50px rgba(30, 168, 81, 0.08));
+}
+
+/* Cuadrícula dividida: presentación a la izquierda y tarjeta de acceso a la derecha */
+.acceso-cuadricula {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 44px 28px 56px;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 54px;
+    align-items: center;
+}
+
+/* ==========================================================================
+   COLUMNA IZQUIERDA: IDENTIDAD INSTITUCIONAL
+   ========================================================================== */
+.acceso-presentacion {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 580px;
+}
+
+.acceso-cabecera-marca {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.marca-enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.marca-escudo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(30, 168, 81, 0.14);
+    border: 1px solid rgba(46, 204, 113, 0.35);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #2ecc71;
+}
+
+.marca-textos {
+    display: flex;
+    flex-direction: column;
+}
+
+.marca-textos strong {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.marca-textos small {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    color: #2ecc71;
+    margin-top: 3px;
+}
+
+.enlace-volver-sitio {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.enlace-volver-sitio:hover {
+    color: #ffffff;
+    border-color: #2ecc71;
+    background: rgba(30, 168, 81, 0.18);
+}
+
+.presentacion-cuerpo {
+    margin: auto 0;
+    padding: 36px 0;
+}
+
+.presentacion-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.76);
+    margin-bottom: 18px;
+}
+
+.insignia-colores {
+    display: flex;
+    gap: 4px;
+}
+
+.insignia-colores span {
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+}
+
+.insignia-colores span:nth-child(1) {
+    background: #FCD116;
+}
+
+.insignia-colores span:nth-child(2) {
+    background: #003893;
+}
+
+.insignia-colores span:nth-child(3) {
+    background: #CE1126;
+}
+
+/* Titular de alto impacto en tipografía Oswald */
+.presentacion-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 4.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 0.95;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.presentacion-titulo span {
+    color: #2ecc71;
+}
+
+.presentacion-descripcion {
+    font-size: 0.96rem;
+    color: rgba(255, 255, 255, 0.74);
+    line-height: 1.65;
+    max-width: 440px;
+    margin-bottom: 34px;
+}
+
+/* Cápsula limpia de los tres perfiles autorizados */
+.roles-capsula {
+    display: inline-grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: rgba(15, 23, 18, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+}
+
+.rol-item {
+    padding: 14px 24px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.rol-item:last-child {
+    border-right: none;
+}
+
+.rol-item strong {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.rol-item span {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.58);
+}
+
+/* ==========================================================================
+   COLUMNA DERECHA: TARJETA OSCURA TRANSLÚCIDA DE INICIO DE SESIÓN
+   ========================================================================== */
+.acceso-panel-formulario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.acceso-tarjeta {
+    width: 100%;
+    max-width: 460px;
+    background: rgba(16, 22, 18, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 20px;
+    padding: 30px 30px 32px;
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.52);
+    backdrop-filter: blur(18px);
+}
+
+.vista-acceso[hidden] {
+    display: none;
+}
+
+.tarjeta-icono-superior {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(30, 168, 81, 0.14);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    color: #2ecc71;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+}
+
+.tarjeta-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 1.06;
+    margin-bottom: 6px;
+}
+
+.tarjeta-subtitulo {
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.64);
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* Alerta general accesible */
+.alerta-formulario {
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.alerta-formulario[hidden] {
+    display: none;
+}
+
+.alerta-formulario.error {
+    background: rgba(206, 17, 38, 0.18);
+    border: 1px solid rgba(206, 17, 38, 0.55);
+    color: #fecaca;
+}
+
+/* Campos de formulario en modo oscuro de alto contraste */
+.formulario-acceso {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.campo-acceso {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo-acceso label,
+.captcha-cabecera label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.etiqueta-con-accion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.enlace-olvide {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #2ecc71;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.enlace-olvide:hover {
+    color: #FCD116;
+    text-decoration: underline;
+}
+
+.entrada-con-icono {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.entrada-con-icono .icono-izquierdo {
+    position: absolute;
+    left: 14px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.42);
+    pointer-events: none;
+}
+
+.entrada-con-icono input {
+    width: 100%;
+    padding: 13px 42px 13px 40px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.entrada-con-icono input::placeholder {
+    color: rgba(255, 255, 255, 0.34);
+}
+
+.entrada-con-icono input:focus {
+    border-color: #2ecc71;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.15);
+}
+
+.entrada-con-icono input.invalido,
+.captcha-input.invalido {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.boton-ver-clave {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    padding: 4px;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    font-size: 0.92rem;
+    transition: color 0.2s ease;
+}
+
+.boton-ver-clave:hover {
+    color: #ffffff;
+}
+
+.error-campo {
+    display: none;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #fca5a5;
+}
+
+.error-campo.visible {
+    display: block;
+}
+
+/* Casilla Recordarme */
+.casilla-recordar {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.74);
+    cursor: pointer;
+    user-select: none;
+}
+
+.casilla-recordar input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #2ecc71;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   BLOQUE CAPTCHA VISUAL INTERACTIVO
+   ========================================================================== */
+.captcha-bloque {
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.captcha-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.boton-recargar-captcha {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #2ecc71;
+    background: rgba(46, 204, 113, 0.1);
+    border: 1px solid rgba(46, 204, 113, 0.25);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.boton-recargar-captcha:hover {
+    background: rgba(46, 204, 113, 0.2);
+    color: #ffffff;
+}
+
+.captcha-fila {
+    display: grid;
+    grid-template-columns: 176px 1fr;
+    gap: 10px;
+    align-items: center;
+}
+
+.captcha-lienzo-caja {
+    height: 48px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #0a100c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.captcha-lienzo-caja canvas {
+    display: block;
+    width: 176px;
+    height: 48px;
+}
+
+.captcha-input {
+    width: 100%;
+    height: 48px;
+    padding: 0 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.captcha-input::placeholder {
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.36);
+}
+
+.captcha-input:focus {
+    border-color: #2ecc71;
+    box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.15);
+}
+
+/* Botón principal verde brillante */
+.boton-principal-acceso {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1ea851 0%, #2ecc71 100%);
+    color: #061209;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(30, 168, 81, 0.3);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.boton-principal-acceso:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(46, 204, 113, 0.42);
+    filter: brightness(1.05);
+}
+
+.boton-secundario-acceso {
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.boton-secundario-acceso:hover:not(:disabled) {
+    border-color: #2ecc71;
+    background: rgba(30, 168, 81, 0.14);
+}
+
+.boton-secundario-acceso:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.pie-tarjeta-acceso {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.pie-tarjeta-acceso a {
+    color: #FCD116;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pie-tarjeta-acceso a:hover {
+    text-decoration: underline;
+}
+
+/* Botón superior para regresar de Recuperar Contraseña a Iniciar Sesión */
+.boton-volver-login-vista {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 0;
+    background: none;
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.boton-volver-login-vista:hover {
+    color: #2ecc71;
+}
+
+/* Confirmación de envío de enlace y sesión verificada */
+.confirmacion-recuperacion {
+    text-align: center;
+    padding: 8px 0;
+}
+
+.confirmacion-recuperacion[hidden] {
+    display: none;
+}
+
+.confirmacion-icono-verde {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: rgba(46, 204, 113, 0.16);
+    border: 1px solid rgba(46, 204, 113, 0.38);
+    color: #2ecc71;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.confirmacion-icono-verde.grande {
+    width: 64px;
+    height: 64px;
+    font-size: 1.8rem;
+}
+
+.confirmacion-recuperacion h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.confirmacion-recuperacion p {
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.76);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.acciones-confirmacion-rec {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.badge-acceso-verificado {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(252, 209, 22, 0.16);
+    border: 1px solid rgba(252, 209, 22, 0.4);
+    color: #FCD116;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+#vistaSesionIniciada {
+    text-align: center;
+}
+
+.ficha-sesion-simulada {
+    text-align: left;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.82rem;
+}
+
+.ficha-sesion-simulada div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ficha-sesion-simulada span {
+    color: rgba(255, 255, 255, 0.56);
+}
+
+.ficha-sesion-simulada strong {
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   ADAPTACIÓN RESPONSIVE PARA TABLETAS Y CELULARES
+   ========================================================================== */
+@media (max-width: 992px) {
+    .acceso-cuadricula {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 24px 20px;
+    }
+
+    .acceso-presentacion {
+        min-height: auto;
+    }
+
+    .presentacion-cuerpo {
+        padding: 20px 0 4px;
+    }
+
+    .presentacion-titulo {
+        font-size: 3.3rem;
+    }
+
+    .acceso-emblema-fondo {
+        left: 50%;
+        font-size: 18rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .presentacion-titulo {
+        font-size: 2.65rem;
+    }
+
+    .roles-capsula {
+        display: grid;
+        width: 100%;
+    }
+
+    .rol-item {
+        padding: 12px 10px;
+    }
+
+    .acceso-tarjeta {
+        padding: 22px 18px 24px;
+    }
+
+    .captcha-fila {
+        grid-template-columns: 1fr;
+    }
+
+    .captcha-lienzo-caja {
+        width: 100%;
+    }
+}

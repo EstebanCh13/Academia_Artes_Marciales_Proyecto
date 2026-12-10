@@ -1,0 +1,368 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noticia | Liga MMA Boyacá - Colombia</title>
+    <meta name="description"
+        content="Lectura completa de noticias institucionales, resultados deportivos y anuncios oficiales de la Liga de MMA de Boyacá.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/noticia.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO PRINCIPAL Y BARRA DE NAVEGACIÓN COMPARTIDA -->
+    <header class="encabezado" id="encabezado">
+        <nav class="barra-navegacion" aria-label="Navegación principal">
+            <a href="../index.html" class="logo-navegacion">
+                <div class="logo-icono">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <div class="logo-texto">
+                    <span class="logo-titulo">LIGA MMA</span>
+                    <span class="logo-subtitulo">BOYACÁ · COLOMBIA</span>
+                </div>
+            </a>
+
+            <ul class="enlaces-navegacion" id="enlacesNavegacion">
+                <li><a href="../index.html" class="enlace-nav">Inicio</a></li>
+                <li><a href="nosotros.html" class="enlace-nav">Nosotros</a></li>
+                <li><a href="sedes.html" class="enlace-nav">Academias</a></li>
+                <li><a href="deportistas.html" class="enlace-nav">Deportistas</a></li>
+                <li><a href="eventos.html" class="enlace-nav">Eventos</a></li>
+                <li><a href="novedades.html" class="enlace-nav activo" aria-current="page">Novedades</a></li>
+                <li><a href="../inscripciones.html" class="enlace-nav">Inscripciones</a></li>
+
+            </ul>
+
+            <div class="acciones-navegacion">
+                <a href="iniciar-sesion.html" class="boton-iniciar-sesion">
+                    <i class="fas fa-user"></i> Iniciar Sesión
+                </a>
+                <button type="button" class="boton-menu-movil" id="botonMenuMovil"
+                    aria-label="Abrir menú de navegación">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="barra-colombia" aria-hidden="true">
+            <div class="franja-amarilla"></div>
+            <div class="franja-azul"></div>
+            <div class="franja-roja"></div>
+        </div>
+    </header>
+
+    <!-- MENÚ DESPLEGABLE PARA PANTALLAS DE CELULAR -->
+    <div class="menu-movil" id="menuMovil" aria-label="Menú móvil">
+        <a href="../index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="sedes.html">Academias</a>
+        <a href="deportistas.html">Deportistas</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="novedades.html" aria-current="page">Novedades</a>
+        <a href="../inscripciones.html">Inscripciones</a>
+
+        <a href="iniciar-sesion.html" class="boton-login-movil">
+            <i class="fas fa-user"></i> Iniciar Sesión
+        </a>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL DE LECTURA DE NOTICIA -->
+    <main>
+
+        <!-- CABECERA EDITORIAL OSCURA DEL ARTÍCULO -->
+        <section class="articulo-banner">
+            <div class="banner-superposicion" aria-hidden="true"></div>
+            <div class="contenedor articulo-banner-contenido">
+                <div class="articulo-ruta-fila">
+                    <nav class="miga-pan" aria-label="Ruta de navegación">
+                        <a href="../index.html">INICIO</a>
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        <a href="novedades.html">NOVEDADES</a>
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        <span id="articuloMigaCategoria">ARTÍCULO</span>
+                    </nav>
+
+                    <a href="novedades.html" class="enlace-volver-novedades">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i> Volver a novedades
+                    </a>
+                </div>
+
+                <div class="articulo-etiquetas-banner">
+                    <div class="insignia-colores" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span class="articulo-categoria-pill" id="articuloCategoria"></span>
+                </div>
+
+                <h1 class="articulo-titulo" id="articuloTitulo"></h1>
+                <p class="articulo-entradilla" id="articuloResumen"></p>
+
+                <div class="articulo-meta-banner">
+                    <span><i class="far fa-calendar" aria-hidden="true"></i> <strong id="articuloFecha"></strong></span>
+                    <span><i class="far fa-user" aria-hidden="true"></i> <strong id="articuloAutor"></strong></span>
+                    <span><i class="far fa-clock" aria-hidden="true"></i> <strong id="articuloLectura"></strong></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CUERPO DEL ARTÍCULO CON BARRA LATERAL INFORMATIVA -->
+        <section class="articulo-cuerpo-seccion">
+            <div class="contenedor">
+                <div class="articulo-cuadricula">
+
+                    <!-- Columna izquierda: visual temático, contenido, cita y puntos clave -->
+                    <article class="articulo-principal" id="articuloPrincipal">
+                        <figure class="articulo-visual-caja">
+                            <div class="imagen-marcador" id="articuloVisualMarcador">
+                                <i class="fas fa-newspaper" id="articuloVisualIcono" aria-hidden="true"></i>
+                            </div>
+                            <figcaption class="articulo-pie-visual" id="articuloPieVisual"></figcaption>
+                        </figure>
+
+                        <div class="articulo-texto-cuerpo" id="articuloParrafos"></div>
+
+                        <blockquote class="articulo-cita" id="articuloCita"></blockquote>
+
+                        <div class="articulo-puntos-caja">
+                            <h2><i class="fas fa-list-check" aria-hidden="true"></i> Puntos clave</h2>
+                            <ul class="articulo-puntos-lista" id="articuloPuntos"></ul>
+                        </div>
+
+                        <!-- Navegación secuencial entre noticia anterior y siguiente -->
+                        <nav class="articulo-navegacion-inferior" aria-label="Navegación entre noticias">
+                            <a href="#" class="nav-articulo-enlace anterior" id="enlaceNoticiaAnterior">
+                                <span class="nav-direccion"><i class="fas fa-arrow-left" aria-hidden="true"></i> Anterior</span>
+                                <span class="nav-titulo-vecina" id="tituloNoticiaAnterior"></span>
+                            </a>
+                            <a href="#" class="nav-articulo-enlace siguiente" id="enlaceNoticiaSiguiente">
+                                <span class="nav-direccion">Siguiente <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                                <span class="nav-titulo-vecina" id="tituloNoticiaSiguiente"></span>
+                            </a>
+                        </nav>
+                    </article>
+
+                    <!-- Columna derecha: ficha rápida de la noticia y acciones útiles -->
+                    <aside class="articulo-lateral" aria-label="Información complementaria de la noticia">
+                        <div class="tarjeta-lateral-ficha">
+                            <h3>DATOS DE LA NOTICIA</h3>
+                            <dl class="ficha-lista">
+                                <div class="ficha-item">
+                                    <dt>Categoría</dt>
+                                    <dd id="lateralCategoria"></dd>
+                                </div>
+                                <div class="ficha-item">
+                                    <dt>Publicación</dt>
+                                    <dd id="lateralFecha"></dd>
+                                </div>
+                                <div class="ficha-item">
+                                    <dt>Sede vinculada</dt>
+                                    <dd id="lateralSede"></dd>
+                                </div>
+                                <div class="ficha-item">
+                                    <dt>Redacción</dt>
+                                    <dd id="lateralAutor"></dd>
+                                </div>
+                            </dl>
+
+                            <div class="ficha-acciones">
+                                <a href="novedades.html" class="boton boton-primario" id="lateralEnlaceRelacionado">
+                                    Ver más información <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                                <button type="button" class="boton boton-contorno" id="botonCopiarEnlace">
+                                    <i class="fas fa-link" aria-hidden="true"></i> Copiar enlace
+                                </button>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN INFERIOR DE NOTICIAS RELACIONADAS -->
+        <section class="relacionadas-seccion" aria-labelledby="tituloRelacionadas">
+            <div class="contenedor">
+                <div class="relacionadas-cabecera">
+                    <div>
+                        <span class="subtitulo-seccion">SIGUE LEYENDO</span>
+                        <h2 class="titulo-seccion" id="tituloRelacionadas">NOTICIAS RELACIONADAS</h2>
+                    </div>
+                    <a href="novedades.html" class="enlace-flecha">
+                        VER TODAS LAS NOVEDADES <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="relacionadas-cuadricula" id="cuadriculaRelacionadas"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- NOTIFICACIÓN FLOTANTE PARA CONFIRMAR COPIADO DE ENLACE -->
+    <div class="toast-notificacion" id="toastNoticia" role="status" aria-live="polite">
+        <i class="fas fa-check-circle" aria-hidden="true"></i>
+        <span id="toastNoticiaMensaje">Enlace copiado</span>
+    </div>
+
+    <!-- PIE DE PÁGINA COMPARTIDO CON PATROCINADORES OFICIALES -->
+    <footer class="pie-pagina" id="piePagina">
+        <div class="barra-colombia" aria-hidden="true">
+            <div class="franja-amarilla"></div>
+            <div class="franja-azul"></div>
+            <div class="franja-roja"></div>
+        </div>
+
+        <div class="contenedor">
+            <div class="pie-contenido">
+                <div class="pie-marca">
+                    <a href="../index.html" class="pie-logo">
+                        <div class="pie-logo-icono">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <span class="pie-logo-texto">LIGA MMA BOYACÁ</span>
+                    </a>
+                    <p class="pie-descripcion">
+                        Liga de Artes Marciales Mixtas de Boyacá. Fuerza, disciplina y respeto dentro y fuera del
+                        octágono.
+                    </p>
+                    <div class="pie-redes">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/573104567890" target="_blank" rel="noopener noreferrer"
+                            aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>LA LIGA</h4>
+                    <ul>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="sedes.html">Academias</a></li>
+
+                        <li><a href="../inscripciones.html">Inscripciones</a></li>
+                    </ul>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>COMPETENCIA</h4>
+                    <ul>
+                        <li><a href="eventos.html">Eventos</a></li>
+                        <li><a href="eventos.html#torneos">Torneos</a></li>
+                        <li><a href="deportistas.html">Deportistas destacados</a></li>
+                        <li><a href="novedades.html">Novedades</a></li>
+                    </ul>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>CONTACTO</h4>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Cra. 10 #20-45, Tunja, Boyacá</span>
+                    </div>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+57 310 456 7890</span>
+                    </div>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>contacto@ligammaboyaca.co</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pie-patrocinadores">
+                <h4 class="patrocinadores-titulo">PATROCINADORES OFICIALES</h4>
+                <div class="patrocinadores-lista">
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 1</div>
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 2</div>
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 3</div>
+                </div>
+            </div>
+
+            <div class="pie-inferior">
+                <p>&copy; 2026 Liga de Artes Marciales Mixtas de Boyacá. Todos los derechos reservados.</p>
+                <p>
+                    <a href="terminos-privacidad.html#terminos">Términos y condiciones</a> · <a href="terminos-privacidad.html#privacidad">Política de privacidad</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- VENTANA MODAL DE INICIO DE SESIÓN Y RECUPERACIÓN -->
+    <div class="modal-superposicion" id="modalLogin" role="dialog" aria-modal="true" aria-labelledby="tituloModalLogin">
+        <div class="modal-tarjeta">
+            <button type="button" class="modal-cerrar" id="cerrarModal" aria-label="Cerrar ventana">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="modal-logo">
+                <div class="modal-logo-icono">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <span class="modal-logo-texto">LIGA MMA BOYACÁ</span>
+            </div>
+
+            <div class="modal-vista activa" id="vistaLogin">
+                <h2 class="modal-titulo" id="tituloModalLogin">Iniciar Sesión</h2>
+                <form class="modal-formulario" id="formularioLogin" novalidate>
+                    <div class="grupo-formulario">
+                        <label for="correoLogin">Correo electrónico</label>
+                        <input type="email" id="correoLogin" name="correoLogin" placeholder="usuario@ligammaboyaca.co"
+                            required>
+                    </div>
+                    <div class="grupo-formulario">
+                        <label for="claveLogin">Contraseña</label>
+                        <input type="password" id="claveLogin" name="claveLogin" placeholder="Tu contraseña" required>
+                    </div>
+                    <button type="submit" class="boton-enviar-formulario">Iniciar Sesión</button>
+                </form>
+                <div class="modal-enlace-pie">
+                    <a href="#" id="mostrarRecuperar">¿Olvidaste tu contraseña?</a>
+                </div>
+            </div>
+
+            <div class="modal-vista" id="vistaRecuperar">
+                <h2 class="modal-titulo">Recuperar Contraseña</h2>
+                <form class="modal-formulario" id="formularioRecuperar" novalidate>
+                    <div class="grupo-formulario">
+                        <label for="correoRecuperar">Correo electrónico registrado</label>
+                        <input type="email" id="correoRecuperar" name="correoRecuperar"
+                            placeholder="usuario@ligammaboyaca.co" required>
+                    </div>
+                    <button type="submit" class="boton-enviar-formulario">Enviar enlace de recuperación</button>
+                </form>
+                <div class="modal-enlace-pie">
+                    <button type="button" class="boton-volver-login" id="mostrarLogin">
+                        <i class="fas fa-arrow-left"></i> Volver a iniciar sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÓN FLOTANTE PARA VOLVER ARRIBA -->
+    <button type="button" class="boton-subir" id="botonSubir" aria-label="Volver arriba">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts globales, catálogo compartido y módulo de lectura editorial -->
+    <script src="../js/global.js"></script>
+    <script src="../js/noticias-datos.js"></script>
+    <script src="../js/noticia.js"></script>
+</body>
+
+</html>

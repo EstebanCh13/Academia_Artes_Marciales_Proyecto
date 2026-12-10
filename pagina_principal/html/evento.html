@@ -1,0 +1,276 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Configuración básica del documento y codificación de caracteres -->
+    <meta charset="UTF-8">
+    <!-- Hace que la página se adapte correctamente a celulares, tabletas y computadores -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título dinámico que se actualiza con el nombre del evento seleccionado -->
+    <title>Detalle del Evento | Liga MMA Boyacá - Colombia</title>
+    <!-- Descripción breve para buscadores como Google -->
+    <meta name="description"
+        content="Información completa, cronograma oficial, categorías de peso y requisitos de participación de los eventos de la Liga de MMA de Boyacá.">
+    <!-- Conexión anticipada para cargar las fuentes de Google más rápido -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fuentes tipográficas: Montserrat para textos y Oswald para títulos deportivos -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Librería de iconos Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Hoja de estilos compartida para barra de navegación y pie de página -->
+    <link rel="stylesheet" href="../css/global.css">
+    <!-- Hoja de estilos propia de la página individual del evento -->
+    <link rel="stylesheet" href="../css/evento.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO PRINCIPAL Y BARRA DE NAVEGACIÓN COMPARTIDA -->
+    <header class="encabezado" id="encabezado">
+        <nav class="barra-navegacion" aria-label="Navegación principal">
+            <a href="../index.html" class="logo-navegacion">
+                <div class="logo-icono">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <div class="logo-texto">
+                    <span class="logo-titulo">LIGA MMA</span>
+                    <span class="logo-subtitulo">BOYACÁ · COLOMBIA</span>
+                </div>
+            </a>
+
+            <ul class="enlaces-navegacion" id="enlacesNavegacion">
+                <li><a href="../index.html" class="enlace-nav">Inicio</a></li>
+                <li><a href="nosotros.html" class="enlace-nav">Nosotros</a></li>
+                <li><a href="sedes.html" class="enlace-nav">Academias</a></li>
+                <li><a href="deportistas.html" class="enlace-nav">Deportistas</a></li>
+                <li><a href="eventos.html" class="enlace-nav activo">Eventos</a></li>
+                <li><a href="novedades.html" class="enlace-nav">Novedades</a></li>
+                <li><a href="../inscripciones.html" class="enlace-nav">Inscripciones</a></li>
+            </ul>
+
+            <div class="acciones-navegacion">
+                <a href="iniciar-sesion.html" class="boton-iniciar-sesion">
+                    <i class="fas fa-user"></i> Iniciar Sesión
+                </a>
+                <button type="button" class="boton-menu-movil" id="botonMenuMovil"
+                    aria-label="Abrir menú de navegación">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="barra-colombia" aria-hidden="true">
+            <div class="franja-amarilla"></div>
+            <div class="franja-azul"></div>
+            <div class="franja-roja"></div>
+        </div>
+    </header>
+
+    <!-- MENÚ DESPLEGABLE PARA PANTALLAS DE CELULAR -->
+    <div class="menu-movil" id="menuMovil" aria-label="Menú móvil">
+        <a href="../index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="sedes.html">Academias</a>
+        <a href="deportistas.html">Deportistas</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="novedades.html">Novedades</a>
+        <a href="../inscripciones.html">Inscripciones</a>
+        <a href="iniciar-sesion.html" class="boton-login-movil">
+            <i class="fas fa-user"></i> Iniciar Sesión
+        </a>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL DE LA PÁGINA INDIVIDUAL DEL EVENTO -->
+    <main>
+
+        <!-- BANNER SUPERIOR CON LOS DATOS PRINCIPALES DEL EVENTO -->
+        <section class="banner-evento">
+            <div class="banner-superposicion" aria-hidden="true"></div>
+            <div class="contenedor banner-contenido">
+                <nav class="miga-pan" aria-label="Ruta de navegación">
+                    <a href="../index.html">INICIO</a>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    <a href="eventos.html">EVENTOS</a>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    <span id="migaEventoActual">EVENTO</span>
+                </nav>
+
+                <span class="evento-insignia-banner" id="eventoInsigniaBanner">Evento Oficial</span>
+                <h1 class="evento-titulo-principal" id="eventoTituloPrincipal">Cargando evento...</h1>
+                <p class="evento-subtitulo-banner" id="eventoSubtituloBanner"></p>
+
+                <div class="evento-meta-banner" id="eventoMetaBanner"></div>
+            </div>
+        </section>
+
+        <!-- CUERPO COMPLETO CON RESUMEN, CATEGORÍAS, CRONOGRAMA Y REGLAMENTO -->
+        <section class="evento-detalle-seccion">
+            <div class="contenedor">
+                <div class="evento-detalle-cuadricula">
+                    <!-- Columna principal con la información detallada -->
+                    <div>
+                        <article class="bloque-detalle-tarjeta" data-animar="subir">
+                            <h2 class="bloque-detalle-titulo">
+                                <i class="fas fa-circle-info" aria-hidden="true"></i> Descripción General
+                            </h2>
+                            <p class="bloque-detalle-texto" id="eventoResumenAmplio"></p>
+                            <div class="categorias-pills-lista" id="eventoCategoriasLista"></div>
+                        </article>
+
+                        <article class="bloque-detalle-tarjeta" data-animar="subir">
+                            <h2 class="bloque-detalle-titulo">
+                                <i class="fas fa-clock" aria-hidden="true"></i> Cronograma Oficial
+                            </h2>
+                            <div class="cronograma-lista" id="eventoCronogramaLista"></div>
+                        </article>
+
+                        <article class="bloque-detalle-tarjeta" data-animar="subir">
+                            <h2 class="bloque-detalle-titulo">
+                                <i class="fas fa-clipboard-check" aria-hidden="true"></i> Requisitos y Reglamento
+                            </h2>
+                            <ul class="reglamento-lista" id="eventoReglamentoLista"></ul>
+                        </article>
+                    </div>
+
+                    <!-- Columna derecha con ficha técnica y botones de inscripción -->
+                    <aside class="ficha-lateral-evento" data-animar="izquierda" aria-label="Ficha técnica del evento">
+                        <h2 class="ficha-lateral-titulo">FICHA DEL EVENTO</h2>
+                        <div class="ficha-datos-lista" id="fichaDatosEvento"></div>
+
+                        <div class="ficha-acciones">
+                            <a href="../inscripciones.html" class="boton boton-primario">
+                                Inscribirme al evento <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://wa.me/573104567890" target="_blank" rel="noopener noreferrer"
+                                class="boton boton-contorno-oscuro" id="botonEventoWhatsapp">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar cupos
+                            </a>
+                            <a href="eventos.html" class="enlace-flecha">
+                                <i class="fas fa-arrow-left" aria-hidden="true"></i> Volver al calendario de eventos
+                            </a>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN INFERIOR CON OTROS EVENTOS Y TORNEOS -->
+        <section class="otros-eventos-seccion">
+            <div class="contenedor">
+                <div class="otros-eventos-cabecera" data-animar="subir">
+                    <div>
+                        <span class="subtitulo-seccion">SIGUE EXPLORANDO</span>
+                        <h2 class="titulo-seccion">MÁS EVENTOS Y <span>TORNEOS</span></h2>
+                    </div>
+                    <a href="eventos.html" class="enlace-flecha">
+                        VER CALENDARIO COMPLETO <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="otros-eventos-cuadricula" id="cuadriculaOtrosEventos"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA COMPARTIDO CON PATROCINADORES OFICIALES -->
+    <footer class="pie-pagina" id="piePagina">
+        <div class="barra-colombia" aria-hidden="true">
+            <div class="franja-amarilla"></div>
+            <div class="franja-azul"></div>
+            <div class="franja-roja"></div>
+        </div>
+
+        <div class="contenedor">
+            <div class="pie-contenido">
+                <div class="pie-marca">
+                    <a href="../index.html" class="pie-logo">
+                        <div class="pie-logo-icono">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <span class="pie-logo-texto">LIGA MMA BOYACÁ</span>
+                    </a>
+                    <p class="pie-descripcion">
+                        Liga de Artes Marciales Mixtas de Boyacá. Fuerza, disciplina y respeto dentro y fuera del octágono.
+                    </p>
+                    <div class="pie-redes">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/573104567890" target="_blank" rel="noopener noreferrer"
+                            aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>LA LIGA</h4>
+                    <ul>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="sedes.html">Academias</a></li>
+                        <li><a href="../inscripciones.html">Inscripciones</a></li>
+                    </ul>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>COMPETENCIA</h4>
+                    <ul>
+                        <li><a href="eventos.html">Eventos</a></li>
+                        <li><a href="eventos.html#torneos">Torneos</a></li>
+                        <li><a href="deportistas.html">Deportistas destacados</a></li>
+                        <li><a href="novedades.html">Novedades</a></li>
+                    </ul>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>CONTACTO</h4>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Cra. 10 #20-45, Tunja, Boyacá</span>
+                    </div>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+57 310 456 7890</span>
+                    </div>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>contacto@ligammaboyaca.co</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pie-patrocinadores">
+                <h4 class="patrocinadores-titulo">PATROCINADORES OFICIALES</h4>
+                <div class="patrocinadores-lista">
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 1</div>
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 2</div>
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 3</div>
+                </div>
+            </div>
+
+            <div class="pie-inferior">
+                <p>&copy; 2026 Liga de Artes Marciales Mixtas de Boyacá. Todos los derechos reservados.</p>
+                <p>
+                    <a href="terminos-privacidad.html#terminos">Términos y condiciones</a> · <a
+                        href="terminos-privacidad.html#privacidad">Política de privacidad</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE PARA VOLVER ARRIBA -->
+    <button type="button" class="boton-subir" id="botonSubir" aria-label="Volver arriba">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts globales, catálogo compartido y módulo de detalle del evento -->
+    <script src="../js/global.js"></script>
+    <script src="../js/eventos-datos.js"></script>
+    <script src="../js/evento.js"></script>
+</body>
+
+</html>
