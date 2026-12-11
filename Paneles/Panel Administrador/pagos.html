@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrador · Pagos y Comprobantes | Liga MMA Boyacá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Lexend:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="pagos.css" />
+</head>
+<body>
+  <div class="contenedor-panel" id="contenedorPanel">
+    <!-- Fondo oscuro móvil -->
+    <div class="fondo-movil" id="fondoMovil" aria-hidden="true"></div>
+
+    <!-- BARRA LATERAL -->
+    <aside class="barra-lateral" id="barraLateral" aria-label="Menú principal de administración">
+      <div class="marca-lateral">
+        <!-- Espacio reservado para el logo -->
+        <div class="espacio-logo" aria-hidden="true"></div>
+        <div class="marca-textos">
+          <span class="marca-titulo">LIGA MMA</span>
+          <span class="marca-subtitulo">BOYACÁ · ADMIN</span>
+        </div>
+      </div>
+
+      <nav class="navegacion-lateral" aria-label="Secciones del panel">
+        <ul class="lista-menu">
+          <li class="elemento-menu">
+            <a href="dashboard.html" class="enlace-menu" data-seccion="Dashboard">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Dashboard</span>
+            </a>
+          </li>
+
+          <!-- Usuarios con submenú desplegable -->
+          <li class="elemento-menu grupo-menu" id="grupoUsuarios">
+            <button
+              type="button"
+              class="enlace-menu desplegable-menu"
+              id="alternarUsuarios"
+              aria-expanded="false"
+              aria-controls="sublistaUsuarios"
+            >
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Usuarios</span>
+              <span class="espacio-flecha" aria-hidden="true"></span>
+            </button>
+            <ul class="sublista-menu" id="sublistaUsuarios">
+              <li><a href="usuarios - alumno.html" class="subenlace-menu" data-seccion="Alumnos">Alumnos</a></li>
+              <li><a href="#maestros" class="subenlace-menu" data-seccion="Maestros">Maestros</a></li>
+              <li><a href="#administradores" class="subenlace-menu" data-seccion="Administradores">Administradores</a></li>
+              <li><a href="#permisos" class="subenlace-menu" data-seccion="Permisos">Permisos</a></li>
+            </ul>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="matriculas.html" class="enlace-menu" data-seccion="Matrículas">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Matrículas</span>
+              <span class="insignia-menu" id="insigniaPendientesLateral">0</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="mensualidades.html" class="enlace-menu" data-seccion="Mensualidades">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Mensualidades</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="academias.html" class="enlace-menu" data-seccion="Academias y convenios">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Academias y convenios</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="gestion-deportiva.html" class="enlace-menu" data-seccion="Gestión deportiva">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Gestión deportiva</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="eventos.html" class="enlace-menu" data-seccion="Eventos y torneos">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Eventos y torneos</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="ascensos.html" class="enlace-menu" data-seccion="Ascensos y niveles">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Ascensos y niveles</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="pagos.html" class="enlace-menu activo" data-seccion="Pagos">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Pagos</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="indumentaria.html" class="enlace-menu" data-seccion="Indumentaria">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Indumentaria</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="reportes.html" class="enlace-menu" data-seccion="Reportes">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Reportes</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="contenido-web.html" class="enlace-menu" data-seccion="Contenido web">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Contenido web</span>
+            </a>
+          </li>
+
+          <li class="elemento-menu">
+            <a href="configuracion.html" class="enlace-menu" data-seccion="Configuración">
+              <span class="espacio-icono-menu" aria-hidden="true"></span>
+              <span class="texto-menu">Configuración</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="pie-lateral">
+        <a href="#inicio" class="enlace-menu enlace-pie" id="botonVolverInicio">
+          <span class="espacio-icono-menu" aria-hidden="true"></span>
+          <span class="texto-menu">Volver al inicio</span>
+        </a>
+        <button type="button" class="enlace-menu enlace-pie boton-salir" id="botonCerrarSesion">
+          <span class="espacio-icono-menu" aria-hidden="true"></span>
+          <span class="texto-menu">Cerrar sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="area-principal">
+      <!-- Franja institucional tricolor Colombia -->
+      <div class="franja-tricolor" aria-hidden="true">
+        <span class="franja-amarilla"></span>
+        <span class="franja-azul"></span>
+        <span class="franja-roja"></span>
+      </div>
+
+      <!-- BARRA SUPERIOR -->
+      <header class="barra-superior">
+        <div class="superior-izquierda">
+          <button
+            type="button"
+            class="boton-icono alternar-menu"
+            id="alternarBarraLateral"
+            aria-label="Alternar barra lateral"
+            title="Alternar menú"
+          >
+            <span class="espacio-icono" aria-hidden="true"></span>
+          </button>
+          <div class="encabezado-superior">
+            <span class="subtitulo-superior">PANEL ADMINISTRADOR</span>
+            <h1 class="titulo-superior">PAGOS Y COMPROBANTES</h1>
+          </div>
+        </div>
+
+        <div class="superior-derecha">
+          <!-- Notificaciones -->
+          <div class="contenedor-desplegable">
+            <button
+              type="button"
+              class="boton-icono boton-notificaciones"
+              id="botonNotificaciones"
+              aria-label="Notificaciones"
+              aria-expanded="false"
+            >
+              <span class="espacio-icono" aria-hidden="true"></span>
+              <span class="contador-notificaciones" id="contadorNotificaciones" hidden>0</span>
+            </button>
+            <div class="menu-desplegable desplegable-notificaciones" id="menuNotificaciones" role="region" aria-label="Notificaciones recientes">
+              <div class="cabecera-desplegable">
+                <span>Notificaciones</span>
+                <button type="button" class="enlace-accion" id="marcarNotificacionesLeidas" hidden>Marcar leídas</button>
+              </div>
+              <ul class="lista-notificaciones" id="listaNotificaciones">
+                <li>
+                  <div>
+                    <p>No hay notificaciones recientes.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Perfil de usuario -->
+          <div class="contenedor-desplegable">
+            <button
+              type="button"
+              class="pildora-perfil"
+              id="botonPerfil"
+              aria-expanded="false"
+            >
+              <!-- Espacio reservado para foto de perfil -->
+              <span class="espacio-avatar" aria-hidden="true"></span>
+              <span class="nombre-perfil">Ricardo Castellanos</span>
+              <span class="espacio-flecha" aria-hidden="true"></span>
+            </button>
+            <div class="menu-desplegable desplegable-perfil" id="menuPerfil">
+              <div class="info-perfil">
+                <strong>Ricardo Castellanos</strong>
+                <span>Director Administrativo · Liga MMA</span>
+              </div>
+              <hr class="divisor-desplegable" />
+              <button type="button" class="opcion-desplegable" data-accion-perfil="perfil">Mi perfil</button>
+              <button type="button" class="opcion-desplegable" data-accion-perfil="seguridad">Cambiar contraseña</button>
+              <button type="button" class="opcion-desplegable texto-rojo" id="cerrarSesionMenu">Cerrar sesión</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENIDO DE PAGOS Y COMPROBANTES -->
+      <main class="contenido-tablero">
+        <!-- Encabezado principal -->
+        <section class="encabezado-resumen" aria-labelledby="tituloPagos">
+          <div class="textos-resumen">
+            <h2 class="titulo-resumen" id="tituloPagos">HISTORIAL Y VERIFICACIÓN DE PAGOS</h2>
+            <p class="subtitulo-resumen">
+              Valida transferencias, consulta pagos aprobados o pendientes y descarga comprobantes oficiales.
+            </p>
+          </div>
+          <div class="acciones-resumen">
+            <button type="button" class="boton boton-borde" id="botonExportarHistorial">
+              <span class="espacio-icono-boton" aria-hidden="true"></span>
+              <span>Exportar historial</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Tarjeta principal de pagos -->
+        <section class="tarjeta-panel" aria-label="Listado de pagos y comprobantes">
+          <div class="barra-filtros">
+            <div class="caja-busqueda">
+              <span class="espacio-icono-busqueda" aria-hidden="true"></span>
+              <input
+                type="search"
+                id="campoBusquedaPago"
+                class="campo-busqueda"
+                placeholder="Buscar por referencia o deportista..."
+                aria-label="Buscar por referencia o deportista"
+              />
+            </div>
+
+            <div class="grupo-selectores">
+              <div class="contenedor-selector">
+                <select id="filtroEstadoPago" class="selector-filtro" aria-label="Filtrar por estado">
+                  <option value="todos">Todos los estados</option>
+                  <option value="Pendiente">Pendiente</option>
+                  <option value="Aprobado">Aprobado</option>
+                </select>
+              </div>
+
+              <div class="contenedor-selector">
+                <select id="filtroMetodoPago" class="selector-filtro" aria-label="Filtrar por método de pago">
+                  <option value="todos">Todos los métodos</option>
+                  <option value="Transferencia Nequi">Transferencia Nequi</option>
+                  <option value="PSE Bancolombia">PSE Bancolombia</option>
+                  <option value="Efectivo Tunja">Efectivo Tunja</option>
+                  <option value="Efectivo Duitama">Efectivo Duitama</option>
+                  <option value="Efectivo Sogamoso">Efectivo Sogamoso</option>
+                </select>
+                <span class="espacio-flecha-selector" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabla-adaptable">
+            <table class="tabla-pagos">
+              <thead>
+                <tr>
+                  <th scope="col">REFERENCIA</th>
+                  <th scope="col">DEPORTISTA</th>
+                  <th scope="col">CONCEPTO</th>
+                  <th scope="col">MÉTODO</th>
+                  <th scope="col">VALOR</th>
+                  <th scope="col">ESTADO</th>
+                  <th scope="col" class="columna-comprobante">COMPROBANTE</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpoTablaPagos"></tbody>
+            </table>
+          </div>
+
+          <p class="mensaje-tabla-vacia" id="mensajeTablaVacia">
+            No hay pagos ni comprobantes registrados aún.
+          </p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: Verificar pago / Ver recibo -->
+  <div class="superposicion-modal" id="modalComprobante" role="dialog" aria-modal="true" aria-labelledby="tituloModalComprobante" hidden>
+    <div class="ventana-modal">
+      <div class="cabecera-modal">
+        <h3 class="titulo-modal" id="tituloModalComprobante">COMPROBANTE DE PAGO</h3>
+        <button type="button" class="cerrar-modal" data-cerrar-modal="modalComprobante" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="cuerpo-modal" id="cuerpoModalComprobante"></div>
+      <div class="pie-modal" id="pieModalComprobante"></div>
+    </div>
+  </div>
+
+  <!-- Contenedor de avisos -->
+  <div class="contenedor-avisos" id="contenedorAvisos" aria-live="polite"></div>
+
+  <script src="pagos.js"></script>
+</body>
+</html>

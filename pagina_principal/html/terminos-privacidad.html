@@ -1,0 +1,288 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Configuración básica del documento y codificación de caracteres -->
+    <meta charset="UTF-8">
+    <!-- Hace que la página se adapte correctamente a celulares, tabletas y computadores -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título que aparece en la pestaña del navegador -->
+    <title>Términos, Condiciones y Privacidad | Liga MMA Boyacá - Colombia</title>
+    <!-- Descripción breve para buscadores como Google -->
+    <meta name="description"
+        content="Términos y condiciones de uso, reglamento de participación y política de tratamiento de datos personales de la Liga de Artes Marciales Mixtas de Boyacá.">
+    <!-- Conexión anticipada para cargar las fuentes de Google más rápido -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fuentes tipográficas: Montserrat para textos y Oswald para títulos deportivos -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Librería de iconos Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Hoja de estilos compartida para barra de navegación, modal y pie de página -->
+    <link rel="stylesheet" href="../css/global.css">
+    <!-- Hoja de estilos propia de la página legal -->
+    <link rel="stylesheet" href="../css/terminos-privacidad.css">
+    <link rel="stylesheet" href="../css/accesibilidad.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO PRINCIPAL Y BARRA DE NAVEGACIÓN COMPARTIDA -->
+    <header class="encabezado" id="encabezado">
+        <!-- Barra de navegación que inicia transparente y cambia al hacer scroll -->
+        <nav class="barra-navegacion" aria-label="Navegación principal">
+            <!-- Logotipo de la Liga que lleva al inicio -->
+            <a href="../index.html" class="logo-navegacion">
+                <div class="logo-icono">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <div class="logo-texto">
+                    <span class="logo-titulo">LIGA MMA</span>
+                    <span class="logo-subtitulo">BOYACÁ · COLOMBIA</span>
+                </div>
+            </a>
+
+            <!-- Lista de enlaces principales del menú -->
+            <ul class="enlaces-navegacion" id="enlacesNavegacion">
+                <li><a href="../index.html" class="enlace-nav">Inicio</a></li>
+                <li><a href="nosotros.html" class="enlace-nav">Nosotros</a></li>
+                <li><a href="sedes.html" class="enlace-nav">Academias</a></li>
+                <li><a href="deportistas.html" class="enlace-nav">Deportistas</a></li>
+                <li><a href="eventos.html" class="enlace-nav">Eventos</a></li>
+                <li><a href="novedades.html" class="enlace-nav">Novedades</a></li>
+                <li><a href="../inscripciones.html" class="enlace-nav">Inscripciones</a></li>
+            </ul>
+
+            <!-- Botón único de inicio de sesión y botón hamburguesa para móviles -->
+            <div class="acciones-navegacion">
+                <a href="iniciar-sesion.html" class="boton-iniciar-sesion">
+                    <i class="fas fa-user"></i> Iniciar Sesión
+                </a>
+                <button type="button" class="boton-menu-movil" id="botonMenuMovil"
+                    aria-label="Abrir menú de navegación">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Barra tricolor de la bandera de Colombia debajo del menú -->
+        <div class="barra-colombia" aria-hidden="true">
+            <div class="franja-amarilla"></div>
+            <div class="franja-azul"></div>
+            <div class="franja-roja"></div>
+        </div>
+    </header>
+
+    <!-- MENÚ DESPLEGABLE PARA PANTALLAS DE CELULAR -->
+    <div class="menu-movil" id="menuMovil" aria-label="Menú móvil">
+        <a href="../index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="sedes.html">Academias</a>
+        <a href="deportistas.html">Deportistas</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="novedades.html">Novedades</a>
+        <a href="../inscripciones.html">Inscripciones</a>
+        <a href="iniciar-sesion.html" class="boton-login-movil">
+            <i class="fas fa-user"></i> Iniciar Sesión
+        </a>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL DE TÉRMINOS, CONDICIONES Y PRIVACIDAD -->
+    <main>
+
+        <!-- BANNER SUPERIOR DE LA PÁGINA LEGAL -->
+        <section class="banner-interno">
+            <div class="banner-superposicion" aria-hidden="true"></div>
+            <div class="contenedor banner-contenido">
+                <!-- Ruta de navegación para ubicar al visitante -->
+                <nav class="miga-pan" aria-label="Ruta de navegación">
+                    <a href="../index.html">INICIO</a>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    <span>TÉRMINOS Y PRIVACIDAD</span>
+                </nav>
+
+                <!-- Pequeña barra tricolor de la bandera de Colombia -->
+                <div class="insignia-colores" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <h1 class="banner-titulo">TÉRMINOS Y <span>PRIVACIDAD</span></h1>
+                <p class="banner-subtitulo">
+                    Condiciones de uso, reglamento de participación deportiva y política de tratamiento de datos personales de la Liga MMA Boyacá.
+                </p>
+
+                <!-- Etiquetas informativas de vigencia normativa -->
+                <div class="banner-metadatos">
+                    <span class="metadato-etiqueta"><i class="fas fa-calendar-check"></i> Vigencia: Diciembre 2026</span>
+                    <span class="metadato-etiqueta"><i class="fas fa-scale-balanced"></i> Ley 1581 de 2012 · Colombia</span>
+                    <span class="metadato-etiqueta"><i class="fas fa-shield-halved"></i> Protección al Deportista</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BARRA DE CONTROLES INTERACTIVOS (PESTAÑAS, BUSCADOR E IMPRESIÓN) -->
+        <section class="legal-controles-seccion" aria-label="Navegación de documentos legales">
+            <div class="contenedor legal-controles-contenedor">
+                <!-- Pestañas generadas dinámicamente desde JavaScript -->
+                <div class="legal-tabs" id="legalTabs" role="tablist" aria-label="Seleccionar documento legal"></div>
+
+                <!-- Buscador rápido y botón de impresión -->
+                <div class="legal-herramientas">
+                    <div class="legal-buscador">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <input type="search" id="buscadorLegal" placeholder="Buscar cláusula o palabra clave..."
+                            aria-label="Buscar en los documentos legales">
+                    </div>
+                    <button type="button" class="boton-imprimir-legal" id="botonImprimirLegal">
+                        <i class="fas fa-print"></i> Imprimir
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CUERPO PRINCIPAL CON ÍNDICE LATERAL Y CLÁUSULAS AUTOMATIZADAS -->
+        <section class="legal-cuerpo-seccion">
+            <div class="contenedor">
+                <!-- Tarjetas de resumen rápido generadas automáticamente -->
+                <div class="legal-resumen-cuadricula" id="legalResumenCuadricula" data-animar="subir"></div>
+
+                <!-- Disposición en dos columnas: índice fijo a la izquierda y cláusulas a la derecha -->
+                <div class="legal-cuadricula">
+                    <!-- Barra lateral con índice de navegación rápida -->
+                    <aside class="legal-indice-tarjeta" aria-label="Índice del documento">
+                        <div class="legal-indice-cabecera">
+                            <i class="fas fa-list-ul" aria-hidden="true"></i>
+                            <h2 id="tituloIndiceLegal">CONTENIDO</h2>
+                        </div>
+                        <nav class="legal-indice-lista" id="indiceLegal"></nav>
+
+                        <!-- Bloque de contacto directo para dudas legales o protección de datos -->
+                        <div class="legal-indice-contacto">
+                            <span>¿Dudas sobre tus datos?</span>
+                            <a href="mailto:contacto@ligammaboyaca.co">
+                                <i class="fas fa-envelope"></i> contacto@ligammaboyaca.co
+                            </a>
+                        </div>
+                    </aside>
+
+                    <!-- Contenedor principal donde se renderizan todas las cláusulas -->
+                    <div class="legal-articulos-columna">
+                        <div class="legal-documento-encabezado" id="encabezadoDocumentoLegal"></div>
+                        <div class="legal-articulos-lista" id="listaClausulasLegales"></div>
+                        <div class="legal-sin-resultados oculto" id="legalSinResultados">
+                            <i class="fas fa-magnifying-glass"></i>
+                            <h3>No se encontraron coincidencias</h3>
+                            <p>Intenta con otro término o limpia el buscador para ver todas las cláusulas.</p>
+                            <button type="button" class="boton boton-primario" id="botonLimpiarBusqueda">
+                                Ver todas las cláusulas
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA COMPARTIDO CON PATROCINADORES OFICIALES -->
+    <footer class="pie-pagina" id="piePagina">
+        <div class="barra-colombia" aria-hidden="true">
+            <div class="franja-amarilla"></div>
+            <div class="franja-azul"></div>
+            <div class="franja-roja"></div>
+        </div>
+
+        <div class="contenedor">
+            <div class="pie-contenido">
+                <div class="pie-marca">
+                    <a href="../index.html" class="pie-logo">
+                        <div class="pie-logo-icono">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <span class="pie-logo-texto">LIGA MMA BOYACÁ</span>
+                    </a>
+                    <p class="pie-descripcion">
+                        Liga de Artes Marciales Mixtas de Boyacá. Fuerza, disciplina y respeto dentro y fuera del octágono.
+                    </p>
+                    <div class="pie-redes">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/573104567890" target="_blank" rel="noopener noreferrer"
+                            aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>LA LIGA</h4>
+                    <ul>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="sedes.html">Academias</a></li>
+                        <li><a href="../inscripciones.html">Inscripciones</a></li>
+                    </ul>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>COMPETENCIA</h4>
+                    <ul>
+                        <li><a href="eventos.html">Eventos</a></li>
+                        <li><a href="eventos.html#torneos">Torneos</a></li>
+                        <li><a href="deportistas.html">Deportistas destacados</a></li>
+                        <li><a href="novedades.html">Novedades</a></li>
+                    </ul>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>CONTACTO</h4>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Cra. 10 #20-45, Tunja, Boyacá</span>
+                    </div>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+57 310 456 7890</span>
+                    </div>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>contacto@ligammaboyaca.co</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pie-patrocinadores">
+                <h4 class="patrocinadores-titulo">PATROCINADORES OFICIALES</h4>
+                <div class="patrocinadores-lista">
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 1</div>
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 2</div>
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 3</div>
+                </div>
+            </div>
+
+            <div class="pie-inferior">
+                <p>&copy; 2026 Liga de Artes Marciales Mixtas de Boyacá. Todos los derechos reservados.</p>
+                <p>
+                    <a href="terminos-privacidad.html#terminos">Términos y condiciones</a> · <a
+                        href="terminos-privacidad.html#privacidad">Política de privacidad</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE PARA VOLVER ARRIBA -->
+    <button type="button" class="boton-subir" id="botonSubir" aria-label="Volver arriba">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts globales y módulo automatizado de Términos y Privacidad -->
+    <script src="../js/global.js"></script>
+    <script src="../js/terminos-privacidad.js"></script>
+    <script src="../js/accesibilidad.js"></script>
+</body>
+
+</html>

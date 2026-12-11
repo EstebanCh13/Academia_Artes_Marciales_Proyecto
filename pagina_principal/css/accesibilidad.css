@@ -1,0 +1,892 @@
+/* Sistema global de accesibilidad, variables semánticas y temas para Liga MMA Boyacá */
+:root {
+    --color-fondo: #ffffff;
+    --color-fondo-secundario: #f8fafc;
+    --color-superficie: #ffffff;
+    --color-superficie-secundaria: #f1f5f9;
+    --color-seccion-oscura: #0d1210;
+    --color-seccion-clara: #ffffff;
+    --color-encabezado: rgba(16, 36, 24, 0.97);
+    --color-pie: #144d29;
+    --color-texto-principal: #161b22;
+    --color-texto-secundario: #475569;
+    --color-texto-sobre-oscuro: #ffffff;
+    --color-enlace: #145328;
+    --color-acento: #2E7D32;
+    --color-acento-hover: #1b5e20;
+    --color-texto-boton: #ffffff;
+    --color-borde: #e2e8f0;
+    --color-divisor: #eef0f3;
+    --color-campo: #fafafa;
+    --color-campo-texto: #161b22;
+    --color-placeholder: #64748b;
+    --color-icono: #2E7D32;
+    --color-exito: #15803d;
+    --color-error: #CE1126;
+    --color-advertencia: #b45309;
+    --color-foco: #FCD116;
+    --color-sombra: rgba(0, 0, 0, 0.08);
+    --color-superposicion: rgba(8, 12, 10, 0.72);
+    --gradiente-banner: linear-gradient(120deg, #0b110e 0%, #132119 55%, #0c1410 100%);
+    --gradiente-tarjeta-oscura: linear-gradient(135deg, #101914 0%, #1a2d22 100%);
+}
+
+/* Enlace accesible para saltar directamente al contenido principal con teclado */
+.a11y-saltar-contenido {
+    position: fixed;
+    top: -120px;
+    left: 16px;
+    z-index: 5000;
+    padding: 12px 20px;
+    background: #145328;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 2px solid #FCD116;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transition: top 0.2s ease;
+}
+
+.a11y-saltar-contenido:focus {
+    top: 16px;
+    outline: 3px solid #FCD116;
+    outline-offset: 2px;
+}
+
+/* Indicador global de foco visible para teclado (corrige cualquier outline: none) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid var(--color-foco) !important;
+    outline-offset: 2px !important;
+}
+
+/* Botón flotante global de accesibilidad ubicado en la esquina inferior izquierda */
+.a11y-boton-flotante {
+    position: fixed;
+    bottom: 28px;
+    left: 28px;
+    z-index: 2100;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    border: 2px solid #FCD116;
+    background: #144d29;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.a11y-boton-flotante:hover {
+    background: #1b5e20;
+    transform: translateY(-2px);
+}
+
+/* Panel desplegable compacto de herramientas de accesibilidad */
+.a11y-panel {
+    position: fixed;
+    bottom: 92px;
+    left: 28px;
+    z-index: 2150;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    background: #ffffff;
+    color: #161b22;
+    border: 2px solid #144d29;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+    font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+
+.a11y-panel[hidden] {
+    display: none;
+}
+
+.a11y-panel-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.a11y-panel-titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #144d29;
+    margin: 0;
+}
+
+.a11y-boton-cerrar {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #161b22;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.a11y-boton-cerrar:hover {
+    background: #e2e8f0;
+}
+
+.a11y-grupo {
+    margin-bottom: 14px;
+}
+
+.a11y-grupo-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.a11y-texto-controles {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+}
+
+.a11y-btn-mini {
+    padding: 9px 8px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #161b22;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.a11y-btn-mini:hover {
+    border-color: #2E7D32;
+    background: #ecfdf5;
+}
+
+.a11y-btn-mini:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.a11y-opciones-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.a11y-opcion-btn {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #161b22;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.a11y-opcion-btn:hover {
+    border-color: #2E7D32;
+}
+
+.a11y-opcion-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.a11y-opcion-estado {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.a11y-opcion-btn[aria-pressed="true"] {
+    background: #144d29;
+    border-color: #144d29;
+    color: #ffffff;
+}
+
+.a11y-opcion-btn[aria-pressed="true"] .a11y-opcion-estado {
+    background: #FCD116;
+    color: #161b22;
+}
+
+.a11y-restablecer-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid #991b1b;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.a11y-restablecer-btn:hover {
+    background: #991b1b;
+    color: #ffffff;
+}
+
+.a11y-estado-vivo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   MODO 1: INVERSIÓN REAL DE COLORES CON VARIABLES SEMÁNTICAS (SIN FILTER)
+   ========================================================================== */
+html.a11y-invertir {
+    --color-fondo: #0d1117;
+    --color-fondo-secundario: #151b23;
+    --color-superficie: #1b222c;
+    --color-superficie-secundaria: #232c39;
+    --color-seccion-oscura: #e2e8f0;
+    --color-seccion-clara: #0d1117;
+    --color-encabezado: rgba(241, 245, 249, 0.97);
+    --color-pie: #e2e8f0;
+    --color-texto-principal: #f1f5f9;
+    --color-texto-secundario: #cbd5e1;
+    --color-texto-sobre-oscuro: #0f172a;
+    --color-enlace: #6ee7b7;
+    --color-acento: #34d399;
+    --color-acento-hover: #10b981;
+    --color-texto-boton: #062814;
+    --color-borde: #334155;
+    --color-divisor: #283344;
+    --color-campo: #0f172a;
+    --color-campo-texto: #f8fafc;
+    --color-placeholder: #94a3b8;
+    --color-icono: #6ee7b7;
+    --color-exito: #4ade80;
+    --color-error: #fb7185;
+    --color-advertencia: #fbbf24;
+    --color-foco: #FCD116;
+    --color-sombra: rgba(0, 0, 0, 0.45);
+    --color-superposicion: rgba(241, 245, 249, 0.82);
+    --gradiente-banner: linear-gradient(120deg, #e2e8f0 0%, #cbd5e1 55%, #dbeafe 100%);
+    --gradiente-tarjeta-oscura: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
+}
+
+/* Superficies claras del sitio invertidas a fondos oscuros con texto claro */
+html.a11y-invertir body,
+html.a11y-invertir main,
+html.a11y-invertir .nosotros,
+html.a11y-invertir .sedes,
+html.a11y-invertir .deportistas,
+html.a11y-invertir .novedades,
+html.a11y-invertir .profesores,
+html.a11y-invertir .historia-seccion,
+html.a11y-invertir .mision-vision-seccion,
+html.a11y-invertir .objetivos-seccion,
+html.a11y-invertir .valores-seccion,
+html.a11y-invertir .organizacion-seccion,
+html.a11y-invertir .actualidad-seccion,
+html.a11y-invertir .sedes-seccion,
+html.a11y-invertir .sedes-franja-cta,
+html.a11y-invertir .deportistas-seccion,
+html.a11y-invertir .deportistas-controles-seccion,
+html.a11y-invertir .destacada-anuncios-seccion,
+html.a11y-invertir .torneos-seccion,
+html.a11y-invertir .categorias-seccion,
+html.a11y-invertir .participar-seccion,
+html.a11y-invertir .archivo-seccion,
+html.a11y-invertir .legal-controles-seccion,
+html.a11y-invertir .legal-cuerpo-seccion,
+html.a11y-invertir .evento-detalle-seccion,
+html.a11y-invertir .otros-eventos-seccion,
+html.a11y-invertir .academia-seccion,
+html.a11y-invertir .academia-seccion-gris,
+html.a11y-invertir .inscripciones-seccion,
+html.a11y-invertir .articulo-cuerpo-seccion,
+html.a11y-invertir .articulo-relacionadas-seccion {
+    background: var(--color-fondo) !important;
+    background-color: var(--color-fondo) !important;
+    color: var(--color-texto-principal) !important;
+    border-color: var(--color-divisor) !important;
+}
+
+/* Tarjetas y cajas claras invertidas a superficies oscuras elevadas */
+html.a11y-invertir .tarjeta-sede,
+html.a11y-invertir .tarjeta-atleta,
+html.a11y-invertir .tarjeta-noticia,
+html.a11y-invertir .tarjeta-profesor,
+html.a11y-invertir .tarjeta-sede-directorio,
+html.a11y-invertir .tarjeta-linea-tiempo,
+html.a11y-invertir .tarjeta-objetivo,
+html.a11y-invertir .tarjeta-valor,
+html.a11y-invertir .ficha-institucional,
+html.a11y-invertir .tarjeta-torneo-detalle,
+html.a11y-invertir .tarjeta-calendario,
+html.a11y-invertir .tarjeta-categoria-peso,
+html.a11y-invertir .tarjeta-requisito,
+html.a11y-invertir .archivo-fila,
+html.a11y-invertir .tarjeta-noticia-item,
+html.a11y-invertir .tarjeta-deportista-directorio,
+html.a11y-invertir .tarjeta-podio,
+html.a11y-invertir .resumen-tarjeta,
+html.a11y-invertir .legal-indice-tarjeta,
+html.a11y-invertir .legal-documento-encabezado,
+html.a11y-invertir .clausula-tarjeta,
+html.a11y-invertir .legal-sin-resultados,
+html.a11y-invertir .bloque-detalle-tarjeta,
+html.a11y-invertir .ficha-lateral-evento,
+html.a11y-invertir .tarjeta-evento-relacionado,
+html.a11y-invertir .presentacion-caja-lateral,
+html.a11y-invertir .proposito-tarjeta,
+html.a11y-invertir .tarjeta-disciplina,
+html.a11y-invertir .tarjeta-profesor-academia,
+html.a11y-invertir .tarjeta-programa,
+html.a11y-invertir .faq-item,
+html.a11y-invertir .ubicacion-tarjeta,
+html.a11y-invertir .contacto-tarjeta,
+html.a11y-invertir .canal-enlace,
+html.a11y-invertir .tarjeta-paso,
+html.a11y-invertir .modal-tarjeta,
+html.a11y-invertir .acceso-tarjeta,
+html.a11y-invertir .cta-caja,
+html.a11y-invertir .tabla-horarios-envoltura,
+html.a11y-invertir .tabla-clasificacion-envoltura,
+html.a11y-invertir .a11y-panel {
+    background: var(--color-superficie) !important;
+    background-color: var(--color-superficie) !important;
+    color: var(--color-texto-principal) !important;
+    border-color: var(--color-borde) !important;
+    box-shadow: 0 8px 24px var(--color-sombra) !important;
+}
+
+/* Cajas secundarias dentro de tarjetas en modo invertido */
+html.a11y-invertir .ficha-dato-caja,
+html.a11y-invertir .cronograma-fila,
+html.a11y-invertir .dato-modal-caja,
+html.a11y-invertir .indicaciones-caja,
+html.a11y-invertir .a11y-btn-mini,
+html.a11y-invertir .a11y-opcion-btn,
+html.a11y-invertir .a11y-boton-cerrar {
+    background: var(--color-superficie-secundaria) !important;
+    color: var(--color-texto-principal) !important;
+    border-color: var(--color-borde) !important;
+}
+
+/* Secciones originalmente oscuras ahora invertidas a superficies claras con texto oscuro */
+html.a11y-invertir .portada,
+html.a11y-invertir .eventos,
+html.a11y-invertir .galeria,
+html.a11y-invertir .banner-frase,
+html.a11y-invertir .banner-interno,
+html.a11y-invertir .banner-evento,
+html.a11y-invertir .academia-banner,
+html.a11y-invertir .academia-seccion-oscura,
+html.a11y-invertir .articulo-banner,
+html.a11y-invertir .acceso-escenario {
+    background: var(--gradiente-banner) !important;
+    color: var(--color-texto-sobre-oscuro) !important;
+}
+
+html.a11y-invertir .portada-superposicion,
+html.a11y-invertir .banner-superposicion {
+    background: var(--color-superposicion) !important;
+}
+
+html.a11y-invertir .diapositiva-1,
+html.a11y-invertir .diapositiva-2,
+html.a11y-invertir .diapositiva-3 {
+    background: var(--gradiente-banner) !important;
+}
+
+html.a11y-invertir .destacada-tarjeta,
+html.a11y-invertir .panel-anuncios,
+html.a11y-invertir .tarjeta-evento-hero,
+html.a11y-invertir .tarjeta-evento,
+html.a11y-invertir .tarjeta-torneo,
+html.a11y-invertir .galeria-espacio-tarjeta,
+html.a11y-invertir .tarjeta-cuenta-regresiva,
+html.a11y-invertir .tarjeta-mision,
+html.a11y-invertir .tarjeta-vision {
+    background: var(--gradiente-tarjeta-oscura) !important;
+    color: var(--color-texto-sobre-oscuro) !important;
+    border-color: #94a3b8 !important;
+}
+
+/* Textos dentro de secciones oscuras invertidas */
+html.a11y-invertir .portada-titulo,
+html.a11y-invertir .portada-descripcion,
+html.a11y-invertir .insignia-texto,
+html.a11y-invertir .cuenta-regresiva-nombre,
+html.a11y-invertir .cuenta-regresiva-lugar,
+html.a11y-invertir .etiqueta-tiempo,
+html.a11y-invertir .separador-flip,
+html.a11y-invertir .eventos .titulo-seccion,
+html.a11y-invertir .torneos-subtitulo,
+html.a11y-invertir .tarjeta-evento .evento-titulo,
+html.a11y-invertir .tarjeta-evento .evento-descripcion,
+html.a11y-invertir .tarjeta-evento .evento-detalles span,
+html.a11y-invertir .tarjeta-torneo .torneo-nombre,
+html.a11y-invertir .tarjeta-torneo .torneo-fecha,
+html.a11y-invertir .tarjeta-torneo .torneo-datos .dato-item,
+html.a11y-invertir .galeria .titulo-seccion,
+html.a11y-invertir .cita-texto,
+html.a11y-invertir .banner-titulo,
+html.a11y-invertir .banner-subtitulo,
+html.a11y-invertir .miga-pan,
+html.a11y-invertir .miga-pan a,
+html.a11y-invertir .evento-titulo-principal,
+html.a11y-invertir .evento-subtitulo-banner,
+html.a11y-invertir .meta-pill-banner,
+html.a11y-invertir .academia-titulo-banner,
+html.a11y-invertir .academia-descripcion-banner,
+html.a11y-invertir .academia-ciudad-etiqueta,
+html.a11y-invertir .academia-seccion-oscura .titulo-seccion,
+html.a11y-invertir .galeria-espacio-tarjeta h3,
+html.a11y-invertir .galeria-icono-centro,
+html.a11y-invertir .galeria-icono-centro small,
+html.a11y-invertir .destacada-titulo,
+html.a11y-invertir .destacada-resumen,
+html.a11y-invertir .anuncios-cabecera h2,
+html.a11y-invertir .anuncio-titulo,
+html.a11y-invertir .anuncio-fecha,
+html.a11y-invertir .hero-evento-titulo,
+html.a11y-invertir .hero-evento-descripcion,
+html.a11y-invertir .hero-evento-datos span,
+html.a11y-invertir .tarjeta-proposito h3,
+html.a11y-invertir .tarjeta-proposito p {
+    color: var(--color-texto-sobre-oscuro) !important;
+    text-shadow: none !important;
+}
+
+html.a11y-invertir .cita-autor,
+html.a11y-invertir .cuenta-regresiva-etiqueta,
+html.a11y-invertir .academia-eslogan,
+html.a11y-invertir .enlace-leer-destacada,
+html.a11y-invertir .anuncio-item:hover .anuncio-titulo {
+    color: #064e3b !important;
+}
+
+/* Tablero flip clock legible sobre tarjeta clara invertida */
+html.a11y-invertir .tarjeta-digito {
+    background: #1e293b !important;
+    color: #ffffff !important;
+}
+
+/* Encabezado, barra de navegación y menú móvil invertidos */
+html.a11y-invertir .encabezado.desplazado .barra-navegacion,
+html.a11y-invertir .barra-navegacion {
+    background: var(--color-encabezado) !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.12) !important;
+}
+
+html.a11y-invertir .logo-titulo,
+html.a11y-invertir .logo-subtitulo,
+html.a11y-invertir .enlaces-navegacion a {
+    color: #0f172a !important;
+}
+
+html.a11y-invertir .enlaces-navegacion a:hover,
+html.a11y-invertir .enlaces-navegacion a.activo {
+    background: rgba(15, 23, 42, 0.08) !important;
+}
+
+html.a11y-invertir .boton-menu-movil span {
+    background: #0f172a !important;
+}
+
+html.a11y-invertir .menu-movil {
+    background: rgba(248, 250, 252, 0.98) !important;
+}
+
+html.a11y-invertir .menu-movil a {
+    color: #0f172a !important;
+}
+
+/* Textos principales y secundarios en secciones oscuras (antes claras) */
+html.a11y-invertir h1,
+html.a11y-invertir h2,
+html.a11y-invertir h3,
+html.a11y-invertir h4,
+html.a11y-invertir .titulo-seccion,
+html.a11y-invertir .sede-nombre,
+html.a11y-invertir .sede-titulo,
+html.a11y-invertir .atleta-nombre,
+html.a11y-invertir .noticia-titulo,
+html.a11y-invertir .noticia-titulo-tarjeta,
+html.a11y-invertir .profesor-nombre,
+html.a11y-invertir .profesor-nombre-academia,
+html.a11y-invertir .clausula-titulo,
+html.a11y-invertir .bloque-detalle-titulo,
+html.a11y-invertir .ficha-lateral-titulo,
+html.a11y-invertir .ficha-dato-valor,
+html.a11y-invertir .ficha-valor,
+html.a11y-invertir .modal-titulo,
+html.a11y-invertir .modal-logo-texto,
+html.a11y-invertir .faq-pregunta,
+html.a11y-invertir .relacionado-titulo,
+html.a11y-invertir .a11y-panel-titulo {
+    color: var(--color-texto-principal);
+}
+
+html.a11y-invertir p,
+html.a11y-invertir li,
+html.a11y-invertir label,
+html.a11y-invertir td,
+html.a11y-invertir .sede-datos span,
+html.a11y-invertir .sede-dato-item,
+html.a11y-invertir .dato-etiqueta,
+html.a11y-invertir .noticia-fecha,
+html.a11y-invertir .noticia-resumen,
+html.a11y-invertir .profesor-biografia,
+html.a11y-invertir .profesor-academia,
+html.a11y-invertir .ficha-etiqueta,
+html.a11y-invertir .ficha-dato-etiqueta,
+html.a11y-invertir .clausula-texto,
+html.a11y-invertir .faq-respuesta,
+html.a11y-invertir .a11y-grupo-titulo {
+    color: var(--color-texto-secundario);
+}
+
+/* Enlaces y botones en modo invertido */
+html.a11y-invertir .enlace-flecha,
+html.a11y-invertir .legal-indice-enlace,
+html.a11y-invertir .legal-indice-contacto a,
+html.a11y-invertir .profesor-academia[href],
+html.a11y-invertir .sede-dato-item a {
+    color: var(--color-enlace) !important;
+}
+
+html.a11y-invertir .enlace-flecha-claro {
+    color: #0f172a !important;
+}
+
+html.a11y-invertir .boton-primario,
+html.a11y-invertir .boton-iniciar-sesion,
+html.a11y-invertir .boton-enviar-formulario,
+html.a11y-invertir .boton-como-llegar,
+html.a11y-invertir .boton-academia,
+html.a11y-invertir .legal-tab-boton.activo,
+html.a11y-invertir .a11y-opcion-btn[aria-pressed="true"],
+html.a11y-invertir .a11y-boton-flotante {
+    background: var(--color-acento) !important;
+    color: var(--color-texto-boton) !important;
+    border-color: var(--color-acento) !important;
+}
+
+html.a11y-invertir .boton-contorno-oscuro,
+html.a11y-invertir .boton-contorno-claro,
+html.a11y-invertir .boton-horarios-secundario,
+html.a11y-invertir .boton-imprimir-legal,
+html.a11y-invertir .legal-tab-boton,
+html.a11y-invertir .filtro-ciudad-boton,
+html.a11y-invertir .actividad-pill,
+html.a11y-invertir .boton-volver-academias {
+    background: var(--color-superficie-secundaria) !important;
+    color: var(--color-texto-principal) !important;
+    border-color: var(--color-borde) !important;
+}
+
+/* Formularios, selects, textareas y placeholders en modo invertido */
+html.a11y-invertir input,
+html.a11y-invertir select,
+html.a11y-invertir textarea {
+    background: var(--color-campo) !important;
+    color: var(--color-campo-texto) !important;
+    border-color: var(--color-borde) !important;
+}
+
+html.a11y-invertir input::placeholder,
+html.a11y-invertir textarea::placeholder {
+    color: var(--color-placeholder) !important;
+}
+
+/* Tablas de horarios y clasificaciones en modo invertido */
+html.a11y-invertir .tabla-horarios-academia th,
+html.a11y-invertir .tabla-clasificacion th {
+    background: #232c39 !important;
+    color: #f8fafc !important;
+}
+
+html.a11y-invertir .tabla-horarios-academia td,
+html.a11y-invertir .tabla-clasificacion td {
+    background: var(--color-superficie) !important;
+    color: var(--color-texto-principal) !important;
+    border-color: var(--color-borde) !important;
+}
+
+/* Pie de página invertido (de verde oscuro a claro limpio con texto oscuro) */
+html.a11y-invertir .pie-pagina {
+    background: var(--color-pie) !important;
+    color: #0f172a !important;
+}
+
+html.a11y-invertir .pie-pagina .pie-logo-texto,
+html.a11y-invertir .pie-pagina .pie-descripcion,
+html.a11y-invertir .pie-pagina .pie-columna h4,
+html.a11y-invertir .pie-pagina .pie-columna a,
+html.a11y-invertir .pie-pagina .pie-contacto-item span,
+html.a11y-invertir .pie-pagina .patrocinadores-titulo,
+html.a11y-invertir .pie-pagina .patrocinador-espacio,
+html.a11y-invertir .pie-pagina .pie-inferior p,
+html.a11y-invertir .pie-pagina .pie-inferior a {
+    color: #0f172a !important;
+    border-color: #94a3b8 !important;
+}
+
+html.a11y-invertir .pie-pagina .pie-redes a {
+    background: rgba(15, 23, 42, 0.08) !important;
+    color: #0f172a !important;
+    border-color: #94a3b8 !important;
+}
+
+/* Protección estricta: fotografías, logos y mapas NUNCA se invierten */
+html.a11y-invertir img,
+html.a11y-invertir iframe,
+html.a11y-invertir video,
+html.a11y-invertir .mapa-contenedor,
+html.a11y-invertir .mapa-academia-marco,
+html.a11y-invertir .logo-reservado-caja,
+html.a11y-invertir .logo-navegacion,
+html.a11y-invertir .pie-logo {
+    filter: none !important;
+}
+
+/* ==========================================================================
+   MODO 2: ALTO CONTRASTE WCAG (INDEPENDIENTE Y MUTUAMENTE EXCLUYENTE)
+   ========================================================================== */
+html.a11y-contraste body,
+html.a11y-contraste main,
+html.a11y-contraste section,
+html.a11y-contraste header .barra-navegacion,
+html.a11y-contraste footer.pie-pagina,
+html.a11y-contraste .menu-movil {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+}
+
+html.a11y-contraste article,
+html.a11y-contraste aside,
+html.a11y-contraste .modal-tarjeta,
+html.a11y-contraste .a11y-panel,
+html.a11y-contraste .tarjeta-paso,
+html.a11y-contraste .ficha-institucional,
+html.a11y-contraste .ubicacion-tarjeta,
+html.a11y-contraste .contacto-tarjeta,
+html.a11y-contraste .tabla-horarios-envoltura,
+html.a11y-contraste .tabla-clasificacion-envoltura {
+    background: #0a0a0a !important;
+    color: #ffffff !important;
+    border: 2px solid #ffff00 !important;
+    box-shadow: none !important;
+}
+
+html.a11y-contraste h1,
+html.a11y-contraste h2,
+html.a11y-contraste h3,
+html.a11y-contraste h4,
+html.a11y-contraste p,
+html.a11y-contraste li,
+html.a11y-contraste span,
+html.a11y-contraste td,
+html.a11y-contraste th,
+html.a11y-contraste label {
+    color: #ffffff !important;
+}
+
+html.a11y-contraste a {
+    color: #ffff00 !important;
+    text-decoration: underline !important;
+}
+
+html.a11y-contraste button,
+html.a11y-contraste .boton,
+html.a11y-contraste .boton-iniciar-sesion,
+html.a11y-contraste .boton-primario,
+html.a11y-contraste .boton-academia,
+html.a11y-contraste .boton-enviar-formulario {
+    background: #000000 !important;
+    color: #ffff00 !important;
+    border: 2px solid #ffff00 !important;
+}
+
+html.a11y-contraste input,
+html.a11y-contraste select,
+html.a11y-contraste textarea {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #00ff88 !important;
+}
+
+html.a11y-contraste *:focus-visible {
+    outline: 3px solid #00ff88 !important;
+    outline-offset: 2px !important;
+}
+
+/* ==========================================================================
+   MODO 3: RESALTAR ENLACES, FUENTE CÓMODA, ESPACIADO Y REDUCIR ANIMACIONES
+   ========================================================================== */
+html.a11y-enlaces a,
+html.a11y-enlaces .enlace-flecha,
+html.a11y-enlaces .boton-ver-info {
+    text-decoration: underline !important;
+    text-underline-offset: 4px !important;
+    text-decoration-thickness: 2px !important;
+}
+
+html.a11y-enlaces a i {
+    text-decoration: none !important;
+    display: inline-block;
+}
+
+html.a11y-fuente body,
+html.a11y-fuente h1,
+html.a11y-fuente h2,
+html.a11y-fuente h3,
+html.a11y-fuente h4,
+html.a11y-fuente p,
+html.a11y-fuente a,
+html.a11y-fuente button,
+html.a11y-fuente input,
+html.a11y-fuente select,
+html.a11y-fuente textarea,
+html.a11y-fuente span,
+html.a11y-fuente li,
+html.a11y-fuente td,
+html.a11y-fuente th {
+    font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif !important;
+}
+
+html.a11y-espaciado body,
+html.a11y-espaciado p,
+html.a11y-espaciado li,
+html.a11y-espaciado a,
+html.a11y-espaciado label,
+html.a11y-espaciado td,
+html.a11y-espaciado input,
+html.a11y-espaciado textarea {
+    line-height: 1.85 !important;
+    letter-spacing: 0.06em !important;
+    word-spacing: 0.12em !important;
+    overflow-wrap: break-word;
+}
+
+html.a11y-animaciones,
+html.a11y-animaciones * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+}
+
+html.a11y-animaciones [data-animar] {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    [data-animar] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* Protección contra desbordamientos cuando el usuario aumenta el texto hasta 200% */
+html[data-a11y-texto="grande"] .barra-navegacion {
+    height: auto !important;
+    min-height: 70px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+html[data-a11y-texto="grande"] .enlaces-navegacion {
+    flex-wrap: wrap;
+}
+
+html[data-a11y-texto="grande"] .boton,
+html[data-a11y-texto="grande"] button,
+html[data-a11y-texto="grande"] .tarjeta-sede,
+html[data-a11y-texto="grande"] .tarjeta-atleta,
+html[data-a11y-texto="grande"] .tarjeta-profesor,
+html[data-a11y-texto="grande"] .clausula-tarjeta {
+    height: auto !important;
+    overflow-wrap: anywhere;
+}
+
+/* Adaptación móvil del botón y panel de accesibilidad */
+@media (max-width: 768px) {
+    .a11y-boton-flotante {
+        bottom: 20px;
+        left: 16px;
+        width: 48px;
+        height: 48px;
+    }
+
+    .a11y-panel {
+        left: 16px;
+        right: 16px;
+        bottom: 78px;
+        width: auto;
+        max-height: 72vh;
+    }
+}

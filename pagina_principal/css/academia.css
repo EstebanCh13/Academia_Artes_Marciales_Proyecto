@@ -1,0 +1,1140 @@
+/* Variables base de tema por academia (fáciles de personalizar) */
+body.tema-mamba {
+    --academia-primario: #FCD116;
+    --academia-primario-oscuro: #7A5C00;
+    --academia-acento-texto: #7A5C00;
+    --academia-primario-texto: #161b22;
+    --academia-boton-hover-texto: #ffffff;
+    --academia-fondo-oscuro: #121007;
+    --academia-fondo-secundario: #2A2308;
+    --academia-acento-suave: rgba(252, 209, 22, 0.16);
+}
+
+body.tema-iq {
+    --academia-primario: #2563eb;
+    --academia-primario-oscuro: #1e3a8a;
+    --academia-acento-texto: #2563eb;
+    --academia-primario-texto: #ffffff;
+    --academia-boton-hover-texto: #ffffff;
+    --academia-fondo-oscuro: #0b1324;
+    --academia-fondo-secundario: #162442;
+    --academia-acento-suave: rgba(37, 99, 235, 0.14);
+}
+
+body.tema-planet {
+    --academia-primario: #CE1126;
+    --academia-primario-oscuro: #990d1c;
+    --academia-acento-texto: #CE1126;
+    --academia-primario-texto: #ffffff;
+    --academia-boton-hover-texto: #ffffff;
+    --academia-fondo-oscuro: #120b0d;
+    --academia-fondo-secundario: #261216;
+    --academia-acento-suave: rgba(206, 17, 38, 0.14);
+}
+
+/* Ajuste del color de la barra cuando el usuario baja en cada academia */
+body[class*="tema-"] .encabezado.desplazado .barra-navegacion {
+    background: var(--academia-fondo-oscuro);
+}
+
+/* Espacio reservado elegante para el logotipo independiente de cada academia en el menú */
+.logo-reservado-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-reservado-caja {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px dashed rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.logo-reservado-caja img {
+    max-height: 34px;
+    width: auto;
+    display: block;
+}
+
+.logo-reservado-texto {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #FCD116;
+    white-space: nowrap;
+}
+
+/* Banner principal de gran impacto visual para cada academia */
+.academia-banner {
+    position: relative;
+    padding: 132px 0 76px;
+    background: radial-gradient(circle at 80% 40%, var(--academia-acento-suave) 0%, transparent 55%), linear-gradient(125deg, var(--academia-fondo-oscuro) 0%, var(--academia-fondo-secundario) 100%);
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.academia-banner-cuadricula {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 42px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Ruta de navegación breadcrumb y botón para volver al directorio de academias */
+.academia-ruta-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.miga-pan {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.miga-pan a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.miga-pan a:hover {
+    color: #FCD116;
+}
+
+.miga-pan i {
+    font-size: 0.55rem;
+}
+
+.boton-volver-academias {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.boton-volver-academias:hover {
+    background: var(--academia-primario);
+    border-color: var(--academia-primario);
+    color: var(--academia-primario-texto);
+}
+
+.academia-ciudad-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 30px;
+    background: var(--academia-acento-suave);
+    border: 1px solid var(--academia-primario);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+}
+
+.academia-titulo-banner {
+    font-family: 'Oswald', sans-serif;
+    font-size: 4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.academia-eslogan {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: #FCD116;
+    margin-bottom: 14px;
+    letter-spacing: 0.6px;
+}
+
+.academia-descripcion-banner {
+    font-size: 0.98rem;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    max-width: 560px;
+}
+
+.academia-banner-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.boton-academia {
+    background: var(--academia-primario);
+    color: var(--academia-primario-texto);
+}
+
+.boton-academia:hover {
+    background: var(--academia-primario-oscuro);
+    color: var(--academia-boton-hover-texto);
+    transform: translateY(-2px);
+}
+
+.boton-contorno-claro {
+    background: transparent;
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+}
+
+.boton-contorno-claro:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+}
+
+/* Espacio reservado para fotografía principal de entrenamiento en el banner */
+.academia-banner-foto {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 28px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.academia-banner-foto i {
+    font-size: 3.4rem;
+    color: var(--academia-primario);
+}
+
+.academia-banner-foto span {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.academia-banner-foto small {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.58);
+}
+
+/* Secciones internas generales */
+.academia-seccion {
+    padding: 86px 0;
+}
+
+.academia-seccion-gris {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.academia-seccion-oscura {
+    background: var(--academia-fondo-oscuro);
+    color: #ffffff;
+}
+
+.academia-seccion-oscura .titulo-seccion {
+    color: #ffffff;
+}
+
+.academia-seccion .titulo-seccion span {
+    color: var(--academia-acento-texto);
+}
+
+.academia-seccion-oscura .titulo-seccion span {
+    color: var(--academia-primario);
+}
+
+.academia-seccion .subtitulo-seccion {
+    color: var(--academia-acento-texto);
+}
+
+.academia-seccion-oscura .subtitulo-seccion {
+    color: var(--academia-primario);
+}
+
+.academia-seccion .subtitulo-seccion::before {
+    background: var(--academia-primario);
+}
+
+/* Presentación institucional: historia, filosofía, misión, visión y metodología */
+.presentacion-cuadricula {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    margin-bottom: 36px;
+}
+
+.presentacion-texto {
+    font-size: 0.95rem;
+    color: #475569;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+.presentacion-caja-lateral {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--academia-primario);
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.presentacion-caja-lateral h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: #161b22;
+}
+
+.presentacion-caja-lateral p {
+    font-size: 0.88rem;
+    color: #475569;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.valores-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.valor-pill {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: var(--academia-acento-suave);
+    color: #161b22;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.proposito-cuadricula {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.proposito-tarjeta {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid var(--academia-primario);
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+.proposito-tarjeta h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: #161b22;
+}
+
+.proposito-tarjeta p,
+.proposito-tarjeta li {
+    font-size: 0.88rem;
+    color: #475569;
+    line-height: 1.65;
+}
+
+.proposito-tarjeta ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.proposito-tarjeta li i {
+    color: var(--academia-acento-texto);
+    margin-right: 8px;
+}
+
+/* Disciplinas deportivas */
+.disciplinas-cuadricula {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+}
+
+.tarjeta-disciplina {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta-disciplina:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.disciplina-foto {
+    height: 165px;
+    background: linear-gradient(135deg, var(--academia-fondo-oscuro) 0%, var(--academia-fondo-secundario) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.disciplina-foto i {
+    font-size: 2.2rem;
+    color: var(--academia-primario);
+}
+
+.disciplina-foto span {
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.disciplina-cuerpo {
+    padding: 24px;
+}
+
+.disciplina-cuerpo h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.35rem;
+    text-transform: uppercase;
+    color: #161b22;
+    margin-bottom: 8px;
+}
+
+.disciplina-cuerpo p {
+    font-size: 0.88rem;
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.disciplina-beneficios {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.disciplina-beneficios li {
+    font-size: 0.82rem;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.disciplina-beneficios li i {
+    color: var(--academia-acento-texto);
+    font-size: 0.75rem;
+}
+
+/* Horarios detallados en tabla responsiva */
+.horarios-resumen-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.estado-en-vivo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.estado-en-vivo.abierta {
+    background: rgba(30, 168, 81, 0.12);
+    color: #15803d;
+}
+
+.estado-en-vivo.cerrada {
+    background: rgba(100, 116, 139, 0.14);
+    color: #475569;
+}
+
+.tabla-horarios-envoltura {
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+}
+
+.tabla-horarios-academia {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+.tabla-horarios-academia th {
+    background: var(--academia-fondo-oscuro);
+    color: #ffffff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.86rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 15px 18px;
+}
+
+.tabla-horarios-academia td {
+    padding: 14px 18px;
+    font-size: 0.85rem;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.tabla-horarios-academia tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla-horarios-academia tr:hover td {
+    background: #f8fafc;
+}
+
+/* Profesores de la academia */
+.profesores-academia-cuadricula {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.tarjeta-profesor-academia {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 28px 24px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.profesor-cabecera-academia {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.profesor-avatar {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    border-radius: 50%;
+    border: 3px solid var(--academia-primario);
+    background: linear-gradient(135deg, var(--academia-fondo-oscuro) 0%, var(--academia-fondo-secundario) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.7rem;
+    overflow: hidden;
+}
+
+.profesor-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profesor-cargo {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--academia-acento-texto);
+    margin-bottom: 2px;
+}
+
+.profesor-nombre-academia {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    color: #161b22;
+    line-height: 1.1;
+}
+
+.profesor-especialidad-academia {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.profesor-bio-academia {
+    font-size: 0.86rem;
+    color: #475569;
+    line-height: 1.6;
+}
+
+.profesor-detalles-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.profesor-detalles-lista li {
+    font-size: 0.78rem;
+    color: #334155;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.profesor-detalles-lista li i {
+    color: var(--academia-acento-texto);
+    margin-top: 3px;
+}
+
+.profesor-redes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.profesor-red-enlace {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.1rem;
+    text-decoration: none;
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.16);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profesor-red-enlace-instagram {
+    background: linear-gradient(135deg, #feda75 0%, #fa7e1e 30%, #d62976 62%, #962fbf 82%, #4f5bd5 100%);
+}
+
+.profesor-red-enlace-facebook {
+    background: #1877f2;
+}
+
+.profesor-red-enlace:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(15, 23, 42, 0.24);
+}
+
+.profesor-red-enlace:focus-visible,
+.canal-enlace:focus-visible,
+.ubicacion-acciones .boton:focus-visible {
+    outline: 3px solid var(--academia-primario-oscuro);
+    outline-offset: 3px;
+}
+
+/* Galería e instalaciones */
+.galeria-academia-cuadricula {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.galeria-espacio-tarjeta {
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    min-height: 220px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.galeria-espacio-tarjeta:hover {
+    transform: translateY(-4px);
+    border-color: var(--academia-primario);
+}
+
+.galeria-categoria-etiqueta {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--academia-primario);
+    color: var(--academia-primario-texto);
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.galeria-icono-centro {
+    text-align: center;
+    padding: 18px 0;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.galeria-icono-centro i {
+    font-size: 2.3rem;
+    color: var(--academia-primario);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.galeria-icono-centro small {
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.58);
+}
+
+.galeria-espacio-tarjeta h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.12rem;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+/* Programas, beneficios, requisitos, equipamiento y preguntas frecuentes */
+.programas-cuadricula {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 36px;
+}
+
+.tarjeta-programa {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid var(--academia-primario);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.programa-edad {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--academia-acento-texto);
+    margin-bottom: 6px;
+}
+
+.tarjeta-programa h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.18rem;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: #161b22;
+}
+
+.tarjeta-programa p {
+    font-size: 0.84rem;
+    color: #475569;
+    line-height: 1.6;
+}
+
+.info-extra-cuadricula {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 42px;
+}
+
+.faq-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.faq-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.faq-pregunta {
+    width: 100%;
+    text-align: left;
+    padding: 18px 22px;
+    background: transparent;
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #161b22;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.faq-pregunta i {
+    color: var(--academia-acento-texto);
+    transition: transform 0.25s ease;
+}
+
+.faq-item.abierto .faq-pregunta i {
+    transform: rotate(180deg);
+}
+
+.faq-respuesta {
+    padding: 0 22px 18px;
+    font-size: 0.88rem;
+    color: #475569;
+    line-height: 1.65;
+    display: none;
+}
+
+.faq-item.abierto .faq-respuesta {
+    display: block;
+}
+
+/* Ubicación, mapa y contacto */
+.ubicacion-cuadricula {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.1fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+.ubicacion-tarjeta {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(22px, 3vw, 34px);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid var(--academia-primario);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.ubicacion-tarjeta h3 {
+    margin: 0;
+    color: #161b22;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.45rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.contacto-tarjeta {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+}
+
+.ubicacion-dato-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 20px 0 26px;
+    padding: 0;
+}
+
+.ubicacion-dato-lista li {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    font-size: 0.9rem;
+    color: #334155;
+    line-height: 1.55;
+}
+
+.ubicacion-dato-lista li i {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: var(--academia-acento-texto);
+    background: var(--academia-acento-suave);
+    font-size: 1rem;
+}
+
+.ubicacion-acciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.ubicacion-acciones .boton {
+    width: 100%;
+    min-height: 50px;
+    justify-content: center;
+    padding: 12px 14px;
+    font-size: 0.72rem;
+    letter-spacing: 0.7px;
+    text-align: center;
+}
+
+#btnCopiarDireccion {
+    grid-column: 1 / -1;
+}
+
+.boton-contorno-oscuro {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+}
+
+.boton-contorno-oscuro:hover {
+    border-color: var(--academia-primario);
+    background: var(--academia-acento-suave);
+    color: var(--academia-primario-oscuro);
+}
+
+.mapa-academia-marco {
+    min-width: 0;
+    min-height: 460px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    background: #e2e8f0;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+}
+
+.mapa-academia-marco iframe {
+    display: block;
+    width: 100%;
+    height: 460px;
+    border: 0;
+}
+
+.contacto-canales {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.canal-enlace {
+    min-width: 0;
+    min-height: 82px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    text-decoration: none;
+    color: #161b22;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.25s ease;
+}
+
+.canal-enlace-instagram:hover {
+    border-color: #d62976;
+}
+
+.canal-enlace-facebook:hover {
+    border-color: #1877f2;
+}
+
+.canal-enlace:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+}
+
+.canal-enlace i {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--academia-acento-suave);
+    color: var(--academia-acento-texto);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+.canal-enlace.canal-enlace-instagram i {
+    background: linear-gradient(135deg, #feda75 0%, #fa7e1e 30%, #d62976 62%, #962fbf 82%, #4f5bd5 100%);
+}
+
+.canal-enlace.canal-enlace-facebook i {
+    background: #1877f2;
+}
+
+.canal-enlace-instagram i,
+.canal-enlace-facebook i {
+    color: #ffffff;
+}
+
+.canal-enlace strong {
+    display: block;
+    font-size: 0.85rem;
+}
+
+.canal-enlace span {
+    font-size: 0.78rem;
+    color: #64748b;
+    word-break: break-word;
+}
+
+/* Notificación flotante al copiar dirección */
+.toast-academia {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #161b22;
+    color: #ffffff;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1500;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.toast-academia.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.toast-academia i {
+    color: #4caf50;
+}
+
+/* Adaptación para tabletas */
+@media (max-width: 1024px) {
+    .academia-banner-cuadricula,
+    .presentacion-cuadricula,
+    .ubicacion-cuadricula {
+        grid-template-columns: 1fr;
+    }
+
+    .proposito-cuadricula,
+    .profesores-academia-cuadricula,
+    .galeria-academia-cuadricula,
+    .info-extra-cuadricula {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .programas-cuadricula,
+    .contacto-canales {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mapa-academia-marco {
+        min-height: 400px;
+    }
+
+    .mapa-academia-marco iframe {
+        height: 400px;
+    }
+}
+
+/* Adaptación para celulares */
+@media (max-width: 768px) {
+    .academia-titulo-banner {
+        font-size: 2.8rem;
+    }
+
+    .disciplinas-cuadricula,
+    .proposito-cuadricula,
+    .profesores-academia-cuadricula,
+    .galeria-academia-cuadricula,
+    .info-extra-cuadricula,
+    .programas-cuadricula,
+    .contacto-canales {
+        grid-template-columns: 1fr;
+    }
+
+    .ubicacion-acciones {
+        grid-template-columns: 1fr;
+    }
+
+    #btnCopiarDireccion {
+        grid-column: auto;
+    }
+
+    .mapa-academia-marco {
+        min-height: 340px;
+    }
+
+    .mapa-academia-marco iframe {
+        height: 340px;
+    }
+}

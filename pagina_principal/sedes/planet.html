@@ -1,0 +1,366 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLANET | Liga MMA Boyacá</title>
+    <meta name="description" content="Página oficial de PLANET en Tunja, academia afiliada a la Liga de Artes Marciales Mixtas de Boyacá.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/academia.css">
+    <link rel="stylesheet" href="../css/accesibilidad.css">
+</head>
+
+<body class="tema-planet" data-academia="planet">
+
+    <!-- ENCABEZADO CON LOGOTIPO DINÁMICO DE LA ACADEMIA Y NAVEGACIÓN INDEPENDIENTE -->
+    <header class="encabezado" id="encabezado">
+        <nav class="barra-navegacion" aria-label="Navegación de la academia">
+            <a href="../index.html" class="logo-navegacion logo-reservado-nav" id="logoAcademiaNav">
+                <div class="logo-reservado-caja">
+                    <span class="logo-reservado-texto">LOGO PLANET</span>
+                </div>
+                <div class="logo-texto">
+                    <span class="logo-titulo">PLANET</span>
+                    <span class="logo-subtitulo">Tunja · LIGA MMA BOYACÁ</span>
+                </div>
+            </a>
+
+            <ul class="enlaces-navegacion" id="enlacesNavegacion">
+                <li><a href="../index.html" class="enlace-nav">Inicio</a></li>
+                <li><a href="../html/sedes.html" class="enlace-nav">Academias</a></li>
+                <li><a href="#disciplinas" class="enlace-nav">Disciplinas</a></li>
+                <li><a href="#horarios" class="enlace-nav">Horarios</a></li>
+                <li><a href="#profesores" class="enlace-nav">Profesores</a></li>
+                <li><a href="#galeria" class="enlace-nav">Galería</a></li>
+                <li><a href="#ubicacion" class="enlace-nav">Ubicación</a></li>
+                <li><a href="#contacto" class="enlace-nav">Contacto</a></li>
+            </ul>
+
+            <div class="acciones-navegacion">
+                <a href="#contacto" class="boton-iniciar-sesion">
+                    <i class="fas fa-phone"></i> Contacto
+                </a>
+                <button type="button" class="boton-menu-movil" id="botonMenuMovil" aria-label="Abrir menú de navegación">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="barra-colombia" aria-hidden="true">
+            <div class="franja-amarilla"></div>
+            <div class="franja-azul"></div>
+            <div class="franja-roja"></div>
+        </div>
+    </header>
+
+    <!-- MENÚ MÓVIL ADAPTADO A LA ACADEMIA -->
+    <div class="menu-movil" id="menuMovil" aria-label="Menú móvil">
+        <a href="../index.html">Inicio</a>
+        <a href="../html/sedes.html">Academias</a>
+        <a href="#disciplinas">Disciplinas</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#profesores">Profesores</a>
+        <a href="#galeria">Galería</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#contacto">Contacto</a>
+        <a href="../inscripciones.html" class="boton-login-movil">Inscripciones</a>
+    </div>
+
+    <main>
+        <!-- B. BANNER PRINCIPAL DE IMPACTO -->
+        <section class="academia-banner">
+            <div class="contenedor">
+                <div class="academia-ruta-barra">
+                    <nav class="miga-pan" aria-label="Ruta de navegación">
+                        <a href="../index.html">Inicio</a>
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        <a href="../html/sedes.html">Academias</a>
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        <span id="migaCiudad">Tunja</span>
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        <span id="migaAcademia">PLANET</span>
+                    </nav>
+                    <a href="../html/sedes.html" class="boton-volver-academias">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i> Ver todas las academias
+                    </a>
+                </div>
+
+                <div class="academia-banner-cuadricula">
+                    <div>
+                        <span class="academia-ciudad-etiqueta" id="academiaCiudadEtiqueta">Tunja</span>
+                        <h1 class="academia-titulo-banner" id="academiaTituloBanner">PLANET</h1>
+                        <p class="academia-eslogan" id="academiaEslogan"></p>
+                        <p class="academia-descripcion-banner" id="academiaDescripcionBanner"></p>
+                        <div class="academia-banner-botones">
+                            <a href="#horarios" class="boton boton-academia">
+                                Ver horarios <i class="fas fa-calendar-week" aria-hidden="true"></i>
+                            </a>
+                            <a href="#contacto" class="boton boton-contorno-claro">
+                                Contactar <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Espacio reservado para fotografía real de entrenamiento -->
+                    <div class="academia-banner-foto">
+                        <i class="fas fa-camera" aria-hidden="true"></i>
+                        <span id="academiaFotoEtiqueta">Espacio para fotografía principal</span>
+                        <small>Reemplazar con fotografía de entrenamiento de PLANET</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- C. PRESENTACIÓN DE LA ACADEMIA -->
+        <section class="academia-seccion" id="presentacion">
+            <div class="contenedor">
+                <span class="subtitulo-seccion">IDENTIDAD DE LA ACADEMIA</span>
+                <h2 class="titulo-seccion">PRESENTACIÓN E <span>HISTORIA</span></h2>
+
+                <div class="presentacion-cuadricula">
+                    <div>
+                        <p class="presentacion-texto" id="academiaHistoria"></p>
+                        <p class="presentacion-texto" id="academiaPresentacion"></p>
+                        <p class="presentacion-texto" id="academiaMetodologia"></p>
+                    </div>
+                    <aside class="presentacion-caja-lateral">
+                        <h3>Filosofía de Entrenamiento</h3>
+                        <p id="academiaFilosofia"></p>
+                        <h3>Valores</h3>
+                        <div class="valores-pills" id="academiaValores"></div>
+                    </aside>
+                </div>
+
+                <div class="proposito-cuadricula">
+                    <article class="proposito-tarjeta">
+                        <h3>Misión</h3>
+                        <p id="academiaMision"></p>
+                    </article>
+                    <article class="proposito-tarjeta">
+                        <h3>Visión</h3>
+                        <p id="academiaVision"></p>
+                    </article>
+                    <article class="proposito-tarjeta">
+                        <h3>Objetivos Deportivos</h3>
+                        <ul id="academiaObjetivos"></ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- D. DISCIPLINAS DEPORTIVAS -->
+        <section class="academia-seccion academia-seccion-gris" id="disciplinas">
+            <div class="contenedor">
+                <span class="subtitulo-seccion">PROGRAMA TÉCNICO</span>
+                <h2 class="titulo-seccion">DISCIPLINAS <span>DEPORTIVAS</span></h2>
+                <div class="disciplinas-cuadricula" id="academiaDisciplinas"></div>
+            </div>
+        </section>
+
+        <!-- E. HORARIOS -->
+        <section class="academia-seccion" id="horarios">
+            <div class="contenedor">
+                <span class="subtitulo-seccion">PLANIFICACIÓN SEMANAL</span>
+                <h2 class="titulo-seccion">HORARIOS DE <span>ENTRENAMIENTO</span></h2>
+
+                <div class="horarios-resumen-barra">
+                    <p id="academiaHorarioResumen"></p>
+                    <span class="estado-en-vivo" id="academiaEstadoVivo"></span>
+                </div>
+
+                <div class="tabla-horarios-envoltura">
+                    <table class="tabla-horarios-academia">
+                        <thead>
+                            <tr>
+                                <th>Días</th>
+                                <th>Horario</th>
+                                <th>Disciplina</th>
+                                <th>Categoría</th>
+                                <th>Edad recomendada</th>
+                                <th>Nivel</th>
+                                <th>Tipo de entrenamiento</th>
+                            </tr>
+                        </thead>
+                        <tbody id="academiaTablaHorarios"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- F. PROFESORES (SINCRONIZADO CON DATOS CENTRALIZADOS) -->
+        <section class="academia-seccion academia-seccion-gris" id="profesores">
+            <div class="contenedor">
+                <span class="subtitulo-seccion">CUERPO TÉCNICO</span>
+                <h2 class="titulo-seccion">EQUIPO DE <span>PROFESORES</span></h2>
+                <div class="profesores-academia-cuadricula" id="academiaProfesores"></div>
+            </div>
+        </section>
+
+        <!-- G. INSTALACIONES Y GALERÍA -->
+        <section class="academia-seccion academia-seccion-oscura" id="galeria">
+            <div class="contenedor">
+                <span class="subtitulo-seccion">ESPACIOS PREPARADOS</span>
+                <h2 class="titulo-seccion">INSTALACIONES Y <span>GALERÍA</span></h2>
+                <div class="galeria-academia-cuadricula" id="academiaGaleria"></div>
+            </div>
+        </section>
+
+        <!-- J. PROGRAMAS, BENEFICIOS, REQUISITOS, EQUIPAMIENTO Y PREGUNTAS FRECUENTES -->
+        <section class="academia-seccion" id="programas">
+            <div class="contenedor">
+                <span class="subtitulo-seccion">FORMACIÓN INTEGRAL</span>
+                <h2 class="titulo-seccion">PROGRAMAS Y <span>PREGUNTAS FRECUENTES</span></h2>
+
+                <div class="programas-cuadricula" id="academiaProgramas"></div>
+                <div class="info-extra-cuadricula" id="academiaInfoExtra"></div>
+                <div class="faq-lista" id="academiaFaq"></div>
+            </div>
+        </section>
+
+        <!-- H. UBICACIÓN Y CÓMO LLEGAR -->
+        <section class="academia-seccion academia-seccion-gris" id="ubicacion">
+            <div class="contenedor">
+                <span class="subtitulo-seccion">CÓMO LLEGAR</span>
+                <h2 class="titulo-seccion">UBICACIÓN DE LA <span>ACADEMIA</span></h2>
+
+                <div class="ubicacion-cuadricula">
+                    <div class="ubicacion-tarjeta">
+                        <h3>Datos de Ubicación (Demostrativos)</h3>
+                        <ul class="ubicacion-dato-lista">
+                            <li><i class="fas fa-city" aria-hidden="true"></i> <span id="academiaCiudadBarrio"></span></li>
+                            <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> <span id="academiaDireccion"></span></li>
+                            <li><i class="fas fa-compass" aria-hidden="true"></i> <span id="academiaReferencia"></span></li>
+                        </ul>
+                        <div class="ubicacion-acciones">
+                            <button type="button" class="boton boton-academia" id="btnCopiarDireccion">
+                                <i class="far fa-copy" aria-hidden="true"></i> Copiar dirección
+                            </button>
+                            <a href="#" class="boton boton-contorno-oscuro" id="btnAbrirMaps">
+                                <i class="fas fa-map-marked-alt" aria-hidden="true"></i> Abrir en Google Maps
+                            </a>
+                            <a href="#" class="boton boton-contorno-oscuro" id="btnIndicaciones">
+                                <i class="fas fa-route" aria-hidden="true"></i> Cómo llegar
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mapa-academia-marco">
+                        <iframe id="academiaMapaIframe" title="Mapa de ubicación de la academia" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- I. CONTACTO Y CLASES DE PRUEBA -->
+        <section class="academia-seccion" id="contacto">
+            <div class="contenedor">
+                <div class="contacto-tarjeta">
+                    <span class="subtitulo-seccion">ATENCIÓN DIRECTA</span>
+                    <h2 class="titulo-seccion">CONTACTO Y <span>CLASE DE PRUEBA</span></h2>
+                    <p class="presentacion-texto">
+                        Comunícate con nuestra academia o solicita tu inscripción oficial en la Liga MMA Boyacá.
+                    </p>
+                    <div class="academia-banner-botones">
+                        <a href="../inscripciones.html" class="boton boton-academia">
+                            Ir a inscripciones <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="../html/sedes.html" class="boton boton-contorno-oscuro">
+                            Regresar a todas las academias
+                        </a>
+                    </div>
+                    <div class="contacto-canales" id="academiaContactoCanales"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- NOTIFICACIÓN FLOTANTE AL COPIAR DIRECCIÓN -->
+    <div class="toast-academia" id="toastAcademia" role="status" aria-live="polite">
+        <i class="fas fa-check-circle" aria-hidden="true"></i>
+        <span id="toastAcademiaTexto">Dirección copiada</span>
+    </div>
+
+    <!-- PIE DE PÁGINA COMPARTIDO CON LA LIGA MMA BOYACÁ -->
+    <footer class="pie-pagina" id="piePagina">
+        <div class="barra-colombia" aria-hidden="true">
+            <div class="franja-amarilla"></div>
+            <div class="franja-azul"></div>
+            <div class="franja-roja"></div>
+        </div>
+
+        <div class="contenedor">
+            <div class="pie-contenido">
+                <div class="pie-marca">
+                    <a href="../index.html" class="pie-logo">
+                        <div class="pie-logo-icono">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <span class="pie-logo-texto">LIGA MMA BOYACÁ</span>
+                    </a>
+                    <p class="pie-descripcion">
+                        Liga de Artes Marciales Mixtas de Boyacá. Fuerza, disciplina y respeto dentro y fuera del octágono.
+                    </p>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>LA LIGA</h4>
+                    <ul>
+                        <li><a href="../html/nosotros.html">Nosotros</a></li>
+                        <li><a href="../html/sedes.html">Academias</a></li>
+                        <li><a href="../inscripciones.html">Inscripciones</a></li>
+                    </ul>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>ACADEMIAS</h4>
+                    <ul>
+                        <li><a href="mamba-fight.html">Mamba Fight · Sogamoso</a></li>
+                        <li><a href="iq-combat.html">IQ Combat · Duitama</a></li>
+                        <li><a href="planet.html">Planet · Tunja</a></li>
+                    </ul>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>CONTACTO</h4>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Cra. 10 #20-45, Tunja, Boyacá</span>
+                    </div>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+57 310 456 7890</span>
+                    </div>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>contacto@ligammaboyaca.co</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pie-inferior">
+                <p>&copy; 2026 Liga de Artes Marciales Mixtas de Boyacá. Todos los derechos reservados.</p>
+                <p>
+                    <a href="../html/terminos-privacidad.html#terminos">Términos y condiciones</a> · <a href="../html/terminos-privacidad.html#privacidad">Política de privacidad</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <button type="button" class="boton-subir" id="botonSubir" aria-label="Volver arriba">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="../js/global.js"></script>
+    <script src="../js/datos-academias.js"></script>
+    <script src="../js/academia.js"></script>
+    <script src="../js/accesibilidad.js"></script>
+</body>
+
+</html>

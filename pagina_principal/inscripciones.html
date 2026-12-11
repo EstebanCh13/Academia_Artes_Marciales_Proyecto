@@ -1,0 +1,641 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripciones | Liga MMA Boyacá - Colombia</title>
+    <meta name="description"
+        content="Formulario oficial de inscripción y consulta de estado de solicitud para entrenar en la Liga de Artes Marciales Mixtas de Boyacá.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/inscripciones.css">
+    <link rel="stylesheet" href="css/accesibilidad.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO PRINCIPAL Y BARRA DE NAVEGACIÓN COMPARTIDA -->
+    <header class="encabezado" id="encabezado">
+        <!-- Barra de navegación que inicia transparente y cambia al hacer scroll -->
+        <nav class="barra-navegacion" aria-label="Navegación principal">
+            <!-- Logotipo de la Liga que lleva al inicio -->
+            <a href="index.html" class="logo-navegacion">
+                <div class="logo-icono">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <div class="logo-texto">
+                    <span class="logo-titulo">LIGA MMA</span>
+                    <span class="logo-subtitulo">BOYACÁ · COLOMBIA</span>
+                </div>
+            </a>
+
+            <!-- Lista de enlaces principales del menú -->
+            <ul class="enlaces-navegacion" id="enlacesNavegacion">
+                <li><a href="index.html" class="enlace-nav">Inicio</a></li>
+                <li><a href="html/nosotros.html" class="enlace-nav">Nosotros</a></li>
+                <li><a href="html/sedes.html" class="enlace-nav">Academias</a></li>
+                <li><a href="html/deportistas.html" class="enlace-nav">Deportistas</a></li>
+                <li><a href="html/eventos.html" class="enlace-nav">Eventos</a></li>
+                <li><a href="html/novedades.html" class="enlace-nav">Novedades</a></li>
+                <li><a href="inscripciones.html" class="enlace-nav activo" aria-current="page">Inscripciones</a></li>
+
+            </ul>
+
+            <!-- Botón único de inicio de sesión y botón hamburguesa para móviles -->
+            <div class="acciones-navegacion">
+                <a href="html/iniciar-sesion.html" class="boton-iniciar-sesion">
+                    <i class="fas fa-user"></i> Iniciar Sesión
+                </a>
+                <button type="button" class="boton-menu-movil" id="botonMenuMovil"
+                    aria-label="Abrir menú de navegación">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Barra tricolor de la bandera de Colombia debajo del menú -->
+        <div class="barra-colombia" aria-hidden="true">
+            <div class="franja-amarilla"></div>
+            <div class="franja-azul"></div>
+            <div class="franja-roja"></div>
+        </div>
+    </header>
+
+    <!-- MENÚ DESPLEGABLE PARA PANTALLAS DE CELULAR -->
+    <div class="menu-movil" id="menuMovil" aria-label="Menú móvil">
+        <a href="index.html">Inicio</a>
+        <a href="html/nosotros.html">Nosotros</a>
+        <a href="html/sedes.html">Academias</a>
+        <a href="html/deportistas.html">Deportistas</a>
+        <a href="html/eventos.html">Eventos</a>
+        <a href="html/novedades.html">Novedades</a>
+        <a href="inscripciones.html" aria-current="page">Inscripciones</a>
+
+        <a href="html/iniciar-sesion.html" class="boton-login-movil">
+            <i class="fas fa-user"></i> Iniciar Sesión
+        </a>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL DEL APARTADO DE INSCRIPCIONES -->
+    <main>
+
+        <!-- BANNER SUPERIOR DE LA PÁGINA INSCRIPCIONES -->
+        <section class="banner-interno">
+            <div class="banner-superposicion" aria-hidden="true"></div>
+            <div class="contenedor banner-contenido">
+                <!-- Ruta de navegación para ubicar al visitante -->
+                <nav class="miga-pan" aria-label="Ruta de navegación">
+                    <a href="index.html">INICIO</a>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    <span>INSCRIPCIONES</span>
+                </nav>
+
+                <!-- Pequeña barra tricolor de la bandera de Colombia -->
+                <div class="insignia-colores" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <h1 class="banner-titulo">INSCRIPCIONES</h1>
+                <p class="banner-subtitulo">
+                    Da el primer paso para entrenar con la Liga de MMA de Boyacá.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN PRINCIPAL EN DOS COLUMNAS: FORMULARIO Y CONSULTA LATERAL -->
+        <section class="inscripciones-seccion" aria-labelledby="tituloFormularioInscripcion">
+            <div class="contenedor">
+                <h2 id="tituloFormularioInscripcion" class="solo-lectura">Formulario oficial de inscripción y consulta</h2>
+
+                <div class="inscripciones-cuadricula">
+
+                    <!-- COLUMNA IZQUIERDA: FORMULARIO EN 4 PASOS -->
+                    <div class="inscripciones-principal">
+
+                        <!-- Mensaje de confirmación cuando la solicitud se radica con éxito -->
+                        <div class="tarjeta-confirmacion-envio" id="cajaConfirmacionEnvio" hidden aria-live="polite">
+                            <div class="confirmacion-icono">
+                                <i class="fas fa-circle-check" aria-hidden="true"></i>
+                            </div>
+                            <h2 class="confirmacion-titulo">¡SOLICITUD REGISTRADA CON ÉXITO!</h2>
+                            <p class="confirmacion-texto" id="textoConfirmacionEnvio"></p>
+
+                            <div class="confirmacion-resumen" id="resumenConfirmacionEnvio"></div>
+
+                            <div class="confirmacion-acciones">
+                                <button type="button" class="boton boton-primario" id="botonConsultarRecienEnviada">
+                                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i> Ver estado en consulta
+                                </button>
+                                <button type="button" class="boton boton-contorno" id="botonNuevaInscripcion">
+                                    Registrar otro aspirante
+                                </button>
+                            </div>
+                        </div>
+
+                        <form class="formulario-inscripcion" id="formularioInscripcion" novalidate>
+
+                            <!-- PASO 1: DATOS PERSONALES -->
+                            <section class="tarjeta-paso" aria-labelledby="tituloPaso1">
+                                <div class="paso-cabecera">
+                                    <span class="paso-numero">1</span>
+                                    <h3 class="paso-titulo" id="tituloPaso1">DATOS PERSONALES</h3>
+                                </div>
+
+                                <div class="campos-cuadricula">
+                                    <div class="campo-grupo">
+                                        <label for="nombres">Nombres <span class="asterisco">*</span></label>
+                                        <input type="text" id="nombres" name="nombres" placeholder="Ej. Juan Camilo"
+                                            autocomplete="given-name" required>
+                                        <span class="mensaje-error" id="error-nombres"></span>
+                                    </div>
+
+                                    <div class="campo-grupo">
+                                        <label for="apellidos">Apellidos <span class="asterisco">*</span></label>
+                                        <input type="text" id="apellidos" name="apellidos" placeholder="Ej. Pérez Rojas"
+                                            autocomplete="family-name" required>
+                                        <span class="mensaje-error" id="error-apellidos"></span>
+                                    </div>
+
+                                    <div class="campo-grupo">
+                                        <label for="tipoDocumento">Tipo de documento <span class="asterisco">*</span></label>
+                                        <select id="tipoDocumento" name="tipoDocumento" required>
+                                            <option value="">Selecciona...</option>
+                                            <option value="CC">Cédula de Ciudadanía</option>
+                                            <option value="TI">Tarjeta de Identidad</option>
+                                            <option value="RC">Registro Civil</option>
+                                            <option value="CE">Cédula de Extranjería</option>
+                                            <option value="PA">Pasaporte</option>
+                                        </select>
+                                        <span class="mensaje-error" id="error-tipoDocumento"></span>
+                                    </div>
+
+                                    <div class="campo-grupo">
+                                        <label for="numeroDocumento">Número de documento <span class="asterisco">*</span></label>
+                                        <input type="text" id="numeroDocumento" name="numeroDocumento"
+                                            placeholder="1.049.XXX.XXX" inputmode="numeric" required>
+                                        <span class="mensaje-error" id="error-numeroDocumento"></span>
+                                    </div>
+
+                                    <div class="campo-grupo">
+                                        <label for="fechaNacimiento">Fecha de nacimiento <span class="asterisco">*</span></label>
+                                        <input type="date" id="fechaNacimiento" name="fechaNacimiento" required>
+                                        <span class="mensaje-error" id="error-fechaNacimiento"></span>
+                                    </div>
+
+                                    <div class="campo-grupo">
+                                        <label for="telefono">Teléfono <span class="asterisco">*</span></label>
+                                        <input type="tel" id="telefono" name="telefono" placeholder="310 000 0000"
+                                            inputmode="tel" autocomplete="tel" required>
+                                        <span class="mensaje-error" id="error-telefono"></span>
+                                    </div>
+
+                                    <div class="campo-grupo campo-completo">
+                                        <label for="correo">Correo electrónico <span class="asterisco">*</span></label>
+                                        <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com"
+                                            autocomplete="email" required>
+                                        <span class="mensaje-error" id="error-correo"></span>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- PASO 2: TIPO DE ASPIRANTE Y DATOS DEL ACUDIENTE -->
+                            <section class="tarjeta-paso" aria-labelledby="tituloPaso2">
+                                <div class="paso-cabecera">
+                                    <span class="paso-numero">2</span>
+                                    <h3 class="paso-titulo" id="tituloPaso2">TIPO DE ASPIRANTE</h3>
+                                </div>
+
+                                <div class="aspirante-opciones" role="radiogroup" aria-labelledby="tituloPaso2">
+                                    <label class="tarjeta-opcion activa" id="opcionAdulto">
+                                        <input type="radio" name="tipoAspirante" value="adulto" checked>
+                                        <span class="opcion-icono"><i class="fas fa-user" aria-hidden="true"></i></span>
+                                        <span class="opcion-texto">
+                                            <strong>Adulto</strong>
+                                            <small>Mayor de 18 años</small>
+                                        </span>
+                                    </label>
+
+                                    <label class="tarjeta-opcion" id="opcionMenor">
+                                        <input type="radio" name="tipoAspirante" value="menor">
+                                        <span class="opcion-icono"><i class="fas fa-child-reaching" aria-hidden="true"></i></span>
+                                        <span class="opcion-texto">
+                                            <strong>Menor de edad</strong>
+                                            <small>Requiere acudiente</small>
+                                        </span>
+                                    </label>
+                                </div>
+
+                                <!-- Bloque condicional que se activa automáticamente para menores de edad -->
+                                <div class="bloque-acudiente" id="bloqueAcudiente" hidden>
+                                    <div class="acudiente-subcabecera">
+                                        <i class="fas fa-user-shield" aria-hidden="true"></i>
+                                        <span>DATOS DEL ACUDIENTE <small>(solo menores)</small></span>
+                                    </div>
+
+                                    <div class="campos-cuadricula">
+                                        <div class="campo-grupo">
+                                            <label for="nombreAcudiente">Nombre del acudiente <span class="asterisco">*</span></label>
+                                            <input type="text" id="nombreAcudiente" name="nombreAcudiente"
+                                                placeholder="Nombre completo">
+                                            <span class="mensaje-error" id="error-nombreAcudiente"></span>
+                                        </div>
+
+                                        <div class="campo-grupo">
+                                            <label for="documentoAcudiente">Documento del acudiente <span class="asterisco">*</span></label>
+                                            <input type="text" id="documentoAcudiente" name="documentoAcudiente"
+                                                placeholder="Número" inputmode="numeric">
+                                            <span class="mensaje-error" id="error-documentoAcudiente"></span>
+                                        </div>
+
+                                        <div class="campo-grupo">
+                                            <label for="parentescoAcudiente">Parentesco <span class="asterisco">*</span></label>
+                                            <input type="text" id="parentescoAcudiente" name="parentescoAcudiente"
+                                                placeholder="Madre, padre, tutor...">
+                                            <span class="mensaje-error" id="error-parentescoAcudiente"></span>
+                                        </div>
+
+                                        <div class="campo-grupo">
+                                            <label for="telefonoAcudiente">Teléfono del acudiente <span class="asterisco">*</span></label>
+                                            <input type="tel" id="telefonoAcudiente" name="telefonoAcudiente"
+                                                placeholder="310 000 0000" inputmode="tel">
+                                            <span class="mensaje-error" id="error-telefonoAcudiente"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- PASO 3: SEDE DE ENTRENAMIENTO -->
+                            <section class="tarjeta-paso" aria-labelledby="tituloPaso3">
+                                <div class="paso-cabecera">
+                                    <span class="paso-numero">3</span>
+                                    <h3 class="paso-titulo" id="tituloPaso3">SEDE DE ENTRENAMIENTO</h3>
+                                </div>
+
+                                <div class="sedes-opciones" id="opcionesSede" role="radiogroup"
+                                    aria-labelledby="tituloPaso3">
+                                    <label class="tarjeta-opcion activa">
+                                        <input type="radio" name="sede" value="Sede Tunja" checked>
+                                        <span class="opcion-icono verde"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span>
+                                        <span class="opcion-texto">
+                                            <strong>Sede Tunja</strong>
+                                            <small>Lun a Sáb · 5–9 pm</small>
+                                        </span>
+                                    </label>
+
+                                    <label class="tarjeta-opcion">
+                                        <input type="radio" name="sede" value="Sede Duitama">
+                                        <span class="opcion-icono verde"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span>
+                                        <span class="opcion-texto">
+                                            <strong>Sede Duitama</strong>
+                                            <small>Lun a Vie · 6–9 pm</small>
+                                        </span>
+                                    </label>
+
+                                    <label class="tarjeta-opcion">
+                                        <input type="radio" name="sede" value="Sede Sogamoso">
+                                        <span class="opcion-icono verde"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span>
+                                        <span class="opcion-texto">
+                                            <strong>Sede Sogamoso</strong>
+                                            <small>Mar a Sáb · 4–8 pm</small>
+                                        </span>
+                                    </label>
+
+                                    <label class="tarjeta-opcion">
+                                        <input type="radio" name="sede" value="Sede Chiquinquirá">
+                                        <span class="opcion-icono verde"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span>
+                                        <span class="opcion-texto">
+                                            <strong>Sede Chiquinquirá</strong>
+                                            <small>Lun, Mié y Sáb</small>
+                                        </span>
+                                    </label>
+                                </div>
+                            </section>
+
+                            <!-- PASO 4: DOCUMENTACIÓN REQUERIDA (CON VALIDACIÓN SEGURA Y PREVISUALIZACIÓN) -->
+                            <section class="tarjeta-paso" aria-labelledby="tituloPaso4">
+                                <div class="paso-cabecera">
+                                    <span class="paso-numero">4</span>
+                                    <h3 class="paso-titulo" id="tituloPaso4">DOCUMENTACIÓN REQUERIDA</h3>
+                                </div>
+
+                                <div class="documentos-cuadricula" id="cuadriculaDocumentos">
+
+                                    <!-- Documento 1: Documento de identidad -->
+                                    <div class="zona-carga" data-doc-key="identidad">
+                                        <input type="file" id="archivoIdentidad" class="input-archivo-oculto"
+                                            accept=".pdf,.jpg,.jpeg,application/pdf,image/jpeg" required>
+                                        <label for="archivoIdentidad" class="zona-carga-label">
+                                            <span class="carga-icono"><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i></span>
+                                            <strong class="carga-titulo">Documento de identidad <span class="asterisco">*</span></strong>
+                                            <small class="carga-subtitulo">PDF o JPG · máx. 5 MB</small>
+                                        </label>
+                                        <div class="carga-archivo-estado" hidden></div>
+                                        <span class="mensaje-error" id="error-archivoIdentidad"></span>
+                                    </div>
+
+                                    <!-- Documento 2: Certificado médico -->
+                                    <div class="zona-carga" data-doc-key="medico">
+                                        <input type="file" id="archivoMedico" class="input-archivo-oculto"
+                                            accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required>
+                                        <label for="archivoMedico" class="zona-carga-label">
+                                            <span class="carga-icono"><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i></span>
+                                            <strong class="carga-titulo">Certificado médico <span class="asterisco">*</span></strong>
+                                            <small class="carga-subtitulo">Apto para deporte de contacto · máx. 5 MB</small>
+                                        </label>
+                                        <div class="carga-archivo-estado" hidden></div>
+                                        <span class="mensaje-error" id="error-archivoMedico"></span>
+                                    </div>
+
+                                    <!-- Documento 3: Afiliación a salud (EPS) -->
+                                    <div class="zona-carga" data-doc-key="eps">
+                                        <input type="file" id="archivoEps" class="input-archivo-oculto"
+                                            accept=".pdf,application/pdf" required>
+                                        <label for="archivoEps" class="zona-carga-label">
+                                            <span class="carga-icono"><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i></span>
+                                            <strong class="carga-titulo">Afiliación a salud (EPS) <span class="asterisco">*</span></strong>
+                                            <small class="carga-subtitulo">PDF · máx. 5 MB</small>
+                                        </label>
+                                        <div class="carga-archivo-estado" hidden></div>
+                                        <span class="mensaje-error" id="error-archivoEps"></span>
+                                    </div>
+
+                                    <!-- Documento 4: Fotografía tipo carné -->
+                                    <div class="zona-carga" data-doc-key="foto">
+                                        <input type="file" id="archivoFoto" class="input-archivo-oculto"
+                                            accept=".jpg,.jpeg,.png,image/jpeg,image/png" required>
+                                        <label for="archivoFoto" class="zona-carga-label">
+                                            <span class="carga-icono"><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i></span>
+                                            <strong class="carga-titulo">Fotografía tipo carné <span class="asterisco">*</span></strong>
+                                            <small class="carga-subtitulo">JPG o PNG · fondo claro · máx. 5 MB</small>
+                                        </label>
+                                        <div class="carga-archivo-estado" hidden></div>
+                                        <span class="mensaje-error" id="error-archivoFoto"></span>
+                                    </div>
+
+                                </div>
+                            </section>
+
+                            <!-- TÉRMINOS Y ENVÍO FINAL DE SOLICITUD -->
+                            <section class="tarjeta-paso tarjeta-envio" aria-label="Confirmación y envío">
+                                <label class="aceptacion-terminos" for="aceptaTerminos">
+                                    <input type="checkbox" id="aceptaTerminos" name="aceptaTerminos" required>
+                                    <span>
+                                        Acepto los
+                                        <a href="html/terminos-privacidad.html#terminos" class="enlace-terminos-inline" target="_blank" rel="noopener noreferrer">
+                                            términos y condiciones
+                                        </a>
+                                        y la
+                                        <a href="html/terminos-privacidad.html#privacidad" class="enlace-terminos-inline" target="_blank" rel="noopener noreferrer">
+                                            política de tratamiento de datos
+                                        </a>
+                                        de la Liga.
+                                    </span>
+                                </label>
+                                <span class="mensaje-error" id="error-aceptaTerminos"></span>
+
+                                <!-- Resumen desplegable de términos para no dejar enlaces rotos -->
+                                <div class="detalle-terminos-caja" id="cajaTerminos" hidden>
+                                    <p>
+                                        Al enviar esta solicitud autorizas a la Liga de Artes Marciales Mixtas de Boyacá
+                                        a validar tus documentos deportivos, médicos y de identidad únicamente para fines
+                                        de afiliación, control reglamentario y seguro deportivo institucional.
+                                    </p>
+                                </div>
+
+                                <div class="envio-acciones">
+                                    <button type="submit" class="boton boton-primario boton-enviar-solicitud"
+                                        id="botonEnviarSolicitud">
+                                        ENVIAR SOLICITUD <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                                    </button>
+                                    <span class="aviso-campos-obligatorios">Los campos marcados con * son obligatorios.</span>
+                                </div>
+                            </section>
+
+                        </form>
+                    </div>
+
+                    <!-- COLUMNA DERECHA: CONSULTA DE ESTADO Y PASOS DEL PROCESO -->
+                    <aside class="inscripciones-lateral" aria-label="Consulta de solicitud y proceso">
+
+                        <!-- Tarjeta oscura para consultar el estado de una solicitud por documento -->
+                        <div class="tarjeta-consulta">
+                            <div class="insignia-colores" aria-hidden="true">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <h2>CONSULTA TU SOLICITUD</h2>
+                            <p class="consulta-descripcion">Ingresa tu número de documento.</p>
+
+                            <form class="formulario-consulta" id="formularioConsulta" novalidate>
+                                <label for="documentoConsulta" class="solo-lectura">Número de documento a consultar</label>
+                                <input type="text" id="documentoConsulta" name="documentoConsulta"
+                                    placeholder="Número de documento" inputmode="numeric">
+                                <button type="submit" class="boton-consultar-estado" id="botonConsultarEstado">
+                                    CONSULTAR ESTADO
+                                </button>
+                            </form>
+
+                            <!-- Resultado dinámico con los estados preparados para panel administrador -->
+                            <div class="resultado-consulta" id="resultadoConsulta" hidden aria-live="polite"></div>
+
+                            <!-- Accesos rápidos de demostración para visualizar los estados de revisión -->
+                            <div class="consulta-ejemplos">
+                                <span class="ejemplos-titulo">Documentos de prueba (vista estados):</span>
+                                <div class="ejemplos-botones" id="botonesPruebaEstados">
+                                    <button type="button" class="chip-ejemplo" data-doc-prueba="1020304050">Aprobada</button>
+                                    <button type="button" class="chip-ejemplo" data-doc-prueba="5040302010">En revisión</button>
+                                    <button type="button" class="chip-ejemplo" data-doc-prueba="1010101010">Por corregir</button>
+                                    <button type="button" class="chip-ejemplo" data-doc-prueba="0101010101">Rechazada</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta clara de pasos del proceso -->
+                        <div class="tarjeta-proceso">
+                            <h2>PROCESO</h2>
+                            <ol class="proceso-lista">
+                                <li>
+                                    <span class="proceso-numero">1</span>
+                                    <span>Completa el formulario y adjunta documentos.</span>
+                                </li>
+                                <li>
+                                    <span class="proceso-numero">2</span>
+                                    <span>La Liga revisa tu solicitud.</span>
+                                </li>
+                                <li>
+                                    <span class="proceso-numero">3</span>
+                                    <span>Recibes la aprobación y tu matrícula.</span>
+                                </li>
+                            </ol>
+                        </div>
+
+                    </aside>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA COMPARTIDO CON PATROCINADORES OFICIALES -->
+    <footer class="pie-pagina" id="piePagina">
+        <!-- Barra tricolor de la bandera de Colombia en la parte superior del pie -->
+        <div class="barra-colombia" aria-hidden="true">
+            <div class="franja-amarilla"></div>
+            <div class="franja-azul"></div>
+            <div class="franja-roja"></div>
+        </div>
+
+        <div class="contenedor">
+            <div class="pie-contenido">
+                <div class="pie-marca">
+                    <a href="index.html" class="pie-logo">
+                        <div class="pie-logo-icono">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <span class="pie-logo-texto">LIGA MMA BOYACÁ</span>
+                    </a>
+                    <p class="pie-descripcion">
+                        Liga de Artes Marciales Mixtas de Boyacá. Fuerza, disciplina y respeto dentro y fuera del
+                        octágono.
+                    </p>
+                    <div class="pie-redes">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/573104567890" target="_blank" rel="noopener noreferrer"
+                            aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>LA LIGA</h4>
+                    <ul>
+                        <li><a href="html/nosotros.html">Nosotros</a></li>
+                        <li><a href="html/sedes.html">Academias</a></li>
+
+                        <li><a href="inscripciones.html">Inscripciones</a></li>
+                    </ul>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>COMPETENCIA</h4>
+                    <ul>
+                        <li><a href="html/eventos.html">Eventos</a></li>
+                        <li><a href="html/eventos.html#torneos">Torneos</a></li>
+                        <li><a href="html/deportistas.html">Deportistas destacados</a></li>
+                        <li><a href="html/novedades.html">Novedades</a></li>
+                    </ul>
+                </div>
+
+                <div class="pie-columna">
+                    <h4>CONTACTO</h4>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Cra. 10 #20-45, Tunja, Boyacá</span>
+                    </div>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+57 310 456 7890</span>
+                    </div>
+                    <div class="pie-contacto-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>contacto@ligammaboyaca.co</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pie-patrocinadores">
+                <h4 class="patrocinadores-titulo">PATROCINADORES OFICIALES</h4>
+                <div class="patrocinadores-lista">
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 1</div>
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 2</div>
+                    <div class="patrocinador-espacio">LOGO PATROCINADOR 3</div>
+                </div>
+            </div>
+
+            <div class="pie-inferior">
+                <p>&copy; 2026 Liga de Artes Marciales Mixtas de Boyacá. Todos los derechos reservados.</p>
+                <p>
+                    <a href="html/terminos-privacidad.html#terminos">Términos y condiciones</a> · <a href="html/terminos-privacidad.html#privacidad">Política de privacidad</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- VENTANA MODAL DE INICIO DE SESIÓN Y RECUPERACIÓN -->
+    <div class="modal-superposicion" id="modalLogin" role="dialog" aria-modal="true" aria-labelledby="tituloModalLogin">
+        <div class="modal-tarjeta">
+            <button type="button" class="modal-cerrar" id="cerrarModal" aria-label="Cerrar ventana">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="modal-logo">
+                <div class="modal-logo-icono">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <span class="modal-logo-texto">LIGA MMA BOYACÁ</span>
+            </div>
+
+            <div class="modal-vista activa" id="vistaLogin">
+                <h2 class="modal-titulo" id="tituloModalLogin">Iniciar Sesión</h2>
+                <form class="modal-formulario" id="formularioLogin" novalidate>
+                    <div class="grupo-formulario">
+                        <label for="correoLogin">Correo electrónico</label>
+                        <input type="email" id="correoLogin" name="correoLogin" placeholder="usuario@ligammaboyaca.co"
+                            required>
+                    </div>
+                    <div class="grupo-formulario">
+                        <label for="claveLogin">Contraseña</label>
+                        <input type="password" id="claveLogin" name="claveLogin" placeholder="Tu contraseña" required>
+                    </div>
+                    <button type="submit" class="boton-enviar-formulario">Iniciar Sesión</button>
+                </form>
+                <div class="modal-enlace-pie">
+                    <a href="#" id="mostrarRecuperar">¿Olvidaste tu contraseña?</a>
+                </div>
+            </div>
+
+            <div class="modal-vista" id="vistaRecuperar">
+                <h2 class="modal-titulo">Recuperar Contraseña</h2>
+                <form class="modal-formulario" id="formularioRecuperar" novalidate>
+                    <div class="grupo-formulario">
+                        <label for="correoRecuperar">Correo electrónico registrado</label>
+                        <input type="email" id="correoRecuperar" name="correoRecuperar"
+                            placeholder="usuario@ligammaboyaca.co" required>
+                    </div>
+                    <button type="submit" class="boton-enviar-formulario">Enviar enlace de recuperación</button>
+                </form>
+                <div class="modal-enlace-pie">
+                    <button type="button" class="boton-volver-login" id="mostrarLogin">
+                        <i class="fas fa-arrow-left"></i> Volver a iniciar sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÓN FLOTANTE PARA VOLVER ARRIBA -->
+    <button type="button" class="boton-subir" id="botonSubir" aria-label="Volver arriba">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts globales y módulo automatizado de Inscripciones -->
+    <script src="js/global.js"></script>
+    <script src="js/inscripciones.js"></script>
+    <script src="js/accesibilidad.js"></script>
+</body>
+
+</html>

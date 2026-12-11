@@ -1,0 +1,628 @@
+/* Banner oscuro superior de la página legal con degradado institucional */
+.banner-interno {
+    position: relative;
+    padding: 135px 0 64px;
+    background: radial-gradient(circle at 82% 55%, rgba(46, 125, 50, 0.34) 0%, transparent 55%), linear-gradient(120deg, #0b110e 0%, #132119 55%, #0c1410 100%);
+    overflow: hidden;
+}
+
+/* Capa sutil para suavizar el contraste del banner superior */
+.banner-superposicion {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(8, 12, 10, 0.86) 0%, rgba(8, 12, 10, 0.38) 100%);
+    pointer-events: none;
+}
+
+/* Contenedor de texto del banner por encima del fondo */
+.banner-contenido {
+    position: relative;
+    z-index: 2;
+}
+
+/* Ruta de navegación superior (Inicio > Términos y Privacidad) */
+.miga-pan {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.58);
+    margin-bottom: 14px;
+}
+
+/* Enlace de regreso al inicio en la ruta de navegación */
+.miga-pan a {
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+/* Color amarillo al pasar el cursor sobre el enlace de la ruta */
+.miga-pan a:hover {
+    color: #FCD116;
+}
+
+/* Icono separador pequeño en la ruta de navegación */
+.miga-pan i {
+    font-size: 0.55rem;
+}
+
+/* Tres líneas pequeñas con los colores de la bandera de Colombia */
+.insignia-colores {
+    display: flex;
+    gap: 4px;
+}
+
+/* Tamaño de cada franja de color de la insignia */
+.insignia-colores span {
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+}
+
+/* Franja amarilla de la insignia */
+.insignia-colores span:nth-child(1) {
+    background: #FCD116;
+}
+
+/* Franja azul de la insignia */
+.insignia-colores span:nth-child(2) {
+    background: #003893;
+}
+
+/* Franja roja de la insignia */
+.insignia-colores span:nth-child(3) {
+    background: #CE1126;
+}
+
+/* Título principal grande del banner legal */
+.banner-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 1;
+    margin: 12px 0 14px;
+}
+
+/* Palabra resaltada en verde dentro del título del banner */
+.banner-titulo span {
+    color: #4caf50;
+}
+
+/* Subtítulo descriptivo debajo del título del banner */
+.banner-subtitulo {
+    font-size: 0.98rem;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 660px;
+    margin-bottom: 22px;
+}
+
+/* Fila de etiquetas informativas sobre vigencia y norma aplicable */
+.banner-metadatos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Cada etiqueta informativa dentro del banner */
+.metadato-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 30px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* Icono amarillo dentro de cada etiqueta informativa */
+.metadato-etiqueta i {
+    color: #FCD116;
+}
+
+/* Franja horizontal de pestañas, buscador e impresión */
+.legal-controles-seccion {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 18px 0;
+    position: sticky;
+    top: 74px;
+    z-index: 90;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+}
+
+/* Disposición flexible entre pestañas a la izquierda y herramientas a la derecha */
+.legal-controles-contenedor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Contenedor de botones de pestaña */
+.legal-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Botón individual de pestaña (Términos o Privacidad) */
+.legal-tab-boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #4a5568;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Resalta la pestaña al pasar el cursor */
+.legal-tab-boton:hover {
+    border-color: #2E7D32;
+    color: #2E7D32;
+}
+
+/* Estilo de la pestaña activa actualmente */
+.legal-tab-boton.activo {
+    background: #2E7D32;
+    border-color: #2E7D32;
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(46, 125, 50, 0.25);
+}
+
+/* Agrupación del buscador y del botón de imprimir */
+.legal-herramientas {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Caja del buscador rápido de cláusulas */
+.legal-buscador {
+    position: relative;
+    min-width: 270px;
+}
+
+/* Icono de lupa dentro del buscador */
+.legal-buscador i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+/* Campo de texto para filtrar las cláusulas */
+.legal-buscador input {
+    width: 100%;
+    padding: 10px 14px 10px 38px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.84rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #161b22;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+/* Borde verde al escribir dentro del buscador */
+.legal-buscador input:focus {
+    border-color: #2E7D32;
+    background: #ffffff;
+}
+
+/* Botón discreto para imprimir o guardar el documento en PDF */
+.boton-imprimir-legal {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: #f1f5f9;
+    color: #161b22;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Cambio de color al pasar el cursor por el botón de imprimir */
+.boton-imprimir-legal:hover {
+    background: #161b22;
+    color: #ffffff;
+    border-color: #161b22;
+}
+
+/* Sección principal con el contenido legal */
+.legal-cuerpo-seccion {
+    padding: 56px 0 96px;
+    background: #f8fafc;
+}
+
+/* Cuadrícula superior de 3 tarjetas de resumen clave */
+.legal-resumen-cuadricula {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 44px;
+}
+
+/* Cada tarjeta de resumen clave */
+.resumen-tarjeta {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #2E7D32;
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+/* Cabecera con icono y título de la tarjeta de resumen */
+.resumen-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+/* Icono verde en la tarjeta de resumen */
+.resumen-cabecera i {
+    color: #2E7D32;
+    font-size: 1rem;
+}
+
+/* Título de la tarjeta de resumen */
+.resumen-cabecera h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #161b22;
+}
+
+/* Texto explicativo de la tarjeta de resumen */
+.resumen-tarjeta p {
+    font-size: 0.84rem;
+    color: #555f6d;
+    line-height: 1.55;
+}
+
+/* Disposición en dos columnas: índice izquierdo y cláusulas derechas */
+.legal-cuadricula {
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    gap: 36px;
+    align-items: start;
+}
+
+/* Tarjeta lateral del índice que acompaña el desplazamiento del usuario */
+.legal-indice-tarjeta {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px;
+    position: sticky;
+    top: 158px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.04);
+}
+
+/* Cabecera del índice lateral */
+.legal-indice-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* Icono verde del índice lateral */
+.legal-indice-cabecera i {
+    color: #2E7D32;
+}
+
+/* Título del índice lateral */
+.legal-indice-cabecera h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #161b22;
+}
+
+/* Lista vertical de enlaces del índice */
+.legal-indice-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Cada enlace del índice lateral */
+.legal-indice-enlace {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #4a5568;
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+
+/* Resaltado al pasar el cursor o cuando la cláusula está visible */
+.legal-indice-enlace:hover,
+.legal-indice-enlace.activo {
+    background: rgba(46, 125, 50, 0.08);
+    color: #145328;
+    border-left-color: #2E7D32;
+}
+
+/* Bloque inferior del índice para consultas de datos personales */
+.legal-indice-contacto {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Texto de ayuda sobre dudas legales */
+.legal-indice-contacto span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+/* Enlace de correo en el índice lateral */
+.legal-indice-contacto a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #2E7D32;
+    text-decoration: none;
+}
+
+/* Encabezado descriptivo del documento activo */
+.legal-documento-encabezado {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #2E7D32;
+    border-radius: 12px;
+    padding: 26px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+/* Título del documento activo */
+.legal-documento-encabezado h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #161b22;
+    margin-bottom: 8px;
+}
+
+/* Descripción introductoria del documento activo */
+.legal-documento-encabezado p {
+    font-size: 0.92rem;
+    color: #4a5568;
+    line-height: 1.7;
+}
+
+/* Lista vertical de cláusulas o artículos legales */
+.legal-articulos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Tarjeta individual de cada cláusula legal */
+.clausula-tarjeta {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 28px 30px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+    scroll-margin-top: 165px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Resalte sutil cuando el usuario pasa el cursor por una cláusula */
+.clausula-tarjeta:hover {
+    border-color: rgba(46, 125, 50, 0.35);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* Cabecera de cada cláusula con su número y título */
+.clausula-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+/* Insignia numerada verde para identificar cada cláusula */
+.clausula-numero {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 8px;
+    background: #145328;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Título de la cláusula */
+.clausula-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #161b22;
+}
+
+/* Párrafo principal de cada cláusula */
+.clausula-texto {
+    font-size: 0.92rem;
+    color: #4a5568;
+    line-height: 1.75;
+    margin-bottom: 14px;
+}
+
+/* Lista de puntos específicos dentro de una cláusula */
+.clausula-puntos {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Cada viñeta informativa dentro de una cláusula */
+.clausula-puntos li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: #334155;
+    line-height: 1.6;
+}
+
+/* Icono de verificación verde en cada viñeta */
+.clausula-puntos li i {
+    color: #2E7D32;
+    margin-top: 4px;
+    font-size: 0.82rem;
+}
+
+/* Mensaje cuando el buscador no encuentra coincidencias */
+.legal-sin-resultados {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 48px 24px;
+    text-align: center;
+}
+
+/* Icono del estado sin resultados */
+.legal-sin-resultados i {
+    font-size: 2.4rem;
+    color: #94a3b8;
+    margin-bottom: 12px;
+}
+
+/* Título del estado sin resultados */
+.legal-sin-resultados h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    color: #161b22;
+    margin-bottom: 8px;
+}
+
+/* Descripción del estado sin resultados */
+.legal-sin-resultados p {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+/* Clase utilitaria para ocultar bloques dinámicamente */
+.oculto {
+    display: none;
+}
+
+/* Ajustes para impresión directa del documento legal */
+@media print {
+    /* Oculta la barra superior, controles, índice y pie al imprimir */
+    .encabezado,
+    .legal-controles-seccion,
+    .legal-indice-tarjeta,
+    .pie-pagina,
+    .boton-subir {
+        display: none;
+    }
+
+    /* Expande la columna de cláusulas al ancho completo del papel */
+    .legal-cuadricula {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Adaptación para tabletas */
+@media (max-width: 1024px) {
+    /* Pasa el resumen a una sola columna en tabletas */
+    .legal-resumen-cuadricula {
+        grid-template-columns: 1fr;
+    }
+
+    /* Pasa el índice arriba y las cláusulas debajo */
+    .legal-cuadricula {
+        grid-template-columns: 1fr;
+    }
+
+    /* Quita la posición fija del índice lateral en tabletas */
+    .legal-indice-tarjeta {
+        position: static;
+    }
+}
+
+/* Adaptación para celulares */
+@media (max-width: 768px) {
+    /* Reduce el tamaño del título del banner en celulares */
+    .banner-titulo {
+        font-size: 2.6rem;
+    }
+
+    /* Ajusta la barra de controles al ancho móvil */
+    .legal-controles-seccion {
+        position: static;
+    }
+
+    /* Ajusta el ancho del buscador en celulares */
+    .legal-buscador {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Reduce el relleno interno de cada cláusula en celular */
+    .clausula-tarjeta {
+        padding: 22px 20px;
+    }
+}
