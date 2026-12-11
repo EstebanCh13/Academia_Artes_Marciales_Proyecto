@@ -1,0 +1,11 @@
+{
+  "name": "liga-mma-boyaca-panel-maestro",
+  "version": "1.0.0",
+  "description": "Panel Maestro — Liga de MMA de Boyacá",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check server.js && node --check Panel_Maestro/panel.js && node --check Panel_Maestro/mis_alumnos/alumnos.js && node --check Panel_Maestro/mis_grupos/grupos.js && node --check Panel_Maestro/Asistenicias/asistencias.js && node --check Panel_Maestro/Seguimiento/seguimiento.js"
+  }
+}

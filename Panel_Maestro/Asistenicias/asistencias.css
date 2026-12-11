@@ -1,0 +1,238 @@
+/* ==========================================================================
+   ESTILOS ESPECÍFICOS — ASISTENCIAS (#view-asistencias)
+   Requiere ../shared/layout.css
+   ========================================================================== */
+#view-asistencias {
+    gap: 16px;
+}
+
+/* Tarjeta superior de filtros y contador */
+#view-asistencias .attendance-controls-card {
+    background-color: var(--surface);
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-xl);
+    padding: 15px 18px;
+    box-shadow: var(--shadow-card);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(200px, 0.85fr);
+    gap: 14px;
+    align-items: end;
+}
+
+#view-asistencias .control-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+#view-asistencias .control-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--gris-oscuro);
+}
+
+#view-asistencias .select-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#view-asistencias .control-select,
+#view-asistencias .control-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 34px 0 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--outline-variant);
+    background-color: var(--surface);
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--negro-profundo);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+#view-asistencias .control-select {
+    appearance: none;
+    cursor: pointer;
+}
+
+#view-asistencias .control-input {
+    padding-right: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+#view-asistencias .control-select:focus,
+#view-asistencias .control-input:focus {
+    outline: none;
+    border-color: var(--secondary);
+}
+
+#view-asistencias .select-chevron {
+    position: absolute;
+    right: 12px;
+    font-size: 11px;
+    color: var(--outline);
+    pointer-events: none;
+}
+
+#view-asistencias .presence-summary {
+    height: 38px;
+    padding: 0 14px;
+    border-radius: var(--radius-md);
+    background-color: var(--surface-container-low);
+    border: 1px solid #E1E7E1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+#view-asistencias .presence-label {
+    font-size: 12px;
+    color: #5D665D;
+    white-space: nowrap;
+}
+
+#view-asistencias .presence-count {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--negro-profundo);
+    line-height: 1;
+}
+
+/* Tabla de control de asistencias */
+#view-asistencias .panel-card {
+    background-color: var(--surface);
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+#view-asistencias .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#view-asistencias .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+}
+
+#view-asistencias .data-table thead th {
+    text-align: left;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #5D665D;
+    padding: 13px 20px;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--surface-container-high);
+}
+
+#view-asistencias .data-table tbody td {
+    padding: 15px 20px;
+    font-size: 12.5px;
+    color: #464E46;
+    border-bottom: 1px solid var(--surface-container);
+    vertical-align: middle;
+}
+
+#view-asistencias .data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#view-asistencias .data-table tbody tr:hover {
+    background-color: rgba(244, 247, 244, 0.72);
+}
+
+#view-asistencias .data-table .col-mark {
+    text-align: right;
+    width: 100px;
+}
+
+#view-asistencias .athlete-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--negro-profundo);
+}
+
+#view-asistencias .cell-mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gris-oscuro);
+}
+
+/* Checkbox personalizado con icono <i> */
+#view-asistencias .attendance-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+}
+
+#view-asistencias .attendance-checkbox-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+#view-asistencias .attendance-checkbox-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 1.5px solid #CFD6CF;
+    background-color: var(--surface);
+    color: var(--surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+#view-asistencias .attendance-checkbox-box i {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+#view-asistencias .attendance-checkbox-input:checked + .attendance-checkbox-box {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+}
+
+#view-asistencias .attendance-checkbox-input:checked + .attendance-checkbox-box i {
+    opacity: 1;
+    transform: scale(1);
+}
+
+#view-asistencias .attendance-checkbox-input:focus-visible + .attendance-checkbox-box {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    #view-asistencias .attendance-controls-card {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #view-asistencias .presence-summary {
+        grid-column: 1 / -1;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 600px) {
+    #view-asistencias .attendance-controls-card {
+        grid-template-columns: 1fr;
+    }
+}

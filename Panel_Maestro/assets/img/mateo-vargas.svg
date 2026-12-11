@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <defs>
+    <linearGradient id="bgFighter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E8F5EC"/>
+      <stop offset="100%" stop-color="#CBE3D3"/>
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" rx="40" fill="url(#bgFighter)"/>
+  <circle cx="40" cy="30" r="12.5" fill="#E0B693"/>
+  <path d="M27.5 27c1-8.5 6-13.5 12.5-13.5S51.5 18.5 52.5 27c-3-3.5-7.5-4.5-12.5-4.5S30.5 23.5 27.5 27z" fill="#232B24"/>
+  <path d="M16 74c3.5-14.5 12-22 24-22s20.5 7.5 24 22" fill="#006E2D"/>
+  <path d="M32 52c2.5 4.5 5.2 6.8 8 6.8s5.5-2.3 8-6.8" fill="#E0B693"/>
+</svg>
