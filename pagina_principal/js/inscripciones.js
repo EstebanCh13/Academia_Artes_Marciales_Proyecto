@@ -118,6 +118,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Referencias del DOM
     const elementos = {
         formulario: document.getElementById('formularioInscripcion'),
+        modalRevision: document.getElementById('modalRevisionSolicitud'),
+        resumenRevision: document.getElementById('resumenRevisionSolicitud'),
+        btnEditarSolicitud: document.getElementById('botonEditarSolicitud'),
+        btnConfirmarSolicitud: document.getElementById('botonConfirmarSolicitud'),
+        btnEnviarSolicitud: document.getElementById('botonEnviarSolicitud'),
         cajaConfirmacion: document.getElementById('cajaConfirmacionEnvio'),
         textoConfirmacion: document.getElementById('textoConfirmacionEnvio'),
         resumenConfirmacion: document.getElementById('resumenConfirmacionEnvio'),
@@ -168,8 +173,16 @@ document.addEventListener('DOMContentLoaded', () => {
         return nodo;
     };
 
-    // Normaliza un número de documento dejando solo dígitos o caracteres alfanuméricos en mayúscula
+    // Normaliza un documento quitando separadores habituales y pasando letras a mayúscula
     const normalizarDocumento = (valor) => String(valor || '').replace(/[.\s-]/g, '').trim().toUpperCase();
+
+    const filtrarNombre = (valor) => String(valor || '').replace(/[^\p{L}\s'’-]/gu, '');
+
+    const normalizarEntradaDocumento = (tipo, valor) => {
+        const contenido = String(valor || '');
+        if (tipo === 'PA') return contenido.replace(/[^a-z\d]/gi, '').toUpperCase().slice(0, 8);
+        return contenido.replace(/\D/g, '').slice(0, 15);
+    };
 
     // Formatea el tamaño de archivo en KB o MB legible
     const formatearTamano = (bytes) => {
@@ -475,11 +488,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const limpiarSiOk = (idCampo) => mostrarErrorCampo(idCampo, '');
 
         const nombres = document.getElementById('nombres')?.value.trim() || '';
-        if (nombres.length < 2) registrarFallo('nombres', 'Ingresa tus nombres.');
+        const patronNombre = /^\p{L}+(?:[\s'’-]+\p{L}+)*$/u;
+        if (nombres.length < 2 || !patronNombre.test(nombres)) {
+            registrarFallo('nombres', 'Ingresa nombres válidos; solo se permiten letras, espacios, apóstrofes y guiones.');
+        }
         else limpiarSiOk('nombres');
 
         const apellidos = document.getElementById('apellidos')?.value.trim() || '';
-        if (apellidos.length < 2) registrarFallo('apellidos', 'Ingresa tus apellidos.');
+        if (apellidos.length < 2 || !patronNombre.test(apellidos)) {
+            registrarFallo('apellidos', 'Ingresa apellidos válidos; solo se permiten letras, espacios, apóstrofes y guiones.');
+        }
         else limpiarSiOk('apellidos');
 
         const tipoDocumento = document.getElementById('tipoDocumento')?.value || '';
@@ -488,7 +506,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const docRaw = document.getElementById('numeroDocumento')?.value || '';
         const docNormalizado = normalizarDocumento(docRaw);
-        if (docNormalizado.length < 5) registrarFallo('numeroDocumento', 'Ingresa un número de documento válido.');
+        const documentoValido = tipoDocumento === 'PA'
+            ? /^[A-Z]{2}\d{6}$/.test(docNormalizado)
+            : /^\d{5,15}$/.test(docNormalizado);
+        if (!documentoValido) {
+            const mensajeDocumento = tipoDocumento === 'PA'
+                ? 'El pasaporte debe tener 2 letras seguidas de 6 números (ej. AB123456).'
+                : 'Ingresa entre 5 y 15 números, sin letras.';
+            registrarFallo('numeroDocumento', mensajeDocumento);
+        }
         else limpiarSiOk('numeroDocumento');
 
         const fechaNac = elementos.fechaNacimiento?.value || '';
@@ -512,15 +538,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const esMenor = document.querySelector('input[name="tipoAspirante"]:checked')?.value === 'menor';
         if (esMenor) {
             const nombreAcud = document.getElementById('nombreAcudiente')?.value.trim() || '';
-            if (nombreAcud.length < 3) registrarFallo('nombreAcudiente', 'Ingresa el nombre del acudiente.');
+            if (nombreAcud.length < 3 || !patronNombre.test(nombreAcud)) {
+                registrarFallo('nombreAcudiente', 'Ingresa un nombre válido para el acudiente.');
+            }
             else limpiarSiOk('nombreAcudiente');
 
             const docAcud = normalizarDocumento(document.getElementById('documentoAcudiente')?.value || '');
-            if (docAcud.length < 5) registrarFallo('documentoAcudiente', 'Ingresa el documento del acudiente.');
+            if (!/^\d{5,15}$/.test(docAcud)) {
+                registrarFallo('documentoAcudiente', 'Ingresa entre 5 y 15 números para el documento del acudiente.');
+            }
             else limpiarSiOk('documentoAcudiente');
 
             const parentesco = document.getElementById('parentescoAcudiente')?.value.trim() || '';
-            if (parentesco.length < 3) registrarFallo('parentescoAcudiente', 'Indica el parentesco.');
+            if (parentesco.length < 3 || !patronNombre.test(parentesco)) {
+                registrarFallo('parentescoAcudiente', 'Indica un parentesco válido usando solo letras.');
+            }
             else limpiarSiOk('parentescoAcudiente');
 
             const telAcud = (document.getElementById('telefonoAcudiente')?.value || '').replace(/\D/g, '');
@@ -559,6 +591,50 @@ document.addEventListener('DOMContentLoaded', () => {
             const evento = campo.tagName === 'SELECT' || campo.type === 'checkbox' ? 'change' : 'input';
             campo.addEventListener(evento, () => mostrarErrorCampo(campo.id, ''));
         });
+    };
+
+    const actualizarFormatoDocumento = () => {
+        const tipo = document.getElementById('tipoDocumento')?.value || '';
+        const documento = document.getElementById('numeroDocumento');
+        if (!documento) return;
+
+        const esPasaporte = tipo === 'PA';
+        documento.inputMode = esPasaporte ? 'text' : 'numeric';
+        documento.maxLength = esPasaporte ? 8 : 15;
+        documento.placeholder = esPasaporte ? 'Ej. AB123456' : 'Solo números (máx. 15)';
+        documento.value = normalizarEntradaDocumento(tipo, documento.value);
+    };
+
+    const inicializarValidacionesIdentidad = () => {
+        if (!elementos.formulario) return;
+
+        ['nombres', 'apellidos', 'nombreAcudiente', 'parentescoAcudiente'].forEach((idCampo) => {
+            const campo = document.getElementById(idCampo);
+            campo?.addEventListener('input', () => {
+                const valorFiltrado = filtrarNombre(campo.value);
+                if (campo.value !== valorFiltrado) campo.value = valorFiltrado;
+            });
+        });
+
+        const selectorDocumento = document.getElementById('tipoDocumento');
+        const numeroDocumento = document.getElementById('numeroDocumento');
+        const documentoAcudiente = document.getElementById('documentoAcudiente');
+
+        selectorDocumento?.addEventListener('change', () => {
+            actualizarFormatoDocumento();
+            mostrarErrorCampo('numeroDocumento', '');
+        });
+        numeroDocumento?.addEventListener('input', () => {
+            const tipo = selectorDocumento?.value || '';
+            const valorFiltrado = normalizarEntradaDocumento(tipo, numeroDocumento.value);
+            if (numeroDocumento.value !== valorFiltrado) numeroDocumento.value = valorFiltrado;
+        });
+        documentoAcudiente?.addEventListener('input', () => {
+            const valorFiltrado = documentoAcudiente.value.replace(/\D/g, '').slice(0, 15);
+            if (documentoAcudiente.value !== valorFiltrado) documentoAcudiente.value = valorFiltrado;
+        });
+
+        actualizarFormatoDocumento();
     };
 
     // Renderiza en la tarjeta derecha el resultado de la consulta por documento
@@ -626,11 +702,67 @@ document.addEventListener('DOMContentLoaded', () => {
         elementos.resultadoConsulta.hidden = false;
     };
 
-    // Procesa el envío válido de la solicitud de inscripción
+    const renderizarRevisionSolicitud = () => {
+        if (!elementos.resumenRevision) return;
+
+        const obtenerValor = (idCampo) => document.getElementById(idCampo)?.value.trim() || '—';
+        const obtenerEtiquetaDocumento = () => {
+            const selector = document.getElementById('tipoDocumento');
+            return selector?.selectedOptions?.[0]?.textContent.trim() || 'Documento';
+        };
+        const fechaNacimiento = obtenerValor('fechaNacimiento');
+        const esMenor = document.querySelector('input[name="tipoAspirante"]:checked')?.value === 'menor';
+        const datos = [
+            { etiqueta: 'Nombres', valor: obtenerValor('nombres') },
+            { etiqueta: 'Apellidos', valor: obtenerValor('apellidos') },
+            { etiqueta: 'Tipo de documento', valor: obtenerEtiquetaDocumento() },
+            { etiqueta: 'Número de documento', valor: obtenerValor('numeroDocumento') },
+            { etiqueta: 'Fecha de nacimiento', valor: fechaNacimiento },
+            { etiqueta: 'Teléfono', valor: obtenerValor('telefono') },
+            { etiqueta: 'Correo electrónico', valor: obtenerValor('correo') },
+            { etiqueta: 'Tipo de aspirante', valor: esMenor ? 'Menor de edad' : 'Adulto' },
+            { etiqueta: 'Sede', valor: document.querySelector('input[name="sede"]:checked')?.value || 'Sede Tunja' }
+        ];
+
+        if (esMenor) {
+            datos.push(
+                { etiqueta: 'Acudiente', valor: obtenerValor('nombreAcudiente') },
+                { etiqueta: 'Documento del acudiente', valor: obtenerValor('documentoAcudiente') },
+                { etiqueta: 'Parentesco', valor: obtenerValor('parentescoAcudiente') },
+                { etiqueta: 'Teléfono del acudiente', valor: obtenerValor('telefonoAcudiente') }
+            );
+        }
+
+        Object.entries(REGLAS_DOCUMENTOS).forEach(([docKey, regla]) => {
+            datos.push({
+                etiqueta: regla.etiqueta,
+                valor: estadoArchivos[docKey]?.archivo?.name || 'Sin adjuntar'
+            });
+        });
+
+        elementos.resumenRevision.innerHTML = '';
+        datos.forEach((dato) => {
+            const fila = crearElemento('div', { clase: 'revision-dato' });
+            fila.append(
+                crearElemento('strong', { texto: dato.etiqueta }),
+                crearElemento('span', { texto: dato.valor })
+            );
+            elementos.resumenRevision.appendChild(fila);
+        });
+    };
+
+    // Abre la revisión final; no registra la solicitud hasta que se confirme
     const manejarEnvioFormulario = (evento) => {
         evento.preventDefault();
         if (!validarFormularioCompleto()) return;
 
+        renderizarRevisionSolicitud();
+        elementos.modalRevision.showModal();
+        elementos.btnEditarSolicitud?.focus();
+    };
+
+    // Registra la solicitud una vez que el usuario confirma la revisión
+    const registrarSolicitud = () => {
         const nombres = document.getElementById('nombres').value.trim();
         const apellidos = document.getElementById('apellidos').value.trim();
         const numeroDocumento = document.getElementById('numeroDocumento').value.trim();
@@ -690,6 +822,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const reiniciarFormularioInscripcion = () => {
         if (!elementos.formulario) return;
         elementos.formulario.reset();
+        actualizarFormatoDocumento();
         Object.keys(REGLAS_DOCUMENTOS).forEach((docKey) => limpiarDocumento(docKey));
         actualizarTipoAspirante('adulto');
 
@@ -714,6 +847,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // Eventos generales del módulo
     if (elementos.formulario) {
         elementos.formulario.addEventListener('submit', manejarEnvioFormulario);
+    }
+
+    if (elementos.btnEditarSolicitud && elementos.modalRevision) {
+        elementos.btnEditarSolicitud.addEventListener('click', () => {
+            elementos.modalRevision.close();
+            document.getElementById('nombres')?.focus();
+        });
+    }
+
+    if (elementos.btnConfirmarSolicitud && elementos.modalRevision) {
+        elementos.btnConfirmarSolicitud.addEventListener('click', () => {
+            elementos.modalRevision.close();
+            registrarSolicitud();
+        });
     }
 
     if (elementos.btnVerTerminos && elementos.cajaTerminos) {
@@ -759,4 +906,5 @@ document.addEventListener('DOMContentLoaded', () => {
     inicializarGruposRadio();
     inicializarZonasCarga();
     inicializarLimpiezaErrores();
+    inicializarValidacionesIdentidad();
 });

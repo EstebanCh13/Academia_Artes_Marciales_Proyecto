@@ -155,14 +155,14 @@
                                     <div class="campo-grupo">
                                         <label for="nombres">Nombres <span class="asterisco">*</span></label>
                                         <input type="text" id="nombres" name="nombres" placeholder="Ej. Juan Camilo"
-                                            autocomplete="given-name" required>
+                                            autocomplete="given-name" maxlength="100" required>
                                         <span class="mensaje-error" id="error-nombres"></span>
                                     </div>
 
                                     <div class="campo-grupo">
                                         <label for="apellidos">Apellidos <span class="asterisco">*</span></label>
                                         <input type="text" id="apellidos" name="apellidos" placeholder="Ej. Pérez Rojas"
-                                            autocomplete="family-name" required>
+                                            autocomplete="family-name" maxlength="100" required>
                                         <span class="mensaje-error" id="error-apellidos"></span>
                                     </div>
 
@@ -182,7 +182,7 @@
                                     <div class="campo-grupo">
                                         <label for="numeroDocumento">Número de documento <span class="asterisco">*</span></label>
                                         <input type="text" id="numeroDocumento" name="numeroDocumento"
-                                            placeholder="1.049.XXX.XXX" inputmode="numeric" required>
+                                            placeholder="Ingresa el documento" inputmode="numeric" maxlength="15" required>
                                         <span class="mensaje-error" id="error-numeroDocumento"></span>
                                     </div>
 
@@ -246,21 +246,21 @@
                                         <div class="campo-grupo">
                                             <label for="nombreAcudiente">Nombre del acudiente <span class="asterisco">*</span></label>
                                             <input type="text" id="nombreAcudiente" name="nombreAcudiente"
-                                                placeholder="Nombre completo">
+                                                placeholder="Nombre completo" maxlength="100">
                                             <span class="mensaje-error" id="error-nombreAcudiente"></span>
                                         </div>
 
                                         <div class="campo-grupo">
                                             <label for="documentoAcudiente">Documento del acudiente <span class="asterisco">*</span></label>
                                             <input type="text" id="documentoAcudiente" name="documentoAcudiente"
-                                                placeholder="Número" inputmode="numeric">
+                                                placeholder="Número" inputmode="numeric" maxlength="15">
                                             <span class="mensaje-error" id="error-documentoAcudiente"></span>
                                         </div>
 
                                         <div class="campo-grupo">
                                             <label for="parentescoAcudiente">Parentesco <span class="asterisco">*</span></label>
                                             <input type="text" id="parentescoAcudiente" name="parentescoAcudiente"
-                                                placeholder="Madre, padre, tutor...">
+                                                placeholder="Madre, padre, tutor..." maxlength="50">
                                             <span class="mensaje-error" id="error-parentescoAcudiente"></span>
                                         </div>
 
@@ -307,15 +307,6 @@
                                         <span class="opcion-texto">
                                             <strong>Sede Sogamoso</strong>
                                             <small>Mar a Sáb · 4–8 pm</small>
-                                        </span>
-                                    </label>
-
-                                    <label class="tarjeta-opcion">
-                                        <input type="radio" name="sede" value="Sede Chiquinquirá">
-                                        <span class="opcion-icono verde"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span>
-                                        <span class="opcion-texto">
-                                            <strong>Sede Chiquinquirá</strong>
-                                            <small>Lun, Mié y Sáb</small>
                                         </span>
                                     </label>
                                 </div>
@@ -422,6 +413,26 @@
                             </section>
 
                         </form>
+
+                        <dialog class="modal-revision" id="modalRevisionSolicitud"
+                            aria-labelledby="tituloModalRevision" aria-describedby="ayudaModalRevision">
+                            <div class="revision-cabecera">
+                                <span class="revision-icono" aria-hidden="true">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </span>
+                                <h2 id="tituloModalRevision">Revisa tu solicitud</h2>
+                                <p id="ayudaModalRevision">Verifica que los datos y documentos sean correctos antes de enviarlos.</p>
+                            </div>
+                            <div class="revision-resumen" id="resumenRevisionSolicitud"></div>
+                            <div class="revision-acciones">
+                                <button type="button" class="boton boton-contorno" id="botonEditarSolicitud">
+                                    Volver a corregir
+                                </button>
+                                <button type="button" class="boton boton-primario" id="botonConfirmarSolicitud">
+                                    Confirmar y enviar
+                                </button>
+                            </div>
+                        </dialog>
                     </div>
 
                     <!-- COLUMNA DERECHA: CONSULTA DE ESTADO Y PASOS DEL PROCESO -->

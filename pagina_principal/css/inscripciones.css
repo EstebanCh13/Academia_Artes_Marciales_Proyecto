@@ -575,6 +575,101 @@
     color: #64748b;
 }
 
+/* Ventana de revisión final antes de registrar la solicitud */
+.modal-revision {
+    width: min(720px, calc(100% - 32px));
+    max-height: min(85vh, 760px);
+    margin: auto;
+    padding: 28px;
+    overflow-y: auto;
+    color: #161b22;
+    background: #ffffff;
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.modal-revision::backdrop {
+    background: rgba(0, 0, 0, 0.68);
+    backdrop-filter: blur(4px);
+}
+
+.revision-cabecera {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.revision-icono {
+    display: inline-flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    color: #1ea851;
+    background: #ecfdf5;
+    border-radius: 50%;
+    font-size: 1.35rem;
+}
+
+.revision-cabecera h2 {
+    margin-bottom: 6px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.75rem;
+    text-transform: uppercase;
+}
+
+.revision-cabecera p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.88rem;
+}
+
+.revision-resumen {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.revision-dato {
+    min-width: 0;
+    padding: 9px;
+    background: #ffffff;
+    border-radius: 7px;
+}
+
+.revision-dato strong,
+.revision-dato span {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.revision-dato strong {
+    margin-bottom: 3px;
+    color: #64748b;
+    font-size: 0.68rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.revision-dato span {
+    color: #161b22;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.revision-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
 /* Tarjeta de confirmación tras radicar la solicitud */
 .tarjeta-confirmacion-envio {
     background: #ffffff;
@@ -983,11 +1078,25 @@
     .aspirante-opciones,
     .sedes-opciones,
     .documentos-cuadricula,
-    .confirmacion-resumen {
+    .confirmacion-resumen,
+    .revision-resumen {
         grid-template-columns: 1fr;
     }
 
     .boton-enviar-solicitud {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .modal-revision {
+        padding: 22px 16px;
+    }
+
+    .revision-acciones {
+        flex-direction: column-reverse;
+    }
+
+    .revision-acciones .boton {
         width: 100%;
         justify-content: center;
     }
