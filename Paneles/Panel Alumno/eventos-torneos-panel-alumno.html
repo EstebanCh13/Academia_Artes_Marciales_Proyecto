@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Alumno — Eventos y Torneos | Liga de MMA de Boyacá</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Lexend:wght@400;500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
+  <link href="eventos-torneos-panel-alumno.css" rel="stylesheet" />
+</head>
+<body class="bg-tema-fondo text-tema-texto fuente-cuerpo antialiased">
+
+  <div class="min-h-screen w-full flex bg-tema-fondo">
+    <!-- Fondo oscuro para menú móvil -->
+    <div id="fondo-barra-lateral" class="fixed inset-0 bg-negro-profundo/50 z-30 hidden lg:hidden" onclick="alternarMenuMovil()"></div>
+
+    <!-- Barra lateral institucional -->
+    <aside id="barra-lateral" class="fixed inset-y-0 left-0 lg:sticky lg:top-0 lg:h-screen z-40 w-64 bg-verde-bosque text-blanco flex flex-col shrink-0 -translate-x-full lg:translate-x-0 transition-transform duracion-entrada-superficie suavizado-entrada-superficie">
+      <!-- Franja tricolor superior -->
+      <div class="h-1 w-full flex shrink-0" aria-hidden="true">
+        <div class="w-1/2 bg-amarillo-colombia"></div>
+        <div class="w-1/4 bg-azul-colombia"></div>
+        <div class="w-1/4 bg-rojo-colombia"></div>
+      </div>
+
+      <!-- Encabezado de la barra lateral -->
+      <div class="px-5 py-4 border-b border-blanco/15 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Espacio para el logo (36x36 px) -->
+          <div class="w-9 h-9 rounded-lg bg-negro-profundo border border-amarillo-colombia flex items-center justify-center shrink-0"></div>
+          <div class="barra-lateral-etiqueta min-w-0">
+            <p class="fuente-encabezado texto-encabezado-sm uppercase tracking-wide text-blanco leading-none">LIGA MMA</p>
+            <p class="fuente-cuerpo texto-etiqueta-sm text-blanco/80 uppercase tracking-wider whitespace-nowrap">Boyacá · Alumno</p>
+          </div>
+        </div>
+        <button type="button" onclick="alternarMenuMovil()" class="lg:hidden text-blanco/80 hover:text-blanco p-1" aria-label="Cerrar menú">
+          <!-- Espacio para ícono cerrar (20x20 px) -->
+          <span class="inline-block w-5 h-5 shrink-0" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- Menú de navegación del alumno -->
+      <nav class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1" aria-label="Menú Alumno">
+        <a href="../alumno-dashboard/AlumnoDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Dashboard (20x20 px) -->
+          <span class="inline-block w-5 h-5 shrink-0" aria-hidden="true"></span>
+          <span class="barra-lateral-etiqueta">Dashboard</span>
+        </a>
+        <a href="../alumno-perfil/AlumnoPerfil.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Mi perfil (20x20 px) -->
+          <span class="inline-block w-5 h-5 shrink-0" aria-hidden="true"></span>
+          <span class="barra-lateral-etiqueta">Mi perfil</span>
+        </a>
+        <a href="../alumno-matricula/AlumnoMatricula.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Mi matrícula (20x20 px) -->
+          <span class="inline-block w-5 h-5 shrink-0" aria-hidden="true"></span>
+          <span class="barra-lateral-etiqueta">Mi matrícula</span>
+        </a>
+        <a href="../alumno-mensualidades/AlumnoMensualidades.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <span class="flex items-center gap-3">
+            <!-- Espacio para ícono Mis mensualidades (20x20 px) -->
+            <span class="inline-block w-5 h-5 shrink-0" aria-hidden="true"></span>
+            <span class="barra-lateral-etiqueta">Mis mensualidades</span>
+          </span>
+          <span class="barra-lateral-etiqueta px-2 py-0.5 rounded-full bg-amarillo-colombia text-negro-profundo fuente-cuerpo texto-etiqueta-sm tabular-nums">0</span>
+        </a>
+        <a href="../alumno-pagos/AlumnoPagos.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Mis pagos (20x20 px) -->
+          <span class="inline-block w-5 h-5 shrink-0" aria-hidden="true"></span>
+          <span class="barra-lateral-etiqueta">Mis pagos</span>
+        </a>
+        <a href="../alumno-seguimiento/AlumnoSeguimiento.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Mi seguimiento (20x20 px) -->
+          <span class="inline-block w-5 h-5 shrink-0" aria-hidden="true"></span>
+          <span class="barra-lateral-etiqueta">Mi seguimiento</span>
+        </a>
+        <a href="../alumno-ascensos/AlumnoAscensos.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Ascensos y niveles (20x20 px) -->
+          <span class="inline-block w-5 h-5 shrink-0" aria-hidden="true"></span>
+          <span class="barra-lateral-etiqueta">Ascensos y niveles</span>
+        </a>
+        <a href="../alumno-eventos/AlumnoEventos.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-tema-secundario border-l-4 border-amarillo-colombia text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Eventos y torneos (20x20 px) -->
+          <span class="inline-block w-5 h-5 shrink-0" aria-hidden="true"></span>
+          <span class="barra-lateral-etiqueta">Eventos y torneos</span>
+        </a>
+        <a href="../alumno-indumentaria/AlumnoIndumentaria.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Indumentaria (20x20 px) -->
+          <span class="inline-block w-5 h-5 shrink-0" aria-hidden="true"></span>
+          <span class="barra-lateral-etiqueta">Indumentaria</span>
+        </a>
+        <a href="../alumno-historial/AlumnoHistorial.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Mi historial (20x20 px) -->
+          <span class="inline-block w-5 h-5 shrink-0" aria-hidden="true"></span>
+          <span class="barra-lateral-etiqueta">Mi historial</span>
+        </a>
+      </nav>
+
+      <!-- Acciones inferiores de la barra lateral -->
+      <div class="p-3 border-t border-blanco/15 flex flex-col gap-1">
+        <a href="../../index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Volver al inicio (20x20 px) -->
+          <span class="inline-block w-5 h-5 shrink-0" aria-hidden="true"></span>
+          <span class="barra-lateral-etiqueta">Volver al inicio</span>
+        </a>
+        <a href="../alumno-dashboard/AlumnoDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-rojo-colombia hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Cerrar sesión (20x20 px) -->
+          <span class="inline-block w-5 h-5 shrink-0" aria-hidden="true"></span>
+          <span class="barra-lateral-etiqueta">Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Columna principal -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Encabezado superior fijo -->
+      <header class="sticky top-0 z-20 h-16 bg-tema-superficie border-b border-tema-borde px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="alternarMenuMovil()" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-tema-borde text-negro-profundo hover:bg-tema-superficie-baja" aria-label="Abrir menú lateral">
+            <!-- Espacio para ícono menú móvil (20x20 px) -->
+            <span class="inline-block w-5 h-5 shrink-0" aria-hidden="true"></span>
+          </button>
+          <button type="button" onclick="alternarMenuEscritorio()" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-tema-borde text-negro-profundo hover:bg-tema-superficie-baja" aria-label="Contraer o expandir menú">
+            <!-- Espacio para ícono menú escritorio (20x20 px) -->
+            <span class="inline-block w-5 h-5 shrink-0" aria-hidden="true"></span>
+          </button>
+          <div class="min-w-0">
+            <p class="fuente-cuerpo texto-etiqueta-sm text-verde-bosque uppercase tracking-wider whitespace-nowrap">Panel del Alumno</p>
+            <h1 class="fuente-encabezado texto-encabezado-md uppercase text-negro-profundo leading-none truncate">Eventos y Torneos</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <!-- Menú de notificaciones -->
+          <div class="relative">
+            <button type="button" onclick="alternarMenuDesplegable('menu-notificaciones')" aria-label="Notificaciones (0 sin leer)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-lg bg-tema-superficie border border-tema-borde hover:bg-tema-superficie-baja text-negro-profundo transition-colors duracion-cambio-estado">
+              <!-- Espacio para ícono notificaciones (20x20 px) -->
+              <span class="inline-block w-5 h-5 shrink-0" aria-hidden="true"></span>
+              <span aria-hidden="true" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rojo-colombia text-blanco fuente-cuerpo texto-etiqueta-sm flex items-center justify-center tabular-nums">0</span>
+            </button>
+            <div id="menu-notificaciones" class="hidden absolute right-0 mt-2 w-80 bg-tema-superficie border border-tema-borde rounded-xl shadow-lg p-3 z-30">
+              <div class="flex items-center justify-between pb-2 mb-2 border-b border-tema-borde">
+                <span class="fuente-cuerpo texto-etiqueta-lg text-negro-profundo">Notificaciones</span>
+                <span class="fuente-cuerpo texto-etiqueta-sm text-tema-secundario">0 nuevas</span>
+              </div>
+              <div class="p-2 rounded-lg bg-tema-superficie-baja">
+                <p class="fuente-cuerpo texto-cuerpo-sm text-negro-profundo">No tienes notificaciones nuevas</p>
+                <p class="fuente-cuerpo texto-etiqueta-sm text-tema-texto-secundario">Al día</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Menú de perfil del alumno -->
+          <div class="relative shrink-0">
+            <button type="button" onclick="alternarMenuDesplegable('menu-perfil')" class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-lg border border-tema-borde bg-tema-superficie hover:bg-tema-superficie-baja transition-colors duracion-cambio-estado whitespace-nowrap">
+              <!-- Espacio para foto de perfil (32x32 px) -->
+              <div class="w-8 h-8 rounded-full border border-verde-intenso bg-tema-superficie-baja shrink-0"></div>
+              <span class="hidden sm:inline fuente-cuerpo texto-etiqueta-md text-negro-profundo whitespace-nowrap">Mateo Bohórquez</span>
+              <!-- Espacio para ícono desplegar (18x18 px) -->
+              <span class="inline-block w-[18px] h-[18px] shrink-0" aria-hidden="true"></span>
+            </button>
+            <div id="menu-perfil" class="hidden absolute right-0 mt-2 w-52 bg-tema-superficie border border-tema-borde rounded-xl shadow-lg py-1.5 z-30">
+              <a href="../alumno-perfil/AlumnoPerfil.html" class="flex items-center gap-2.5 px-4 py-2 texto-cuerpo-md text-negro-profundo hover:bg-tema-superficie-baja">
+                <!-- Espacio para ícono Mi perfil (18x18 px) -->
+                <span class="inline-block w-[18px] h-[18px] shrink-0" aria-hidden="true"></span>
+                <span>Mi perfil</span>
+              </a>
+              <div class="my-1 border-t border-tema-borde"></div>
+              <a href="../alumno-dashboard/AlumnoDashboard.html" class="flex items-center gap-2.5 px-4 py-2 texto-cuerpo-md text-error hover:bg-error-contenedor">
+                <!-- Espacio para ícono Cerrar sesión (18x18 px) -->
+                <span class="inline-block w-[18px] h-[18px] shrink-0" aria-hidden="true"></span>
+                <span>Cerrar sesión</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Contenido principal expandido a todo el ancho -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 w-full">
+
+        <!-- Encabezado de sección -->
+        <section class="w-full">
+          <h2 class="fuente-encabezado texto-encabezado-lg uppercase text-negro-profundo">Torneos y Topes Oficiales</h2>
+          <p class="fuente-cuerpo texto-cuerpo-md text-tema-texto-secundario text-pretty">Inscríbete a las competencias oficiales de la Liga y consulta tu categoría asignada.</p>
+        </section>
+
+        <!-- Tarjetas de eventos y torneos -->
+        <section class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          <article class="bg-tema-superficie border border-tema-borde rounded-xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="fuente-mono texto-mono-sm text-tema-secundario tabular-nums whitespace-nowrap">12 DIC 2026</span>
+                <span class="px-2.5 py-1 rounded-full bg-exito-contenedor text-sobre-exito fuente-cuerpo texto-etiqueta-sm whitespace-nowrap">Inscrito</span>
+              </div>
+              <h3 class="fuente-encabezado texto-encabezado-sm uppercase text-negro-profundo">Copa Departamental Boyacá</h3>
+              <p class="fuente-cuerpo texto-cuerpo-sm text-tema-texto-secundario">Coliseo Cubierto Tunja · Categoría Peso Pluma (65.8 kg) Amateur.</p>
+            </div>
+            <button type="button" class="inline-flex items-center justify-center px-4 py-2 rounded-lg border border-tema-borde text-negro-profundo hover:bg-tema-superficie-baja fuente-cuerpo texto-etiqueta-md whitespace-nowrap">Ver pase</button>
+          </article>
+
+          <article class="bg-tema-superficie border border-tema-borde rounded-xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="fuente-mono texto-mono-sm text-tema-secundario tabular-nums whitespace-nowrap">19 DIC 2026</span>
+                <span class="px-2.5 py-1 rounded-full bg-advertencia-contenedor text-sobre-advertencia fuente-cuerpo texto-etiqueta-sm whitespace-nowrap">Disponible</span>
+              </div>
+              <h3 class="fuente-encabezado texto-encabezado-sm uppercase text-negro-profundo">Topes Interclubes Duitama</h3>
+              <p class="fuente-cuerpo texto-cuerpo-sm text-tema-texto-secundario">Sede Duitama · Fogueo técnico supervisado para competidores activos.</p>
+            </div>
+            <button type="button" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-tema-secundario hover:bg-verde-bosque text-blanco fuente-cuerpo texto-etiqueta-md transition-colors duracion-cambio-estado whitespace-nowrap">Inscribirme</button>
+          </article>
+
+          <article class="bg-tema-superficie border border-tema-borde rounded-xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="fuente-mono texto-mono-sm text-tema-secundario tabular-nums whitespace-nowrap">16 ENE 2027</span>
+                <span class="px-2.5 py-1 rounded-full bg-advertencia-contenedor text-sobre-advertencia fuente-cuerpo texto-etiqueta-sm whitespace-nowrap">Próximo</span>
+              </div>
+              <h3 class="fuente-encabezado texto-encabezado-sm uppercase text-negro-profundo">Seminario Lucha Olímpica</h3>
+              <p class="fuente-cuerpo texto-cuerpo-sm text-tema-texto-secundario">Campus UPTC Tunja · Clínica de derribos y control en jaula.</p>
+            </div>
+            <button type="button" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-tema-secundario hover:bg-verde-bosque text-blanco fuente-cuerpo texto-etiqueta-md transition-colors duracion-cambio-estado whitespace-nowrap">Reservar cupo</button>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="eventos-torneos-panel-alumno.js"></script>
+</body>
+</html>
