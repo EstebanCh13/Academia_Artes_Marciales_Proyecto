@@ -1,0 +1,197 @@
+/* ==========================================================
+   LIGA MMA DE BOYACÁ
+   INDUMENTARIA - PANEL ALUMNO | HOJA DE ESTILOS
+   Todos los colores, tipografías y estilos personalizados.
+   ========================================================== */
+
+/* Variables de color */
+:root {
+  --verde-bosque: #14532D;
+  --verde-intenso: #16A34A;
+  --blanco: #FFFFFF;
+  --negro-profundo: #101510;
+  --gris-oscuro: #202820;
+
+  --amarillo-colombia: #FCD116;
+  --azul-colombia: #003893;
+  --rojo-colombia: #CE1126;
+
+  --exito: #15803D;
+  --exito-contenedor: #DCFCE7;
+  --texto-exito-contenedor: #14532D;
+
+  --advertencia: #B45309;
+  --advertencia-contenedor: #FEF3C7;
+  --texto-advertencia-contenedor: #78350F;
+
+  --error: #CE1126;
+  --error-contenedor: #FEE2E2;
+  --texto-error-contenedor: #7F1D1D;
+
+  --informacion: #003893;
+  --informacion-contenedor: #DBEAFE;
+  --texto-info-contenedor: #1E3A8A;
+
+  --tema-primario: #14532D;
+  --tema-sobre-primario: #FFFFFF;
+  --tema-primario-contenedor: #DCFCE7;
+  --tema-sobre-primario-contenedor: #14532D;
+  --tema-secundario: #006E2D;
+  --tema-sobre-secundario: #FFFFFF;
+  --tema-secundario-contenedor: #E8F5EC;
+  --tema-sobre-secundario-contenedor: #14532D;
+
+  --tema-fondo: #F8FAF8;
+  --tema-sobre-fondo: #101510;
+  --tema-superficie: #FFFFFF;
+  --tema-superficie-baja: #F4F7F4;
+  --tema-superficie-media: #EDF2EE;
+  --tema-superficie-alta: #E2EAE4;
+  --tema-sobre-superficie: #101510;
+  --tema-sobre-superficie-variante: #404941;
+  --tema-contorno: #717970;
+  --tema-contorno-variante: #D5DDD6;
+}
+
+/* Tipos de letra */
+.fuente-cuerpo,
+.fuente-titulo,
+.fuente-etiqueta {
+  font-family: "Lexend", sans-serif;
+}
+
+.fuente-encabezado,
+.fuente-destacada {
+  font-family: "Barlow Condensed", sans-serif;
+}
+
+.fuente-mono {
+  font-family: "Source Code Pro", monospace;
+}
+
+/* Colores de fondo */
+.bg-verde-bosque { background-color: var(--verde-bosque); }
+.bg-verde-intenso { background-color: var(--verde-intenso); }
+.bg-blanco { background-color: var(--blanco); }
+.bg-negro-profundo { background-color: var(--negro-profundo); }
+.bg-amarillo-colombia { background-color: var(--amarillo-colombia); }
+.bg-azul-colombia { background-color: var(--azul-colombia); }
+.bg-rojo-colombia { background-color: var(--rojo-colombia); }
+
+.bg-tema-fondo { background-color: var(--tema-fondo); }
+.bg-tema-superficie { background-color: var(--tema-superficie); }
+.bg-tema-superficie-baja { background-color: var(--tema-superficie-baja); }
+.bg-tema-secundario { background-color: var(--tema-secundario); }
+.bg-exito-contenedor { background-color: var(--exito-contenedor); }
+.bg-advertencia-contenedor { background-color: var(--advertencia-contenedor); }
+.bg-error-contenedor { background-color: var(--error-contenedor); }
+.bg-info-contenedor { background-color: var(--informacion-contenedor); }
+
+.bg-negro-profundo\/50 { background-color: rgb(16 21 16 / 50%); }
+.bg-blanco\/10 { background-color: rgb(255 255 255 / 10%); }
+
+/* Colores de texto */
+.text-verde-bosque { color: var(--verde-bosque); }
+.text-verde-intenso { color: var(--verde-intenso); }
+.text-blanco { color: var(--blanco); }
+.text-blanco\/80 { color: rgb(255 255 255 / 80%); }
+.text-blanco\/90 { color: rgb(255 255 255 / 90%); }
+.text-negro-profundo { color: var(--negro-profundo); }
+.text-amarillo-colombia { color: var(--amarillo-colombia); }
+.text-tema-texto { color: var(--tema-sobre-superficie); }
+.text-tema-texto-secundario { color: var(--tema-sobre-superficie-variante); }
+.text-tema-secundario { color: var(--tema-secundario); }
+.text-error { color: var(--error); }
+.text-sobre-exito { color: var(--texto-exito-contenedor); }
+.text-sobre-advertencia { color: var(--texto-advertencia-contenedor); }
+
+/* Bordes personalizados */
+.border-amarillo-colombia { border-color: var(--amarillo-colombia); }
+.border-verde-intenso { border-color: var(--verde-intenso); }
+.border-tema-borde { border-color: var(--tema-contorno-variante); }
+.border-blanco\/15 { border-color: rgb(255 255 255 / 15%); }
+
+/* Efectos al pasar el cursor */
+.hover\:bg-verde-bosque:hover { background-color: var(--verde-bosque); }
+.hover\:bg-rojo-colombia:hover { background-color: var(--rojo-colombia); }
+.hover\:bg-blanco\/10:hover { background-color: rgb(255 255 255 / 10%); }
+.hover\:bg-tema-superficie-baja:hover { background-color: var(--tema-superficie-baja); }
+.hover\:bg-error-contenedor:hover { background-color: var(--error-contenedor); }
+.hover\:text-blanco:hover { color: var(--blanco); }
+
+/* Tamaños tipográficos personalizados */
+.texto-encabezado-lg {
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+}
+
+.texto-encabezado-md {
+  font-size: 24px;
+  line-height: 28px;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+}
+
+.texto-encabezado-sm {
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+}
+
+.texto-cuerpo-md {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.texto-cuerpo-sm {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+
+.texto-etiqueta-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+}
+
+.texto-etiqueta-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.texto-etiqueta-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+
+.texto-mono-sm {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Transiciones personalizadas */
+.duracion-cambio-estado { transition-duration: 120ms; }
+.duracion-entrada-superficie { transition-duration: 220ms; }
+.duracion-salida-superficie { transition-duration: 150ms; }
+.suavizado-entrada-superficie { transition-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+
+/* Estilos generales */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+}

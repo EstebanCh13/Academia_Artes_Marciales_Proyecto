@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Alumno — Dashboard | Liga de MMA de Boyacá</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Lexend:wght@400;500;600;700&family=Source+Code+Pro:wght@500&display=swap" />
+  <link rel="stylesheet" href="dashboard-alumno.css" />
+</head>
+
+<body class="bg-tema-fondo text-tema-texto fuente-cuerpo antialiased">
+  <div class="min-h-screen w-full flex bg-tema-fondo">
+
+    <!-- Fondo oscuro para el menú lateral en móviles -->
+    <div id="fondo-barra-lateral" class="fixed inset-0 bg-negro-profundo/50 z-30 hidden lg:hidden" onclick="alternarMenuMovil()"></div>
+
+    <!-- Barra lateral institucional (Módulos del Alumno) -->
+    <aside id="barra-lateral" class="fixed inset-y-0 left-0 lg:sticky lg:top-0 lg:h-screen z-40 w-64 bg-verde-bosque text-blanco flex flex-col shrink-0 -translate-x-full lg:translate-x-0 transition-all duracion-entrada-superficie suavizado-entrada-superficie">
+      <!-- Franja tricolor superior -->
+      <div aria-hidden="true" class="h-1 w-full flex shrink-0">
+        <div class="w-1/2 bg-amarillo-colombia"></div>
+        <div class="w-1/4 bg-azul-colombia"></div>
+        <div class="w-1/4 bg-rojo-colombia"></div>
+      </div>
+
+      <!-- Encabezado de marca -->
+      <div class="px-5 py-4 border-b border-blanco/15 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Espacio para el logo (36x36 px) -->
+          <div class="w-9 h-9 rounded-lg bg-negro-profundo border border-amarillo-colombia flex items-center justify-center shrink-0"></div>
+          <div class="barra-lateral-etiqueta min-w-0">
+            <p class="fuente-encabezado texto-encabezado-sm uppercase tracking-wide text-blanco leading-none">
+              LIGA MMA
+            </p>
+            <p class="fuente-cuerpo texto-etiqueta-sm text-blanco/80 uppercase tracking-wider">
+              Boyacá · Alumno
+            </p>
+          </div>
+        </div>
+
+        <button type="button" aria-label="Cerrar menú" class="lg:hidden text-blanco/80 hover:text-blanco p-1" onclick="alternarMenuMovil()">
+          <!-- Espacio para ícono cerrar (20x20 px) -->
+          <span aria-hidden="true" class="inline-block w-5 h-5 shrink-0"></span>
+        </button>
+      </div>
+
+      <!-- Navegación principal del alumno -->
+      <nav aria-label="Menú Alumno" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="#inicio" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-tema-secundario border-l-4 border-amarillo-colombia text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Dashboard (20x20 px) -->
+          <span aria-hidden="true" class="inline-block w-5 h-5 shrink-0"></span>
+          <span class="barra-lateral-etiqueta">Dashboard</span>
+        </a>
+
+        <a href="#mi-perfil" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Mi perfil (20x20 px) -->
+          <span aria-hidden="true" class="inline-block w-5 h-5 shrink-0"></span>
+          <span class="barra-lateral-etiqueta">Mi perfil</span>
+        </a>
+
+        <a href="#mi-matricula" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Mi matrícula (20x20 px) -->
+          <span aria-hidden="true" class="inline-block w-5 h-5 shrink-0"></span>
+          <span class="barra-lateral-etiqueta">Mi matrícula</span>
+        </a>
+
+        <a href="#mis-mensualidades" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <span class="flex items-center gap-3">
+            <!-- Espacio para ícono Mis mensualidades (20x20 px) -->
+            <span aria-hidden="true" class="inline-block w-5 h-5 shrink-0"></span>
+            <span class="barra-lateral-etiqueta">Mis mensualidades</span>
+          </span>
+          <span class="barra-lateral-etiqueta px-2 py-0.5 rounded-full bg-amarillo-colombia text-negro-profundo fuente-cuerpo texto-etiqueta-sm tabular-nums">0</span>
+        </a>
+
+        <a href="#mis-pagos" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Mis pagos (20x20 px) -->
+          <span aria-hidden="true" class="inline-block w-5 h-5 shrink-0"></span>
+          <span class="barra-lateral-etiqueta">Mis pagos</span>
+        </a>
+
+        <a href="#mi-seguimiento" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Mi seguimiento (20x20 px) -->
+          <span aria-hidden="true" class="inline-block w-5 h-5 shrink-0"></span>
+          <span class="barra-lateral-etiqueta">Mi seguimiento</span>
+        </a>
+
+        <a href="#ascensos" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Ascensos y niveles (20x20 px) -->
+          <span aria-hidden="true" class="inline-block w-5 h-5 shrink-0"></span>
+          <span class="barra-lateral-etiqueta">Ascensos y niveles</span>
+        </a>
+
+        <a href="#eventos" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Eventos y torneos (20x20 px) -->
+          <span aria-hidden="true" class="inline-block w-5 h-5 shrink-0"></span>
+          <span class="barra-lateral-etiqueta">Eventos y torneos</span>
+        </a>
+
+        <a href="#indumentaria" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Indumentaria (20x20 px) -->
+          <span aria-hidden="true" class="inline-block w-5 h-5 shrink-0"></span>
+          <span class="barra-lateral-etiqueta">Indumentaria</span>
+        </a>
+
+        <a href="#mi-historial" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Mi historial (20x20 px) -->
+          <span aria-hidden="true" class="inline-block w-5 h-5 shrink-0"></span>
+          <span class="barra-lateral-etiqueta">Mi historial</span>
+        </a>
+      </nav>
+
+      <!-- Acciones inferiores -->
+      <div class="p-3 border-t border-blanco/15 flex flex-col gap-1">
+        <a href="../../index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-blanco/10 hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Volver al inicio (20x20 px) -->
+          <span aria-hidden="true" class="inline-block w-5 h-5 shrink-0"></span>
+          <span class="barra-lateral-etiqueta">Volver al inicio</span>
+        </a>
+
+        <a href="#cerrar-sesion" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blanco/90 hover:bg-rojo-colombia hover:text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado">
+          <!-- Espacio para ícono Cerrar sesión (20x20 px) -->
+          <span aria-hidden="true" class="inline-block w-5 h-5 shrink-0"></span>
+          <span class="barra-lateral-etiqueta">Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Columna de contenido principal -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Barra superior fija -->
+      <header class="sticky top-0 z-20 h-16 bg-tema-superficie border-b border-tema-borde px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" aria-label="Abrir menú lateral" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-tema-borde text-negro-profundo hover:bg-tema-superficie-baja" onclick="alternarMenuMovil()">
+            <!-- Espacio para ícono menú móvil (20x20 px) -->
+            <span aria-hidden="true" class="inline-block w-5 h-5 shrink-0"></span>
+          </button>
+
+          <button type="button" id="boton-menu-escritorio" aria-label="Contraer o expandir menú" aria-expanded="true" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-tema-borde text-negro-profundo hover:bg-tema-superficie-baja" onclick="alternarMenuEscritorio()">
+            <!-- Espacio para ícono menú escritorio (20x20 px) -->
+            <span aria-hidden="true" class="inline-block w-5 h-5 shrink-0"></span>
+          </button>
+
+          <div class="min-w-0">
+            <p class="fuente-cuerpo texto-etiqueta-sm text-verde-bosque uppercase tracking-wider">
+              Panel del Alumno
+            </p>
+            <h1 class="fuente-encabezado texto-encabezado-md uppercase text-negro-profundo leading-none truncate">
+              Mi Dashboard Deportivo
+            </h1>
+          </div>
+        </div>
+
+        <!-- Notificaciones y perfil -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="relative contenedor-desplegable">
+            <button type="button" aria-label="Notificaciones (0 sin leer)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-lg bg-tema-superficie border border-tema-borde hover:bg-tema-superficie-baja text-negro-profundo transition-colors duracion-cambio-estado" onclick="alternarMenuDesplegable('menu-notificaciones', event)">
+              <!-- Espacio para ícono notificaciones (20x20 px) -->
+              <span aria-hidden="true" class="inline-block w-5 h-5 shrink-0"></span>
+              <span aria-hidden="true" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rojo-colombia text-blanco fuente-cuerpo texto-etiqueta-sm flex items-center justify-center tabular-nums">0</span>
+            </button>
+
+            <div id="menu-notificaciones" class="menu-desplegable hidden absolute right-0 mt-2 w-80 bg-tema-superficie border border-tema-borde rounded-xl shadow-lg p-3 z-30">
+              <div class="flex items-center justify-between pb-2 mb-2 border-b border-tema-borde">
+                <span class="fuente-cuerpo texto-etiqueta-lg text-negro-profundo">Notificaciones</span>
+                <span class="fuente-cuerpo texto-etiqueta-sm text-tema-secundario">0 nuevas</span>
+              </div>
+              <div class="p-2 rounded-lg bg-tema-superficie-baja">
+                <p class="fuente-cuerpo texto-cuerpo-sm text-negro-profundo">
+                  No tienes notificaciones nuevas
+                </p>
+                <p class="fuente-cuerpo texto-etiqueta-sm text-tema-texto-secundario">
+                  Al día
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative shrink-0 contenedor-desplegable">
+            <button type="button" class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-lg border border-tema-borde bg-tema-superficie hover:bg-tema-superficie-baja transition-colors duracion-cambio-estado whitespace-nowrap" onclick="alternarMenuDesplegable('menu-perfil', event)">
+              <!-- Espacio para foto de perfil (32x32 px) -->
+              <div class="w-8 h-8 rounded-full border border-verde-intenso bg-tema-superficie-baja shrink-0"></div>
+              <span class="hidden sm:inline fuente-cuerpo texto-etiqueta-md text-negro-profundo whitespace-nowrap">
+                Mateo Bohórquez
+              </span>
+              <!-- Espacio para ícono desplegar (18x18 px) -->
+              <span aria-hidden="true" class="inline-block w-[18px] h-[18px] shrink-0"></span>
+            </button>
+
+            <div id="menu-perfil" class="menu-desplegable hidden absolute right-0 mt-2 w-52 bg-tema-superficie border border-tema-borde rounded-xl shadow-lg py-1.5 z-30">
+              <a href="#mi-perfil" class="flex items-center gap-2.5 px-4 py-2 texto-cuerpo-md text-negro-profundo hover:bg-tema-superficie-baja">
+                <!-- Espacio para ícono Mi perfil (18x18 px) -->
+                <span aria-hidden="true" class="inline-block w-[18px] h-[18px] shrink-0"></span>
+                <span>Mi perfil</span>
+              </a>
+              <div class="my-1 border-t border-tema-borde"></div>
+              <a href="#cerrar-sesion" class="flex items-center gap-2.5 px-4 py-2 texto-cuerpo-md text-error hover:bg-error-contenedor">
+                <!-- Espacio para ícono Cerrar sesión (18x18 px) -->
+                <span aria-hidden="true" class="inline-block w-[18px] h-[18px] shrink-0"></span>
+                <span>Cerrar sesión</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Área principal de trabajo expandida a todo el ancho -->
+      <main id="inicio" class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 w-full">
+
+        <!-- Bienvenida y acción principal -->
+        <section class="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="fuente-encabezado texto-encabezado-lg uppercase text-negro-profundo">
+              Hola, Mateo
+            </h2>
+            <p class="fuente-cuerpo texto-cuerpo-md text-tema-texto-secundario">
+              Consulta el estado de tu matrícula, mensualidad actual, entrenamientos y progreso en la Liga.
+            </p>
+          </div>
+          <a href="#mis-pagos" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-tema-secundario hover:bg-verde-bosque text-blanco fuente-cuerpo texto-etiqueta-lg transition-colors duracion-cambio-estado whitespace-nowrap shrink-0">
+            <!-- Espacio para ícono Pagar mensualidad (18x18 px) -->
+            <span aria-hidden="true" class="inline-block w-[18px] h-[18px] shrink-0"></span>
+            <span>Pagar mensualidad</span>
+          </a>
+        </section>
+
+        <!-- 3 tarjetas principales de estado del alumno -->
+        <section class="w-full grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+          <article class="h-full bg-tema-superficie border border-tema-borde rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <p class="fuente-cuerpo texto-etiqueta-md text-tema-texto-secundario uppercase whitespace-nowrap">
+                Estado de matrícula
+              </p>
+              <span role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-exito-contenedor text-sobre-exito fuente-cuerpo texto-etiqueta-sm whitespace-nowrap">
+                <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-verde-intenso"></span>
+                <span>Activo</span>
+              </span>
+            </header>
+            <div>
+              <h3 class="fuente-encabezado texto-encabezado-md uppercase text-negro-profundo">
+                Sede Tunja Centro
+              </h3>
+              <p class="fuente-cuerpo texto-cuerpo-sm text-tema-texto-secundario">
+                Maestro: Carlos Mendoza · MMA Élite
+              </p>
+            </div>
+            <p class="fuente-mono texto-mono-sm text-verde-bosque tabular-nums text-balance">
+              MAT-2026-0148 · Vigente May 2027
+            </p>
+          </article>
+
+          <article class="h-full bg-tema-superficie border border-tema-borde rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <p class="fuente-cuerpo texto-etiqueta-md text-tema-texto-secundario uppercase whitespace-nowrap">
+                Mensualidad actual
+              </p>
+              <span role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-advertencia-contenedor text-sobre-advertencia fuente-cuerpo texto-etiqueta-sm whitespace-nowrap">
+                <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-amarillo-colombia"></span>
+                <span>Pendiente</span>
+              </span>
+            </header>
+            <div>
+              <h3 class="fuente-encabezado texto-destacado-lg text-negro-profundo tabular-nums">
+                $0
+              </h3>
+              <p class="fuente-cuerpo texto-cuerpo-sm text-tema-texto-secundario">
+                Periodo: Noviembre 2026 · Vence 30 Nov
+              </p>
+            </div>
+            <a href="#mis-pagos" class="fuente-cuerpo texto-etiqueta-md text-tema-secundario hover:text-verde-bosque whitespace-nowrap">
+              Ir a realizar pago →
+            </a>
+          </article>
+
+          <article class="h-full bg-tema-superficie border border-tema-borde rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <p class="fuente-cuerpo texto-etiqueta-md text-tema-texto-secundario uppercase whitespace-nowrap">
+                Resumen deportivo
+              </p>
+              <!-- Espacio para ícono Resumen deportivo (22x22 px) -->
+              <span aria-hidden="true" class="inline-block w-[22px] h-[22px] shrink-0"></span>
+            </header>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <p class="fuente-encabezado texto-encabezado-lg text-negro-profundo tabular-nums">
+                  0%
+                </p>
+                <p class="fuente-cuerpo texto-cuerpo-sm text-tema-texto-secundario">
+                  Asistencia mes
+                </p>
+              </div>
+              <div>
+                <p class="fuente-encabezado texto-encabezado-lg text-negro-profundo tabular-nums">
+                  Nivel III
+                </p>
+                <p class="fuente-cuerpo texto-cuerpo-sm text-tema-texto-secundario">
+                  Cinturón Azul
+                </p>
+              </div>
+            </div>
+            <a href="#ascensos" class="fuente-cuerpo texto-etiqueta-md text-verde-bosque hover:text-tema-secundario whitespace-nowrap">
+              Solicitar evaluación →
+            </a>
+          </article>
+        </section>
+
+        <!-- Próximas actividades y observaciones recientes -->
+        <section class="w-full grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          <article class="bg-tema-superficie border border-tema-borde rounded-xl p-6 shadow-sm flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2">
+              <h3 class="fuente-encabezado texto-encabezado-sm uppercase text-negro-profundo">
+                Próximas Actividades
+              </h3>
+              <a href="#eventos" class="fuente-cuerpo texto-etiqueta-md text-tema-secundario hover:text-verde-bosque whitespace-nowrap">
+                Ver calendario
+              </a>
+            </header>
+
+            <div class="flex flex-col gap-3">
+              <div class="p-3.5 rounded-lg bg-tema-superficie-baja border border-tema-borde flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="fuente-cuerpo texto-titulo-md text-negro-profundo truncate">
+                    Entrenamiento MMA Élite
+                  </p>
+                  <p class="fuente-cuerpo texto-cuerpo-sm text-tema-texto-secundario">
+                    Hoy · 6:00 pm · Sede Tunja Centro
+                  </p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-exito-contenedor text-sobre-exito fuente-cuerpo texto-etiqueta-sm shrink-0">
+                  Confirmado
+                </span>
+              </div>
+
+              <div class="p-3.5 rounded-lg bg-tema-superficie-baja border border-tema-borde flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="fuente-cuerpo texto-titulo-md text-negro-profundo truncate">
+                    Copa Departamental MMA
+                  </p>
+                  <p class="fuente-cuerpo texto-cuerpo-sm text-tema-texto-secundario">
+                    05 Dic · 8:00 am · Coliseo Huzpa, Duitama
+                  </p>
+                </div>
+                <button type="button" class="px-3 py-1.5 rounded-lg bg-tema-secundario text-blanco fuente-cuerpo texto-etiqueta-sm hover:bg-verde-bosque transition-colors duracion-cambio-estado shrink-0 whitespace-nowrap">
+                  Inscribirme
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-tema-superficie border border-tema-borde rounded-xl p-6 shadow-sm flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2">
+              <h3 class="fuente-encabezado texto-encabezado-sm uppercase text-negro-profundo">
+                Observaciones del Maestro
+              </h3>
+              <a href="#mi-seguimiento" class="fuente-cuerpo texto-etiqueta-md text-verde-bosque hover:text-tema-secundario whitespace-nowrap">
+                Ver historial
+              </a>
+            </header>
+
+            <div class="flex flex-col gap-3">
+              <div class="p-3.5 rounded-lg bg-tema-superficie-baja border border-tema-borde">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="fuente-cuerpo texto-etiqueta-md text-verde-bosque">
+                    Carlos Mendoza
+                  </span>
+                  <span class="fuente-cuerpo texto-etiqueta-sm text-tema-texto-secundario tabular-nums">
+                    22 Nov 2026
+                  </span>
+                </div>
+                <p class="fuente-cuerpo texto-cuerpo-md text-negro-profundo">
+                  Excelente defensa de derribo y control de distancia en el sparring. Listo para preparar evaluación de Nivel IV.
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-lg bg-tema-superficie-baja border border-tema-borde">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="fuente-cuerpo texto-etiqueta-md text-verde-bosque">
+                    Carlos Mendoza
+                  </span>
+                  <span class="fuente-cuerpo texto-etiqueta-sm text-tema-texto-secundario tabular-nums">
+                    10 Nov 2026
+                  </span>
+                </div>
+                <p class="fuente-cuerpo texto-cuerpo-md text-negro-profundo">
+                  Mejorar transición de guardia cerrada a raspado en sesiones de grappling.
+                </p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="dashboard-alumno.js"></script>
+</body>
+</html>
